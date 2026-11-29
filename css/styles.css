@@ -61,9 +61,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero{padding:clamp(56px,10vw,140px) var(--m) clamp(40px,6vw,80px)}
 .hero h1{
   grid-column:1 / span 9;margin:0;
-  font-size:clamp(32px,4.6vw,68px);font-weight:500;
+  font-size:clamp(28px,3.6vw,60px);font-weight:500;
   letter-spacing:-.035em;line-height:1.04;
 }
+/* three set lines; the longest fits the column up to 4vw, so at 3.6vw it never wraps.
+   On a phone the lines run together and wrap as usual. */
+.hero h1 .ln{display:block;white-space:nowrap}
 .hero .side{grid-column:10 / span 3;align-self:end;display:grid;gap:14px}
 .hero .side p{margin:0;max-width:32ch}
 
@@ -368,6 +371,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .bar nav a[aria-current]{text-decoration-thickness:1px}
   .hero{padding-top:40px;padding-bottom:44px}
   .hero h1{font-size:clamp(30px,8.6vw,40px);letter-spacing:-.03em;line-height:1.06}
+  .hero h1 .ln{display:inline;white-space:normal}
   .hero .side{margin-top:20px;gap:12px}
 
   .sec-head{padding-top:10px;padding-bottom:18px}
