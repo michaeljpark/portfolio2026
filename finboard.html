@@ -85,7 +85,8 @@ main{overflow-x:clip}
 .in.stagger>*,.in .stagger>*{opacity:1;filter:none;transform:none}
 
 /* ---------- primitives ---------- */
-.panel{background:var(--stage);border-radius:var(--r-panel);box-shadow:inset 0 0 0 .5px var(--hair);padding:clamp(20px,2.4vw,32px);min-width:0}
+/* a panel's padding is never less than its radius, so what sits in its corners clears the curve */
+.panel{background:var(--stage);border-radius:var(--r-panel);box-shadow:inset 0 0 0 .5px var(--hair);padding:clamp(24px,2.4vw,32px);min-width:0}
 .band .panel{background:var(--surface)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:var(--r-ctl);font-size:15px;font-weight:500;letter-spacing:-.012em;text-decoration:none;white-space:nowrap;transition:transform .25s var(--spring),background .2s,opacity .2s}
 .btn:active{transform:scale(.95)}
@@ -151,7 +152,6 @@ main{overflow-x:clip}
 .fs .fs-in{transition:opacity .22s}
 .rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:4px 16px 0}
 .rail button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 2px 12px;font-size:12px;line-height:1.25;color:var(--ink-3);transition:color .25s;min-width:0}
-.rail button span{font-variant-numeric:tabular-nums;font-size:11.5px}
 .rail button::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:2px;border-radius:2px;background:var(--ctl)}
 .rail button i{position:absolute;left:2px;bottom:0;height:2px;border-radius:2px;background:var(--brand);z-index:1;width:0;max-width:calc(100% - 4px)}
 .rail button.on,.rail button:hover{color:#fff}
@@ -169,7 +169,6 @@ main{overflow-x:clip}
 .block+.block{margin-top:clamp(72px,8vw,112px)}
 .block>.subhead{grid-column:1;grid-row:1/span 12;align-self:start;position:sticky;top:96px}
 .block>*:not(.subhead){grid-column:2;min-width:0}
-.subhead .no{display:block;margin-bottom:12px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--brand);letter-spacing:0}
 .subhead h3{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
 .subhead p{font-size:14.5px;line-height:1.45;color:var(--ink-3);margin-top:6px;max-width:24ch}
 .offset{margin-left:calc(var(--label) + var(--col))}
@@ -255,7 +254,6 @@ main{overflow-x:clip}
 .rank{list-style:none;display:grid;gap:6px;margin-top:16px}
 .rank li{display:flex;align-items:center;gap:12px;height:40px;padding:0 14px;border-radius:12px;background:var(--surface);font-size:14.5px;color:var(--ink-2)}
 .rank li:first-child{background:var(--brand);color:#000;font-weight:500}
-.rank li span{font-size:12px;font-variant-numeric:tabular-nums;opacity:.75}
 .meters{display:grid;gap:14px;margin-top:16px}
 .meters div{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;align-items:center;gap:12px;font-size:14px;color:var(--ink-2)}
 .meters i{display:block;height:8px;border-radius:4px;background:var(--surface);overflow:hidden}
@@ -273,15 +271,14 @@ main{overflow-x:clip}
 
 /* widgets: live demo cards */
 .demo{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,3.2vw,44px);align-items:center;padding:clamp(12px,1.4vw,18px)}
-.demo .fs,.demo .mini{border-radius:16px;cursor:pointer}
+/* the demo stage sits close to the panel edge, so its corners are concentric with the panel's */
+.demo .fs,.demo .mini{border-radius:calc(var(--r-panel) - clamp(12px,1.4vw,18px));cursor:pointer}
 .demo-side{padding:14px clamp(4px,1vw,14px) 14px 0;min-width:0}
 .demo-side .t{font-size:13px;color:var(--ink-3);margin-bottom:12px}
 .steps{list-style:none;display:grid;gap:0}
-.steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0;font-size:15px;line-height:1.4;color:var(--ink-3);transition:color .35s}
-.steps li span{font-size:12px;font-variant-numeric:tabular-nums;transition:color .35s}
+.steps li{padding:8px 0;font-size:15px;line-height:1.4;color:var(--ink-3);transition:color .35s}
 .steps li.done{color:var(--ink-2)}
 .steps li.on{color:#fff}
-.steps li.on span{color:var(--brand)}
 .demo-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
 .demo-act .btn{min-width:0}
 .dots{display:flex;gap:6px;align-items:center;margin:0 6px}
@@ -345,6 +342,8 @@ main{overflow-x:clip}
 #islLbl,#lockLbl{transition:top .55s var(--spring)}
 .la-lock.swap{opacity:0;filter:blur(6px)}
 .tile{flex:none;width:38px;height:38px;border-radius:11px;background:var(--ctl);display:grid;place-items:center;color:var(--brand)}
+/* in the Lock Screen activity the tile sits 14px into a 22px corner: 8px keeps it concentric */
+.la-lock .tile{border-radius:8px}
 .ring{flex:none;position:relative}
 .ring svg{transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -423,7 +422,6 @@ main{overflow-x:clip}
 /* the roadmap: two directions, the one under way marked */
 .road-c{background:var(--surface)}
 .road-h{display:flex;justify-content:space-between;align-items:center;min-height:24px;margin-bottom:18px}
-.road-h .no{font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--brand)}
 .chipx.now{background:rgba(212,255,79,.14);color:var(--brand)}
 .road-c .fi{width:22px;height:22px;fill:none;stroke:var(--brand);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .road-c h4{margin-top:14px;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
@@ -479,7 +477,7 @@ main{overflow-x:clip}
 .fs .oc-r .nm b{font-size:13px;line-height:16px;font-weight:600;letter-spacing:-.1px}
 .fs .oc-r .nm span{font-size:11px;line-height:13px;color:#A1A1A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fs .oc-r .px{font-size:13px;line-height:16px;text-align:right;font-variant-numeric:tabular-nums}
-.fs .oc-r .chg{justify-self:end;width:58px;height:22px;border-radius:5px;font-size:12px;line-height:22px;text-align:center;color:#fff;font-variant-numeric:tabular-nums}
+.fs .oc-r .chg{justify-self:end;width:58px;height:22px;border-radius:6px;font-size:12px;line-height:22px;text-align:center;color:#fff;font-variant-numeric:tabular-nums}
 .fs .oc-r .chg.up{background:#30D158;color:#fff}.fs .oc-r .chg.dn{background:#FF453A;color:#fff}
 .fs .fc{width:338px;height:158px}
 .fs .fb-wrap{position:absolute;left:16px;top:12px;width:306px;height:62px;overflow:hidden}
@@ -568,7 +566,6 @@ main{overflow-x:clip}
   .block{grid-template-columns:minmax(0,1fr)}
   .block>.subhead{grid-column:1;grid-row:auto;position:static;margin-bottom:26px}
   .block>*:not(.subhead){grid-column:1}
-  .subhead .no{margin-bottom:8px}
   .subhead p{max-width:none}
   .offset{margin-left:0}
 }
@@ -598,12 +595,13 @@ main{overflow-x:clip}
   .band{margin-top:72px;padding:64px 0}
   .sec-head{margin-bottom:48px;row-gap:18px}
   .block+.block{margin-top:64px}
-  .panel{border-radius:20px;padding:18px}
+  .panel{border-radius:20px;padding:20px}
   .demo{padding:10px}
-  /* on a phone the rail keeps all seven moments in one row as numbered segments; the moment's name sits below it */
+  .demo .fs,.demo .mini{border-radius:10px}
+  /* on a phone the rail keeps all seven moments in one row as plain segments; the moment's name sits below it */
   .rail{gap:4px;padding:2px 12px 0}
   .rail button{align-items:center;padding:14px 0 13px;font-size:0;line-height:1}
-  .rail button span{line-height:16px}
+  .rail button{min-height:43px}
   .film-foot .long{display:none}
   .film-foot .now{display:block}
   .pitch{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -634,7 +632,6 @@ main{overflow-x:clip}
   .round{width:44px;height:44px}
   .presets button{height:40px;padding:0 13px}
   .grey .ios-range{height:44px}
-  .rail button span{font-size:12px}
   .foot nav a{display:inline-block;padding:11px 0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -723,7 +720,7 @@ main{overflow-x:clip}
 .aud .x-b-wave .x-bars{flex:1;height:18px;display:flex;align-items:center;justify-content:space-between}
 .aud .x-b-wave .x-bars i{display:block;width:2px;border-radius:1px;background:rgba(255,255,255,.22)}
 .aud .x-b-wave .x-tm{font-size:10px;line-height:12px;color:#8E8E93;flex:none}
-.aud .x-b-wave .x-sp{height:16px;padding:0 5px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:9px;line-height:16px;color:#8E8E93;flex:none}
+.aud .x-b-wave .x-sp{height:16px;padding:0 5px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:9px;line-height:16px;color:#8E8E93;flex:none}
 .aud .x-b-chips{position:absolute;left:10px;right:10px;top:120px;display:flex;gap:4px}
 .aud .x-b-chips span{height:18px;padding:0 7px;border-radius:9px;background:rgba(255,255,255,.06);font-size:9px;line-height:18px;color:#8E8E93;white-space:nowrap}
 .aud .x-b-foot{position:absolute;left:14px;right:14px;bottom:6px;height:10px;display:flex;justify-content:space-between;align-items:center;font-size:8px;line-height:10px;color:#48484A}
@@ -920,7 +917,7 @@ main{overflow-x:clip}
       <div class="lede"><p>As payments go cashless, the felt sense of spending money fades, and budgeting apps that are good at collecting data rarely turn it into self-understanding. finboard reframes spending as something to explore rather than track.</p><p>I treated native widgets as new interaction points and designed them to optimise financial cognition, so a person can understand their money without opening an app or logging in.</p></div>
     </div>
     <div class="block">
-      <div class="subhead reveal"><span class="no">01</span><h3>Three surfaces</h3><p>Where this group already looks, many times a day</p></div>
+      <div class="subhead reveal"><h3>Three surfaces</h3><p>Where this group already looks, many times a day</p></div>
       <div class="grid-3 reveal stagger">
         <div class="surf">
           <div class="surf-art" aria-hidden="true"><div class="sa-home"><i class="w"></i><i class="b"></i><i></i><i></i><i></i><i class="w"></i></div></div>
@@ -948,7 +945,7 @@ main{overflow-x:clip}
       <p class="lede">Canadian bank apps already ship personal-finance tools, but they sit deep inside the app and go unused, and no major bank surfaces spending across institutions. I framed the problem around access rather than features: how do you put a person's own financial picture in front of them, at the moment and place they would actually glance at it?</p>
     </div>
     <div class="block">
-      <div class="subhead reveal"><span class="no">01</span><h3>Reach the number</h3><p>Today's routine, and the one that replaces it</p></div>
+      <div class="subhead reveal"><h3>Reach the number</h3><p>Today's routine, and the one that replaces it</p></div>
       <div class="panel reveal">
         <div class="flow-h">
           <div><div class="t" id="reachT">Checking today's spending</div><div class="s">Redrawn from the AS-IS and TO-BE user flows</div></div>
@@ -1002,7 +999,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">01</span><h3>Three fronts</h3><p>The market, in-app behaviour, and what crosses banks</p></div>
+      <div class="subhead reveal"><h3>Three fronts</h3><p>The market, in-app behaviour, and what crosses banks</p></div>
       <div class="grid-3 reveal stagger">
         <div class="front"><h4>The market</h4><ul>
           <li><b>PFM is the weak link.</b> Basic transactional tools score well; spending analysis and budgeting fail to connect with many users.</li>
@@ -1023,7 +1020,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">02</span><h3>What moves satisfaction</h3><p>Where a glanceable surface earns its place</p></div>
+      <div class="subhead reveal"><h3>What moves satisfaction</h3><p>Where a glanceable surface earns its place</p></div>
       <div class="panel reveal">
         <div class="viz">
           <div>
@@ -1040,7 +1037,7 @@ main{overflow-x:clip}
           </div>
           <div>
             <div class="viz-h"><div class="t">The four satisfaction factors</div><div class="s">Order of importance, 2026. The weights aren't published, so this is ordinal only.</div></div>
-            <ol class="rank"><li><span>01</span>Information</li><li><span>02</span>Tools and capabilities</li><li><span>03</span>System performance</li><li><span>04</span>Design</li></ol>
+            <ol class="rank"><li>Information</li><li>Tools and capabilities</li><li>System performance</li><li>Design</li></ol>
             <div class="viz-h" style="margin-top:34px"><div class="t">Who adopts new in-app surfaces first</div><div class="s">Share using an in-app virtual assistant, 2026. Small, but concentrated in exactly this segment.</div></div>
             <div class="meters" id="adoptMeters"><div>Gen Z<i><b data-w="19"></b></i><em>19%</em></div><div>Millennials<i><b data-w="13"></b></i><em>13%</em></div></div>
           </div>
@@ -1049,7 +1046,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">03</span><h3>What the studies agree on</h3><p>Three findings that set the shape of the product</p></div>
+      <div class="subhead reveal"><h3>What the studies agree on</h3><p>Three findings that set the shape of the product</p></div>
       <div class="grid-3 reveal stagger">
         <div class="quote"><span class="k">On effort</span><p>"Promote simple, secure, low-effort tools for the overwhelmed." A widget is the lowest-effort surface iOS offers.</p><span class="src">FCAC, January 2026</span></div>
         <div class="quote"><span class="k">On feedback</span><p>Glanceable feedback has a surprisingly strong effect on behaviour, and it transfers to spending.</p><span class="src">Gouveia et al., UbiComp '16</span></div>
@@ -1058,7 +1055,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">04</span><h3>The rules</h3><p>Canada's Consumer-Driven Banking Act, read as design input</p></div>
+      <div class="subhead reveal"><h3>The rules</h3><p>Canada's Consumer-Driven Banking Act, read as design input</p></div>
       <div class="panel reveal">
         <div class="rules-h k"><span>What the Act says</span><span></span><span>What finboard does with it</span></div>
         <div class="rules stagger">
@@ -1083,12 +1080,12 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">01</span><h3>From alert to widget</h3><p>A bank text becomes something you can read</p></div>
+      <div class="subhead reveal"><h3>From alert to widget</h3><p>A bank text becomes something you can read</p></div>
       <div class="panel demo reveal" id="demoAlert">
         <div class="fs" style="--ar:4/3" aria-label="Interactive: a bank text alert that turns into a locked finboard widget and unlocks with Face ID"></div>
         <div class="demo-side">
           <div class="t">Tap the card, or use the button</div>
-          <ol class="steps"><li><span>01</span>A bank text alert lands on the Home Screen</li><li><span>02</span>It becomes a locked finboard widget</li><li><span>03</span>Face ID unlocks it in the Dynamic Island</li></ol>
+          <ol class="steps"><li>A bank text alert lands on the Home Screen</li><li>It becomes a locked finboard widget</li><li>Face ID unlocks it in the Dynamic Island</li></ol>
           <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Turn it into a widget</button></div>
           <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-message-square-text"/></svg><span><b>Alert to widget</b><span class="pr"><span class="vh">Problem: </span>The bank’s text alert ends with “review your activity in the app”, so seeing anything means a login.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The same alert becomes a finboard widget that shows the activity on the Home Screen.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-lock"/></svg><span><b>Private by default</b><span class="pr"><span class="vh">Problem: </span>Spending on the Home Screen can be read by anyone who picks up the phone.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The summary stays locked until Face ID confirms it’s you.</span></span></span></li></ul>
         </div>
@@ -1096,12 +1093,12 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">02</span><h3>Read aloud</h3><p>Today's summary, then one action</p></div>
+      <div class="subhead reveal"><h3>Read aloud</h3><p>Today's summary, then one action</p></div>
       <div class="panel demo reveal" id="demoRead">
         <div class="fs" style="--ar:4/3" aria-label="Interactive: the unlocked widget reads today's summary aloud and turns its question into a Set $40 button"></div>
         <div class="demo-side">
           <div class="t">Press play, then answer</div>
-          <ol class="steps"><li><span>01</span>Today's summary is ready</li><li><span>02</span>It reads the day aloud, and the island becomes a Live Activity</li><li><span>03</span>The forward-looking range is marked as it's read</li><li><span>04</span>The question becomes one button</li></ol>
+          <ol class="steps"><li>Today's summary is ready</li><li>It reads the day aloud, and the island becomes a Live Activity</li><li>The forward-looking range is marked as it's read</li><li>The question becomes one button</li></ol>
           <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Play today's summary</button></div>
           <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-audio-lines"/></svg><span><b>Spoken summary</b><span class="pr"><span class="vh">Problem: </span>A widget full of numbers still has to be read and worked out, and the people most overwhelmed skip it.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Today’s spending is read aloud in a few sentences, and the Dynamic Island carries it as a Live Activity.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-highlighter"/></svg><span><b>What’s ahead, marked</b><span class="pr"><span class="vh">Problem: </span>In a full summary, the part you can still act on is easy to miss.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Only the forward-looking range, $35–&#8288;55 tonight, is highlighted.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-circle-check"/></svg><span><b>One-tap action</b><span class="pr"><span class="vh">Problem: </span>Acting on a summary usually means opening the app and finding the right setting.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The closing question becomes a button that sets tonight’s cap from the widget.</span></span></span></li></ul>
         </div>
@@ -1109,12 +1106,12 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">03</span><h3>Not relevant</h3><p>The ordinary widget makes way</p></div>
+      <div class="subhead reveal"><h3>Not relevant</h3><p>The ordinary widget makes way</p></div>
       <div class="panel demo reveal" id="demoSplit">
         <div class="fs" style="--ar:4/3" aria-label="Interactive: the ordinary stocks widget is marked not relevant and splits into the Daily Tracker and the finboard app icon"></div>
         <div class="demo-side">
           <div class="t">Tap the ordinary widget</div>
-          <ol class="steps"><li><span>01</span>A market widget nobody reads for spending</li><li><span>02</span>Marked not relevant, it greys out into a droplet</li><li><span>03</span>It splits into the Daily Tracker and the app icon</li></ol>
+          <ol class="steps"><li>A market widget nobody reads for spending</li><li>Marked not relevant, it greys out into a droplet</li><li>It splits into the Daily Tracker and the app icon</li></ol>
           <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Mark it not relevant</button></div>
           <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-layout-grid"/></svg><span><b>Space reused</b><span class="pr"><span class="vh">Problem: </span>Home Screen space is already taken by widgets that say nothing about spending.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The irrelevant widget’s slot becomes the Daily Tracker and the app icon, so the screen gets no busier.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-gauge"/></svg><span><b>Today at a glance</b><span class="pr"><span class="vh">Problem: </span>Bank widgets show a balance, and a balance doesn’t say how today is going.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The Daily Tracker shows today’s spending, −&#8288;$57.30, the moment it appears.</span></span></span></li></ul>
         </div>
@@ -1122,12 +1119,12 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">04</span><h3>One card, four readings</h3><p>Swipe to the mode you read best</p></div>
+      <div class="subhead reveal"><h3>One card, four readings</h3><p>Swipe to the mode you read best</p></div>
       <div class="panel demo reveal" id="demoSwipe">
         <div class="fs" style="--ar:1" aria-label="Interactive: the small widget switches between four visual modes, the Daily Tracker, Transactions, the Weekly Trend and Until Payday"></div>
         <div class="demo-side">
           <div class="t">Swipe the card left or right</div>
-          <ol class="steps"><li><span>01</span>Daily Tracker: the day as one number</li><li><span>02</span>Transactions: the day as a list</li><li><span>03</span>Weekly Trend: the week as a chart</li><li><span>04</span>Until Payday: what's left, per day</li></ol>
+          <ol class="steps"><li>Daily Tracker: the day as one number</li><li>Transactions: the day as a list</li><li>Weekly Trend: the week as a chart</li><li>Until Payday: what's left, per day</li></ol>
           <div class="demo-act"><button class="round" type="button" data-prev aria-label="Previous reading"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4"/></svg></button><span class="dots" data-dots></span><button class="round" type="button" data-next aria-label="Next reading"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3l4 4-4 4"/></svg></button></div>
           <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-sliders-horizontal"/></svg><span><b>Visual modes, by preference</b><span class="pr"><span class="vh">Problem: </span>People read money differently: some want one number, some a list, some a trend. One fixed layout suits only some of them.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The small widget switches between four visual modes, so each person keeps the one they read best.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-gallery-horizontal"/></svg><span><b>Switched on the Home Screen</b><span class="pr"><span class="vh">Problem: </span>Changing what an iOS widget shows means pressing and holding to edit it, or opening the app.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>A swipe on the card changes the mode in place.</span></span></span></li></ul>
         </div>
@@ -1135,7 +1132,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">05</span><h3>Widget controls</h3><p>Set the limit without opening the app</p></div>
+      <div class="subhead reveal"><h3>Widget controls</h3><p>Set the limit without opening the app</p></div>
       <div class="panel demo reveal" id="demoCtl">
         <div class="mini" style="--ar:393/452" data-w="393" data-h="452">
           <div class="mini-in" style="width:393px;height:452px">
@@ -1160,7 +1157,7 @@ main{overflow-x:clip}
         </div>
         <div class="demo-side">
           <div class="t">Drag the limit, flip push, charge a card</div>
-          <ol class="steps" id="ctlSteps"><li><span>01</span>Drag the daily-limit slider in place</li><li><span>02</span>The new limit saves with no app launch</li><li><span>03</span>Today's bar recalculates, or the AI Accountant flags an overspend</li></ol>
+          <ol class="steps" id="ctlSteps"><li>Drag the daily-limit slider in place</li><li>The new limit saves with no app launch</li><li>Today's bar recalculates, or the AI Accountant flags an overspend</li></ol>
           <div class="demo-act"><button class="btn btn-brand" type="button" id="ctlCharge">Charge $4.75 at Jimmy's Coffee</button><button class="btn btn-text" type="button" id="ctlReset">Reset</button></div>
           <p class="state-line" id="ctlState" aria-live="polite"><b>Under the limit.</b> $16.50 left of today's $40.</p>
         </div>
@@ -1168,7 +1165,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">06</span><h3>Dynamic Island</h3><p>Three Live Activities, each in every size</p></div>
+      <div class="subhead reveal"><h3>Dynamic Island</h3><p>Three Live Activities, each in every size</p></div>
       <div class="panel demo reveal" id="demoIsl">
         <div class="mini" style="--ar:393/392" data-w="393" data-h="392">
           <div class="mini-in" style="width:393px;height:392px">
@@ -1200,7 +1197,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">01</span><h3>Two passes</h3><p>The same widget stack, low to high fidelity</p></div>
+      <div class="subhead reveal"><h3>Two passes</h3><p>The same widget stack, low to high fidelity</p></div>
       <div class="panel demo reveal" id="demoWipe">
         <div class="mini" style="--ar:393/404;cursor:ew-resize" data-w="393" data-h="404">
           <div class="mini-in" style="width:393px;height:404px">
@@ -1213,14 +1210,14 @@ main{overflow-x:clip}
         </div>
         <div class="demo-side">
           <div class="t">Drag across the stack</div>
-          <ol class="steps"><li class="on"><span>01</span>Low fidelity: native shapes, real flows, no style</li><li class="on"><span>02</span>High fidelity: one component set across every surface</li></ol>
+          <ol class="steps"><li class="on">Low fidelity: native shapes, real flows, no style</li><li class="on">High fidelity: one component set across every surface</li></ol>
           <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-component"/></svg><span><b>Native components</b><span class="pr"><span class="vh">Problem: </span>An invented shell gets judged on its style before its structure.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The wireframes used iOS’s own components, so the first pass could be judged as an iOS product.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-library"/></svg><span><b>One component library</b><span class="pr"><span class="vh">Problem: </span>Screens designed one at a time drift apart in icons, type and shape.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Icons, type and card shapes were drawn as a library first, which kept every surface consistent.</span></span></span></li></ul>
         </div>
       </div>
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">02</span><h3>Three journeys</h3><p>Each wireframed beside the flow that drives it</p></div>
+      <div class="subhead reveal"><h3>Three journeys</h3><p>Each wireframed beside the flow that drives it</p></div>
       <div class="panel reveal" id="journeys">
         <div class="seg" role="tablist" aria-label="Journey" id="jSeg"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-j="0">A card is charged</button><button role="tab" aria-selected="false" data-j="1">Long-press Controls</button><button role="tab" aria-selected="false" data-j="2">Weekly forecast</button></div>
         <div class="jflow" id="jFlow" aria-live="polite"></div>
@@ -1229,7 +1226,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">03</span><h3>The app</h3><p>Only what the widget can't do</p></div>
+      <div class="subhead reveal"><h3>The app</h3><p>Only what the widget can't do</p></div>
       <div class="reveal">
         <p class="small" style="max-width:66ch;margin-bottom:34px">Because the widget is the product, cutting complexity out of the app came first rather than last. Deciding which elements and which words earned a place on each screen changed the feature priority, and what survived covers a gap in the glance rather than competing with it.</p>
         <div class="apps stagger">
@@ -1253,7 +1250,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">01</span><h3>The check</h3><p>Automated, on every redesigned screen and stage</p></div>
+      <div class="subhead reveal"><h3>The check</h3><p>Automated, on every redesigned screen and stage</p></div>
       <div class="reveal">
         <div class="astats stagger">
           <div><div class="num">8</div><span class="k">screens and stages</span></div>
@@ -1267,7 +1264,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">02</span><h3>What I missed</h3><p>Three failures, with what was measured</p></div>
+      <div class="subhead reveal"><h3>What I missed</h3><p>Three failures, with what was measured</p></div>
       <div class="panel miss reveal stagger">
         <div><h4>1.4.3 Text contrast</h4><p>Text layers that fell below 4.5:1 against their background.</p><span class="chipx">105 layers</span></div>
         <div><h4>Text size</h4><p>Layers under 11&nbsp;pt, from 7&nbsp;pt to 10.5&nbsp;pt. Card labels sat at 7&nbsp;pt and tab labels at 9.5&nbsp;pt.</p><span class="chipx">107 layers</span></div>
@@ -1276,7 +1273,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">03</span><h3>Try the threshold</h3><p>On the widget surface, computed live with the WCAG formula</p></div>
+      <div class="subhead reveal"><h3>Try the threshold</h3><p>On the widget surface, computed live with the WCAG formula</p></div>
       <div class="panel reveal" id="labC">
         <div class="lab-g">
           <div class="swatch" id="labSw" aria-hidden="true">
@@ -1311,7 +1308,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">04</span><h3>Before and after</h3><p>A design pass, not a colour swap</p></div>
+      <div class="subhead reveal"><h3>Before and after</h3><p>A design pass, not a colour swap</p></div>
       <div class="reveal">
         <p class="lede au-intro">Fixing contrast changed the hierarchy, so this was a design pass and not a colour swap. Larger type means less fits on a widget, which forced a call on what actually earns the space. The screens came out simpler than my first version, and that is the part I would keep.</p>
         <div class="panel aud" id="audBA">
@@ -1335,7 +1332,7 @@ main{overflow-x:clip}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><span class="no">05</span><h3>The final set</h3><p>Every widget and view, measured the same way</p></div>
+      <div class="subhead reveal"><h3>The final set</h3><p>Every widget and view, measured the same way</p></div>
       <div class="reveal">
         <div class="panel aud" id="audF">
           <div class="aud-bar">
@@ -1362,10 +1359,10 @@ main{overflow-x:clip}
       <div class="lede"><p>For now, how far this can go is limited. Security, iOS’s rules for widgets and Live Activities, and each bank’s own policies all restrict which spending data can leave the bank app and where it can appear.</p><p>Even so, the research showed that access to that data can be improved: the reading moves onto the surfaces people already look at, and an added check, Face ID, keeps it private until it is you looking. The roadmap goes two ways from here.</p></div>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">01</span><h3>Roadmap</h3><p>Two directions from here</p></div>
+      <div class="subhead"><h3>Roadmap</h3><p>Two directions from here</p></div>
       <div class="road grid-2 stagger">
-        <div class="panel road-c"><div class="road-h"><span class="no">01</span><span class="chipx now">Current direction</span></div><svg class="fi" aria-hidden="true"><use href="#fb-landmark"/></svg><h4>Connect with many bank apps</h4><p>finboard reads from several banks through consent-based connections, so one widget shows a person’s spending across all of them instead of one bank at a time.</p></div>
-        <div class="panel road-c"><div class="road-h"><span class="no">02</span></div><svg class="fi" aria-hidden="true"><use href="#fb-eye"/></svg><h4>Help banks put their data within reach</h4><p>As bank apps redesign their own widgets, the same work, contrast measured on every layer and text held to WCAG 2.2 AA, helps them put spending where people can see it and read it at a glance.</p></div>
+        <div class="panel road-c"><div class="road-h"><span class="chipx now">Current direction</span></div><svg class="fi" aria-hidden="true"><use href="#fb-landmark"/></svg><h4>Connect with many bank apps</h4><p>finboard reads from several banks through consent-based connections, so one widget shows a person’s spending across all of them instead of one bank at a time.</p></div>
+        <div class="panel road-c"><div class="road-h"></div><svg class="fi" aria-hidden="true"><use href="#fb-eye"/></svg><h4>Help banks put their data within reach</h4><p>As bank apps redesign their own widgets, the same work, contrast measured on every layer and text held to WCAG 2.2 AA, helps them put spending where people can see it and read it at a glance.</p></div>
       </div>
     </div>
   </div>
@@ -2007,7 +2004,7 @@ const CHAPTERS = [['Bank alert', 0], ['Face ID', 4.6], ['Read aloud', 8.3], ['Se
 function Film() {
   const host = document.getElementById('filmStage'), rail = document.getElementById('rail'), btn = document.getElementById('filmPlay'), now = document.getElementById('railNow');
   const st = FinStage(host, { film: true, fluid: true, W: 1920, H: 1080 });
-  rail.innerHTML = CHAPTERS.map(([n], i) => `<button type="button" data-i="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${n}<i></i></button>`).join('');
+  rail.innerHTML = CHAPTERS.map(([n], i) => `<button type="button" data-i="${i}">${n}<i></i></button>`).join('');
   const btns = [...rail.children];
   let tr = REDUCED ? realTime(24.3) : 0, playing = !REDUCED, cur = -1;
   const icon = p => p ? '<svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><rect x="1" width="3.5" height="14" rx="1"/><rect x="7.5" width="3.5" height="14" rx="1"/></svg>'

@@ -131,7 +131,7 @@
 .ogn .tile .logo{height:20px;width:auto;max-width:24px;display:block;opacity:.28;filter:grayscale(1);transition:opacity .3s,filter .3s}
 .ogn .tile.on .logo{opacity:1;filter:none}
 .ogn .src-cap{position:absolute;left:22px;bottom:18px;font-size:12px;color:#7A7A77}
-.ogn .src-card .tile{width:34px;height:34px;border-radius:11px}
+.ogn .src-card .tile{width:34px;height:34px;border-radius:14px}
 .ogn .src-card .tile .logo{height:16px;max-width:20px}
 .ogn .src-card .logos{gap:5px}
 .ogn .spk-meta{display:flex;flex-direction:column;gap:2px;margin-left:6px}
@@ -1199,7 +1199,8 @@ html,body{overflow-x:clip}
 .p-foot{padding:var(--sy) 0 72px}
 
 @media (max-width:860px){
-  :root{--cp:20px;--r:24px;--stack:32px}
+  /* the radius comes down to the padding, so tiles and steps in a card's corners clear its curve */
+  :root{--cp:20px;--r:20px;--stack:32px}
   /* phones: the content gutter is the bar's gutter, so the name and the text share one left edge */
   .p-wrap{padding:0 var(--pm)}
   .p-row{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -1305,14 +1306,13 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
 /* the widget board (ongenwidgets.html) under the overview: live HTML in its own shadow root; 16:9, or the phone board under a 760px column.
    The board keeps its dark finish in the light theme too, since it is the product itself. */
 .ogw{display:block;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#141414}
-.ogw.tall{aspect-ratio:684/1303;max-width:440px;margin-inline:auto}
+.ogw.tall{aspect-ratio:684/1303;max-width:440px;margin-inline:auto;border-radius:16px}
 @media (max-width:640px){.ogw{border-radius:16px}}
 .cs-offset{margin-left:calc(var(--cs-label) + var(--cs-col))}
 .cs-block{display:grid;grid-template-columns:var(--cs-label) minmax(0,1fr);column-gap:var(--cs-col)}
 .cs-block + .cs-block{margin-top:clamp(80px,8.5vw,120px)}
 .p-ch.cs-block{padding:0;border:0}
 .cs-sub{grid-column:1;align-self:start;position:sticky;top:calc(var(--nav) + 40px)}
-.cs-sub .no{display:block;margin-bottom:12px;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .cs-sub .ic{display:block;width:22px;height:22px;margin-bottom:12px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--ink)}
 /* a filled mark (the Apple logo, for the iOS player) among the line icons */
 .cs-sub .ic.ic-fill{fill:currentColor;stroke:none}
@@ -1374,7 +1374,7 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
   .cs-head .cs-h2{grid-row:2}
   .cs-block{grid-template-columns:minmax(0,1fr)}
   .cs-sub{grid-column:1;position:static;margin-bottom:26px}
-  .cs-sub .no,.cs-sub .ic{margin-bottom:8px}
+  .cs-sub .ic{margin-bottom:8px}
   .cs-sub p{max-width:none}
   .cs-body{grid-column:1}
   .cs-offset{margin-left:0}
@@ -1431,7 +1431,6 @@ html[data-theme="light"] .cs-stage{background:#EFEFEB;box-shadow:none}
 .p-cam.demo{will-change:auto}
 .cs-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:4px 18px 0}
 .cs-rail button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 2px 12px;border:0;background:none;font:inherit;font-size:12.5px;line-height:1.25;text-align:left;color:var(--dim);cursor:pointer;transition:color .3s}
-.cs-rail button span{font-size:11.5px;font-variant-numeric:tabular-nums}
 .cs-rail button::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:2px;border-radius:2px;background:rgba(255,255,255,.08)}
 html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
 .cs-rail button i{position:absolute;left:2px;bottom:0;height:2px;width:0;max-width:calc(100% - 4px);border-radius:2px;background:var(--red);box-shadow:0 0 6px rgba(232,50,43,.5);z-index:1}
@@ -1452,7 +1451,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   /* on a phone the rail keeps all six moments in one row as numbered segments; the moment's name sits below it */
   .cs-rail{gap:4px;padding:2px 12px 0}
   .cs-rail button{align-items:center;padding:14px 0 13px;font-size:0;line-height:1}
-  .cs-rail button span{font-size:12px;line-height:16px}
+  .cs-rail button{min-height:43px}
   .cs-stage-foot .long{display:none}
   .cs-stage-foot .now{display:block}
   .cs-stage .cs-state{grid-template-columns:auto minmax(0,1fr);margin:12px 16px 0}
@@ -1691,7 +1690,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
       </div>
       <div class="cs-stage">
         <div class="p-slot" aria-hidden="true"></div>
-        <div class="cs-rail" id="heroRail" aria-label="Moments in the prototype"><button type="button" data-i="0"><span>01</span>Scheduled programs<i></i></button><button type="button" data-i="1"><span>02</span>Edit the program<i></i></button><button type="button" data-i="2"><span>03</span>Sources and Generate<i></i></button><button type="button" data-i="3"><span>04</span>Live script<i></i></button><button type="button" data-i="4"><span>05</span>Now Playing<i></i></button><button type="button" data-i="5"><span>06</span>The whole prototype<i></i></button></div>
+        <div class="cs-rail" id="heroRail" aria-label="Moments in the prototype"><button type="button" data-i="0">Scheduled programs<i></i></button><button type="button" data-i="1">Edit the program<i></i></button><button type="button" data-i="2">Sources and Generate<i></i></button><button type="button" data-i="3">Live script<i></i></button><button type="button" data-i="4">Now Playing<i></i></button><button type="button" data-i="5">The whole prototype<i></i></button></div>
         <div class="cs-stage-foot"><span class="long">One prototype, six moments. Live HTML, not a video: tap a moment to jump to it.</span><span class="now" id="heroNow">Scheduled programs</span></div>
         <dl class="cs-state" aria-label="The prototype on this page">
           <dt>Listener</dt><dd>John, Toronto</dd>
@@ -1742,7 +1741,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </figure>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">01</span><h3>How each medium reaches you</h3><p>Comes to you, live, about you</p></div>
+        <div class="cs-sub"><h3>How each medium reaches you</h3><p>Comes to you, live, about you</p></div>
         <div class="cs-body">
           <figure class="fx">
         <div class="card cm" role="table" aria-label="How each medium reaches you">
@@ -1759,7 +1758,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </div>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">02</span><h3>What a show covers</h3><p>Four kinds of corner</p></div>
+        <div class="cs-sub"><h3>What a show covers</h3><p>Four kinds of corner</p></div>
         <div class="cs-body">
           <p class="cs-text">Each show is made of short corners, and each corner covers one of four things: your work for the day, what changed while you were away, what you might forget, and what's happening nearby.</p><figure class="fx">
         <div class="card covers">
@@ -1779,7 +1778,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </div>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">03</span><h3>When shows air</h3><p>In the gaps of your calendar</p></div>
+        <div class="cs-sub"><h3>When shows air</h3><p>In the gaps of your calendar</p></div>
         <div class="cs-body">
           <p class="cs-text">Shows are placed between meetings and commutes. Each one fits its gap and uses the corners that suit that time of day, such as a wake-up briefing at 7:30, traffic and errands on the way home, and a recap in the evening. Your own music service plays in between.</p><figure class="fx fx-wide">
         <div class="card day" id="day">
@@ -1810,7 +1809,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </div>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">04</span><h3>Three service layers</h3><p>From the region down to one listener</p></div>
+        <div class="cs-sub"><h3>Three service layers</h3><p>From the region down to one listener</p></div>
         <div class="cs-body">
           <div class="cs-split"><div><p class="cs-text">Regional data feeds a shared community stream, and the same engine narrows it down to personal shows. The inputs and outputs of each layer were mapped before the build started.</p><dl class="spec spec-tight">
           <div><dt>Architecture</dt><dd>14 entities, 17 relations</dd></div>
@@ -1980,7 +1979,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         <p class="cs-lede">Each of the four journey steps had a hypothesis, a survey question and a target metric before anything was built. Consent was tested first, since that is where people were most likely to drop off. Each phase below lists what was found and what was decided as a result.</p>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">01</span><h3>Research phases</h3><p>What was found, and what was decided</p></div>
+        <div class="cs-sub"><h3>Research phases</h3><p>What was found, and what was decided</p></div>
         <div class="cs-body">
           <figure class="fx fx-wide">
         <div class="card gantt">
@@ -1992,7 +1991,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </div>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">02</span><h3>Interested, but not yet comfortable</h3><p>Concept survey and Pilot 1</p></div>
+        <div class="cs-sub"><h3>Interested, but not yet comfortable</h3><p>Concept survey and Pilot 1</p></div>
         <div class="cs-body">
           <p class="cs-text">Every average in the concept survey fell between 2.91 and 3.41 on a 5-point scale, close to neutral. Local news and community events were what people most wanted to hear. The open answers split evenly, with 13 excited about local information in one place and 13 worried about being listened to, so consent became part of the interface. Usability was already above average in Pilot 1.</p><figure class="fx">
         <div class="card people">
@@ -2031,7 +2030,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </div>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">03</span><h3>Methods and frameworks</h3><p>How the research was run</p></div>
+        <div class="cs-sub"><h3>Methods and frameworks</h3><p>How the research was run</p></div>
         <div class="cs-body">
           <div class="wx-methods">
         <p><span>Methods</span> Service map (14 entities, 17 relations) · journey mapping · hypothesis-led research plan · concept survey (n = 22) · pre-pilot peer review on concept clarity, flow predictability, trust and value · usability testing with SUS, session time and touchpoint regressions · qualitative interview coding · five journey maps of cognitive load, emotion and motivation · three personas · field pilot (408 sessions)</p>
@@ -2040,7 +2039,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </div>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">04</span><h3>Built as a working web app</h3><p>From the sources to the logs</p></div>
+        <div class="cs-sub"><h3>Built as a working web app</h3><p>From the sources to the logs</p></div>
         <div class="cs-body">
           <p class="cs-text">OnGen runs on a phone. A local Python server handles the AI and backend, a prompter turns sources into scripts, AI APIs generate the voice, and Firebase logs every interaction. The GradEX 111 numbers come from those logs.</p><figure class="fx fx-wide">
         <div class="card flow">
@@ -2069,7 +2068,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         <figure class="cs-photo"><img src="assets/images/ongen-gradex.webp" width="1800" height="600" loading="lazy" decoding="async" alt="A group photo of the GradEX 111 cohort, three of them holding silver balloons that spell 111"><figcaption>The exhibiting cohort at GradEX 111.</figcaption></figure>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">01</span><h3>The verdict</h3><p>What worked, what did not, what comes next</p></div>
+        <div class="cs-sub"><h3>The verdict</h3><p>What worked, what did not, what comes next</p></div>
         <div class="cs-body">
           <div class="r-verdict">
           <div><span class="r-tag good">Worked</span><p>34.6% of visitors generated a personal podcast.</p></div>
@@ -2079,7 +2078,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </div>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">02</span><h3>The numbers</h3><p>Firebase logs from the exhibition</p></div>
+        <div class="cs-sub"><h3>The numbers</h3><p>Firebase logs from the exhibition</p></div>
         <div class="cs-body">
           <div class="r-tiles">
         <div class="r-tile"><span>Sessions</span><b>408</b><em>logged in Firebase</em></div>
@@ -2127,7 +2126,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </div>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">03</span><h3>KPIs set before the test</h3><p>Listening, not screen time</p></div>
+        <div class="cs-sub"><h3>KPIs set before the test</h3><p>Listening, not screen time</p></div>
         <div class="cs-body">
           <p class="cs-text">The thesis set three KPIs focused on listening rather than screen time. Each has a long-term target and a baseline for a graduation pilot, and the GradEX data covers two of them.</p><div class="r-table-wrap">
         <table class="r-table">
@@ -2142,7 +2141,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </div>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">04</span><h3>Findings</h3><p>What the logs and the survey showed</p></div>
+        <div class="cs-sub"><h3>Findings</h3><p>What the logs and the survey showed</p></div>
         <div class="cs-body">
           <div class="r-find">
         <div><h3>Visitors reached the core action</h3><p>About a third of visitors created their own show, at an exhibition where a lot of other work was competing for attention.</p></div>
@@ -2165,7 +2164,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         <figure class="cs-photo"><img src="assets/images/ongen-gradex-ar.webp" width="1800" height="600" loading="lazy" decoding="async" alt="The AR setup at GradEX 111: a pair of smart glasses on the desk, a radio speaker set, a laptop and a monitor showing the show’s script"><figcaption>The AR setup at GradEX 111: the glasses, the radio speakers and the script on screen.</figcaption></figure>
       </div>
       <div class="cs-block">
-        <div class="cs-sub"><span class="no">01</span><h3>What GradEX 111 settled</h3><p>And where OnGen goes next</p></div>
+        <div class="cs-sub"><h3>What GradEX 111 settled</h3><p>And where OnGen goes next</p></div>
         <div class="cs-body">
           <div class="r-find">
         <div><h3>The assistant role holds value</h3><p>What GradEX 111 validated is the value of AI taking on an assistant’s role in a person’s day.</p></div>
@@ -2176,7 +2175,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </div>
       </div>
       <div class="cs-block" id="book">
-        <div class="cs-sub"><span class="no">02</span><h3>A walkthrough</h3><p>The prototype, live, with questions</p></div>
+        <div class="cs-sub"><h3>A walkthrough</h3><p>The prototype, live, with questions</p></div>
         <div class="cs-body">
           <div class="p-cta-card">
       <div class="p-cta-txt">
@@ -4180,7 +4179,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   var host = document.getElementById('ogWidgets');
   if (!host || !host.attachShadow) return;
   var root = host.attachShadow({ mode:'open' });
-  root.innerHTML = '<style>' + ":host{display:block;position:relative;overflow:hidden;background:var(--body);font-family:var(--font);-webkit-font-smoothing:antialiased;color:var(--ink);font-variant-numeric:tabular-nums;line-height:normal;letter-spacing:normal;text-align:left;\n  --page:#0A0A0A; --body:#141414; --key:#232323; --tile:#1A1A1A; --screen:#0B0B0B;\n  --ink:#F0F0ED; --soft:#BDBDBA; --grey:#8B8B88; --dim:#5C5C5A; --off:#2A2A29;\n  --red:#E8322B; --dimple:#E9E9E6;\n  --font:\"Geist\",-apple-system,\"Helvetica Neue\",Arial,sans-serif;\n  --sys:-apple-system,\"SF Pro Display\",\"SF Pro Text\",BlinkMacSystemFont,\"Geist\",\"Helvetica Neue\",Arial,sans-serif;\n}\n*{box-sizing:border-box;margin:0;padding:0}\n.stage{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--body);overflow:hidden}\n/* every widget sits at a fixed position on a fixed grid, so nothing reflows */\n.w{position:absolute;border-radius:40px;overflow:hidden}\n.wi{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;padding:24px}\n.bare{background:transparent}\n.bare .wi{padding:0}\n.btn{border-radius:50%;display:grid;place-items:center}\n.scr{background:var(--screen);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}\n.key{background:var(--key)}\n.live{background:var(--red);color:#0B0B0B}\n.k{font-size:16px;color:var(--grey);letter-spacing:-.005em;white-space:nowrap}\n.live .k{color:rgba(11,11,11,.55)}\n.t{letter-spacing:-.025em;line-height:1.15}\n.big{font-weight:300;letter-spacing:-.045em;line-height:.9;white-space:nowrap}\n.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.row{display:flex;align-items:center;min-width:0}\n.col{display:flex;flex-direction:column;min-width:0;min-height:0}\n.sp{flex:1;min-width:0;min-height:0}\n.ic{display:block;flex-shrink:0}\n.cvw{position:relative;min-height:0;flex-shrink:0}\n.cvw canvas{position:absolute;left:0;top:0;display:block}\n.tile{width:56px;height:56px;border-radius:16px;background:var(--tile);display:grid;place-items:center;color:var(--ink);flex-shrink:0}\n.logo{height:auto;fill:currentColor;display:block;flex-shrink:0}\n.play{width:56px;height:56px;border-radius:16px;background:var(--red);color:#232323;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(232,50,43,.55),0 0 42px rgba(232,50,43,.22)}\n.dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0}\n.live .dot{background:#0B0B0B}\n.lamp{width:8px;height:8px;border-radius:50%;background:#3A3A39;flex-shrink:0}\n.lamp.on{background:#F4F4F1;box-shadow:0 0 8px rgba(255,255,255,.55)}\n.ledbar{display:flex;gap:2px;height:12px;overflow:hidden}\n.ledbar i{flex:0 0 5px;border-radius:2px;background:var(--off)}\n.ledbar i.on{background:var(--ink)}\n.lead{flex:1;height:2px;margin:0 12px;min-width:12px;background:radial-gradient(circle,#3C3C3A 1px,transparent 1.2px) 0 0/6px 2px repeat-x}\n.hatch{background:repeating-linear-gradient(135deg,#262625 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px #262625}\n.hatch.lit{background:repeating-linear-gradient(135deg,#3C3C3B 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px #3C3C3B}\n.fade{-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}\n.dialfade{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.75) 30%,#000 44%,#000 56%,rgba(0,0,0,.75) 70%,rgba(0,0,0,.25) 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.75) 30%,#000 44%,#000 56%,rgba(0,0,0,.75) 70%,rgba(0,0,0,.25) 88%,transparent 100%)}\n.fadex{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent)}\nsvg.rl{position:absolute;overflow:visible;display:block}\n.nowline{position:absolute;height:2px;background:var(--red)}\n.nowline::before{content:\"\";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}\n.needle{position:absolute;width:2px;background:var(--red);border-radius:1px}\n.pgbar{display:flex;gap:6px;height:48px;flex-shrink:0}\n.pgbar b{border-radius:14px;background:#8E8E8C}\n.pgbar b.d{background:#4A4A49}\n.pgbar b.a{background:var(--ink);box-shadow:0 0 22px rgba(255,255,255,.18)}\n.lgd{position:relative;flex-shrink:0}\n.lgd > div{position:absolute;top:0;white-space:nowrap}\n.lgd .n{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--grey)}\n.lgd .m{font-size:21px;color:var(--soft);margin-top:4px;letter-spacing:-.02em}\n.lgd .a .n{color:var(--ink)}\n.lgd .a .m{color:var(--ink);font-weight:500}\n.lgd .n i{width:6px;height:6px;border-radius:50%;background:#6A6A68;flex-shrink:0}\n.lgd .a .n i{background:var(--ink);box-shadow:0 0 6px rgba(255,255,255,.6)}\n.lb{position:absolute;top:0;transform:translateX(-50%);color:#5C5C5A;letter-spacing:-.02em;white-space:nowrap}\n.lb.a{color:var(--ink)}\n.tx span{transition:color .35s ease}\n.tx .f{color:rgba(240,240,237,.3)}\n.live .tx .f{color:rgba(11,11,11,.4)}\n.isl{position:absolute;background:#000;color:#F2F2EF;display:flex;align-items:center}\n.cc{position:absolute;border-radius:40px;background:var(--key);display:flex;flex-direction:column;padding:24px;overflow:hidden}\n.cc.round{border-radius:50%;padding:0;display:grid;place-items:center}\n.sys{font-family:var(--sys);color:#F2F2EF}" + '</style><div class="stage" aria-hidden="true"></div>';
+  root.innerHTML = '<style>' + ":host{display:block;position:relative;overflow:hidden;background:var(--body);font-family:var(--font);-webkit-font-smoothing:antialiased;color:var(--ink);font-variant-numeric:tabular-nums;line-height:normal;letter-spacing:normal;text-align:left;\n  --page:#0A0A0A; --body:#141414; --key:#232323; --tile:#1A1A1A; --screen:#0B0B0B;\n  --ink:#F0F0ED; --soft:#BDBDBA; --grey:#8B8B88; --dim:#5C5C5A; --off:#2A2A29;\n  --red:#E8322B; --dimple:#E9E9E6;\n  --font:\"Geist\",-apple-system,\"Helvetica Neue\",Arial,sans-serif;\n  --sys:-apple-system,\"SF Pro Display\",\"SF Pro Text\",BlinkMacSystemFont,\"Geist\",\"Helvetica Neue\",Arial,sans-serif;\n}\n*{box-sizing:border-box;margin:0;padding:0}\n.stage{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--body);overflow:hidden}\n/* every widget sits at a fixed position on a fixed grid, so nothing reflows */\n.w{position:absolute;border-radius:40px;overflow:hidden}\n.wi{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;padding:24px}\n.bare{background:transparent}\n.bare .wi{padding:0}\n.btn{border-radius:50%;display:grid;place-items:center}\n.scr{background:var(--screen);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}\n.key{background:var(--key)}\n.live{background:var(--red);color:#0B0B0B}\n.k{font-size:16px;color:var(--grey);letter-spacing:-.005em;white-space:nowrap}\n.live .k{color:rgba(11,11,11,.55)}\n.t{letter-spacing:-.025em;line-height:1.15}\n.big{font-weight:300;letter-spacing:-.045em;line-height:.9;white-space:nowrap}\n.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.row{display:flex;align-items:center;min-width:0}\n.col{display:flex;flex-direction:column;min-width:0;min-height:0}\n.sp{flex:1;min-width:0;min-height:0}\n.ic{display:block;flex-shrink:0}\n.cvw{position:relative;min-height:0;flex-shrink:0}\n.cvw canvas{position:absolute;left:0;top:0;display:block}\n.tile{width:56px;height:56px;border-radius:6.35px;background:var(--tile);display:grid;place-items:center;color:var(--ink);flex-shrink:0}\n.logo{height:auto;fill:currentColor;display:block;flex-shrink:0}\n.play{width:56px;height:56px;border-radius:16px;background:var(--red);color:#232323;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(232,50,43,.55),0 0 42px rgba(232,50,43,.22)}\n.dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0}\n.live .dot{background:#0B0B0B}\n.lamp{width:8px;height:8px;border-radius:50%;background:#3A3A39;flex-shrink:0}\n.lamp.on{background:#F4F4F1;box-shadow:0 0 8px rgba(255,255,255,.55)}\n.ledbar{display:flex;gap:2px;height:12px;overflow:hidden}\n.ledbar i{flex:0 0 5px;border-radius:2px;background:var(--off)}\n.ledbar i.on{background:var(--ink)}\n.lead{flex:1;height:2px;margin:0 12px;min-width:12px;background:radial-gradient(circle,#3C3C3A 1px,transparent 1.2px) 0 0/6px 2px repeat-x}\n.hatch{background:repeating-linear-gradient(135deg,#262625 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px #262625}\n.hatch.lit{background:repeating-linear-gradient(135deg,#3C3C3B 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px #3C3C3B}\n.fade{-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}\n.dialfade{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.75) 30%,#000 44%,#000 56%,rgba(0,0,0,.75) 70%,rgba(0,0,0,.25) 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.75) 30%,#000 44%,#000 56%,rgba(0,0,0,.75) 70%,rgba(0,0,0,.25) 88%,transparent 100%)}\n.fadex{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent)}\nsvg.rl{position:absolute;overflow:visible;display:block}\n.nowline{position:absolute;height:2px;background:var(--red)}\n.nowline::before{content:\"\";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}\n.needle{position:absolute;width:2px;background:var(--red);border-radius:1px}\n.pgbar{display:flex;gap:6px;height:48px;flex-shrink:0}\n.pgbar b{border-radius:14px;background:#8E8E8C}\n.pgbar b.d{background:#4A4A49}\n.pgbar b.a{background:var(--ink);box-shadow:0 0 22px rgba(255,255,255,.18)}\n.lgd{position:relative;flex-shrink:0}\n.lgd > div{position:absolute;top:0;white-space:nowrap}\n.lgd .n{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--grey)}\n.lgd .m{font-size:21px;color:var(--soft);margin-top:4px;letter-spacing:-.02em}\n.lgd .a .n{color:var(--ink)}\n.lgd .a .m{color:var(--ink);font-weight:500}\n.lgd .n i{width:6px;height:6px;border-radius:50%;background:#6A6A68;flex-shrink:0}\n.lgd .a .n i{background:var(--ink);box-shadow:0 0 6px rgba(255,255,255,.6)}\n.lb{position:absolute;top:0;transform:translateX(-50%);color:#5C5C5A;letter-spacing:-.02em;white-space:nowrap}\n.lb.a{color:var(--ink)}\n.tx span{transition:color .35s ease}\n.tx .f{color:rgba(240,240,237,.3)}\n.live .tx .f{color:rgba(11,11,11,.4)}\n.isl{position:absolute;background:#000;color:#F2F2EF;display:flex;align-items:center}\n.cc{position:absolute;border-radius:40px;background:var(--key);display:flex;flex-direction:column;padding:24px;overflow:hidden}\n.cc.round{border-radius:50%;padding:0;display:grid;place-items:center}\n.sys{font-family:var(--sys);color:#F2F2EF}" + '</style><div class="stage" aria-hidden="true"></div>';
   var stage = root.querySelector('.stage');
 
   /* ================= data ================= */
@@ -4239,6 +4238,8 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   }
 
   /* ================= Home Screen widgets (as in the template) ================= */
+  /* a widget's content is drawn at 220 and scaled by K into its 290 cell, while the widget's
+     corner stays 40: a tile 24 into that corner takes 40 / K - 24 = 6.35 to stay concentric */
   var U = 290, G = 32, K = 290 / 220;
   var SZ = { s:[1,1], m:[2,1], l:[2,2], xl:[4,2] };
   function outer(sz){ var c = SZ[sz]; return [c[0] * U + (c[0] - 1) * G, c[1] * U + (c[1] - 1) * G]; }

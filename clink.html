@@ -159,11 +159,12 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 
 /* the showcase: the product's one-minute UI loop on the board, with its moments under it */
 .stage{margin-top:clamp(48px,5.5vw,80px);border-radius:clamp(22px,2.6vw,34px);overflow:hidden}
-.stage-in{display:grid;place-items:center;padding:clamp(12px,2.4vw,36px) clamp(12px,2.4vw,36px) clamp(10px,1.6vw,22px)}
+/* the picture sits at least the stage's own radius in, so its corners clear the stage's curve;
+   on a phone it sits closer, and its corners follow the stage's, concentric */
+.stage-in{display:grid;place-items:center;padding:clamp(22px,2.6vw,36px) clamp(22px,2.6vw,36px) clamp(10px,1.6vw,22px)}
 .stage video{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:4/3;border-radius:clamp(14px,1.8vw,22px);background:#F4F4F3;box-shadow:var(--sh-3)}
 .rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:944px;margin:0 auto;padding:4px 16px 0}
 .rail button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 2px 12px;font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-3);transition:color .25s;min-width:0}
-.rail button span{font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:400}
 .rail button::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:2px;border-radius:2px;background:var(--line-2)}
 .rail button i{position:absolute;left:2px;bottom:0;height:2px;border-radius:2px;background:var(--ink);z-index:1;width:0;max-width:calc(100% - 4px)}
 .rail button.done i{background:var(--ink-3)}
@@ -182,7 +183,6 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .block+.block{margin-top:clamp(72px,8vw,112px)}
 .block>.subhead{grid-column:1;grid-row:1/span 12;align-self:start;position:sticky;top:96px}
 .block>*:not(.subhead){grid-column:2;min-width:0}
-.subhead .no{display:block;margin-bottom:12px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink-3)}
 .subhead h3{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
 .subhead p{font-size:14.5px;line-height:1.45;color:var(--ink-3);margin-top:6px;max-width:24ch}
 .offset{margin-left:calc(var(--label) + var(--col))}
@@ -205,13 +205,12 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .ic-card p{margin-top:6px;font-size:15px;line-height:1.55;color:var(--ink-2)}
 
 /* overview: the path from client work to Clink */
-.path{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:p}
+.path{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .path li{position:relative;padding:20px 20px 22px;border-radius:20px;background:var(--canvas)}
-.path li::before{counter-increment:p;content:counter(p,decimal-leading-zero);display:block;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink-3)}
-.path li b{display:block;margin-top:14px;font-size:17px;font-weight:600;letter-spacing:-.015em}
+.path li b{display:block;margin-top:0;font-size:17px;font-weight:600;letter-spacing:-.015em}
 .path li p{margin-top:6px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
 .path li:last-child{background:var(--yellow);color:var(--marker)}
-.path li:last-child::before,.path li:last-child p{color:rgba(21,21,20,.72)}
+.path li:last-child p{color:rgba(21,21,20,.72)}
 .path li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-9px;width:6px;height:6px;border-top:1.6px solid var(--ink-3);border-right:1.6px solid var(--ink-3);transform:translateY(-50%) rotate(45deg);z-index:1}
 
 /* the team */
@@ -273,13 +272,12 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .steps li{padding:22px 24px 28px;border-radius:24px;background:var(--canvas);transition:background .2s var(--out),color .2s}
 .steps li:hover{background:var(--yellow);color:var(--marker)}
-.steps li:hover p,.steps li:hover .sn{color:rgba(21,21,20,.72)}
+.steps li:hover p{color:rgba(21,21,20,.72)}
 .steps .step-pen{width:120px;max-width:100%;margin:0 0 0 -6px}
 .steps .pen .mk{stroke:currentColor}.steps .pen .ik{fill:currentColor}.steps .pen .hf{stroke:currentColor}
 .steps .pen .pp{fill:var(--page);transition:fill .2s}
 .steps li:hover .pen .pp{fill:#FFFFFF}
-.steps .sn{display:block;margin-top:12px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink-3)}
-.steps h4{margin-top:4px;font-size:18px;letter-spacing:-.015em;font-weight:600}
+.steps h4{margin-top:12px;font-size:18px;letter-spacing:-.015em;font-weight:600}
 .steps p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--ink-2)}
 
 /* build: what is built (the product page's tiles; their icons redrawn as doodles) */
@@ -289,13 +287,13 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .tile svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tile h5{margin-top:18px;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
 .tile p{margin-top:6px;font-size:14px;line-height:1.5;color:var(--ink-2)}
-.soon-tag{position:absolute;top:20px;right:20px;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--yellow);color:var(--marker);font-size:12px;font-weight:600;white-space:nowrap}
+.soon-tag{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--yellow);color:var(--marker);font-size:12px;font-weight:600;white-space:nowrap}
 svg.doodle{overflow:visible}
 .tile svg.doodle{stroke-width:1.75}
 
 /* build: the explainer film */
 .film{border-radius:var(--r-panel);padding:clamp(10px,1.4vw,16px)}
-.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:clamp(14px,1.6vw,20px);background:#EEEDE9;box-shadow:var(--sh-2)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:calc(var(--r-panel) - clamp(10px,1.4vw,16px));background:#EEEDE9;box-shadow:var(--sh-2)}
 .film-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:16px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
 .film-cap p{max-width:62ch}
 .film-cap .len{font-size:13px;color:var(--ink-3);white-space:nowrap}
@@ -361,7 +359,6 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .block{grid-template-columns:minmax(0,1fr)}
   .block>.subhead{grid-column:1;grid-row:auto;position:static;margin-bottom:26px}
   .block>*:not(.subhead){grid-column:1}
-  .subhead .no{margin-bottom:8px}
   .subhead p{max-width:none}
   .offset{margin-left:0}
   .path{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -391,10 +388,11 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .actions .btn-ink{flex:1 1 100%}
   .stage{border-radius:22px}
   .stage-in{padding:10px 10px 6px}
-  /* on a phone the rail keeps all seven moments in one row as numbered segments; the moment's name sits below it */
+  .stage video{border-radius:12px}
+  /* on a phone the rail keeps all seven moments in one row as plain segments; the moment's name sits below it */
   .rail{gap:4px;padding:2px 12px 0}
   .rail button{align-items:center;padding:14px 0 13px;font-size:0;line-height:1}
-  .rail button span{font-size:12px;line-height:16px}
+  .rail button{min-height:43px}
   .stage-foot .long{display:none}
   .stage-foot .now{display:block}
   .pitch{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -447,8 +445,8 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
 .stack p{margin-top:4px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
 
 /* build: the feedback dialog and the board its posts land on (a working copy of the product's) */
-.fbk{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1.15fr);align-items:center;gap:8px;padding:clamp(16px,2.4vw,32px);border-radius:var(--r-panel)}
-.fbk-dlg{position:relative;background:var(--page);border-radius:18px;box-shadow:var(--sh-3);padding:18px 18px 16px;min-width:0}
+.fbk{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1.15fr);align-items:center;gap:8px;padding:clamp(26px,2.4vw,32px);border-radius:var(--r-panel)}
+.fbk-dlg{position:relative;background:var(--page);border-radius:14px;box-shadow:var(--sh-3);padding:18px 18px 16px;min-width:0}
 .fbk-h{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;letter-spacing:-.01em}
 .fbk-l{display:block;margin-top:14px;font-size:12.5px;font-weight:500;color:var(--ink-3)}
 .fbk-seg{display:inline-flex;margin-top:6px;padding:3px;border-radius:999px;background:var(--s2)}
@@ -463,13 +461,15 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
 .fbk-send{margin-left:auto;white-space:nowrap;height:38px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--page);font-size:13.5px;font-weight:600;transition:opacity .2s,transform .2s var(--ease)}
 .fbk-send:active{transform:scale(.97)}
 .fbk-send:disabled{opacity:.4;cursor:default}
-.fbk-ty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border-radius:18px;background:var(--page)}
+.fbk-ty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border-radius:inherit;background:var(--page)}
 .fbk-ty[hidden]{display:none}
 .fbk-ty .fi{width:30px;height:30px;color:#2E9E5B}
 .fbk-ty b{margin-top:12px;font-size:17px;font-weight:600;letter-spacing:-.01em}
 .fbk-ty p{margin-top:6px;font-size:14px;line-height:1.5;color:var(--ink-2);max-width:30ch}
 .fbk-to svg{width:24px;height:24px;margin:0 auto;fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.fbk-board{align-self:stretch;display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--page) 55%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+/* the board's radius matches its padding, so the notes and posts in it clear its curve;
+   on a narrow screen the dialog and the board follow the outer board's curve, concentric */
+.fbk-board{align-self:stretch;display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--page) 55%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
 .fbk-note{padding:12px 14px;border-radius:12px;background:var(--yellow);color:var(--marker)}
 .fbk-note b{display:block;font-size:15px;font-weight:600}
 .fbk-note span{display:block;font-size:12.5px;color:rgba(21,21,20,.72)}
@@ -487,7 +487,8 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
   .loop-steps,.stack{grid-template-columns:repeat(2,minmax(0,1fr))}
   .loop-steps li:nth-child(2)::after{display:none}
   .loop-back{display:none}
-  .fbk{grid-template-columns:minmax(0,1fr)}
+  .fbk{grid-template-columns:minmax(0,1fr);padding:16px}
+  .fbk-dlg,.fbk-board{border-radius:10px}
   .fbk-to svg{transform:rotate(90deg)}
 }
 @media (max-width:640px){
@@ -625,7 +626,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <p class="lede">Clink &amp; Afterwork is two products that grew out of one project. Afterwork is a social network where students and junior professionals find their way into work they drive together. Clink is the dashboard for organising those projects, and it was never planned as a product at all.</p>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">01</span><h3>From client work to a product</h3><p>How the dashboard became Clink</p></div>
+      <div class="subhead"><h3>From client work to a product</h3><p>How the dashboard became Clink</p></div>
       <ol class="path stagger">
         <li><b>Client work</b><p>CNPT started out building things for other people, then set out to make a first service under its own name.</p></li>
         <li><b>A mentorship program</b><p>That service brought students and junior professionals into shared work. Afterwork was conceived here.</p></li>
@@ -634,7 +635,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       </ol>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">02</span><h3>Who did what</h3><p>Lead and review</p></div>
+      <div class="subhead"><h3>Who did what</h3><p>Lead and review</p></div>
       <p class="body-text small">I led the problem definition and built the product end to end, so the product decision and its implementation have to agree in one place, which is most of what the technical manager role comes down to. A teammate reviewed the work as it went, auditing the design and the feedback that came back from users.</p>
       <ul class="team-list">
         <li class="me"><span class="av">MP</span><div><b>Michael Joongmin Park</b><span>Problem definition, interaction design, full-&#8288;stack development</span></div><em class="you">Product Lead</em></li>
@@ -653,7 +654,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <p class="lede">I led the problem definition. Looking at the canvas workspaces teams already use, the same three problems kept coming up, and none of them was about storing things. They were about finding your way.</p>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">01</span><h3>What I found</h3><p>Three problems with canvas workspaces</p></div>
+      <div class="subhead"><h3>What I found</h3><p>Three problems with canvas workspaces</p></div>
       <div class="grid-3 stagger">
         <div class="card ic-card"><svg class="fi" aria-hidden="true"><use href="#cl-puzzle"/></svg><h4>Not intuitive</h4><p>An empty infinite surface asks a team to invent its own structure before it can start on the work.</p></div>
         <div class="card ic-card"><svg class="fi" aria-hidden="true"><use href="#cl-message-circle-off"/></svg><h4>Communication is hard to track</h4><p>What was said about a card, and what was decided, sits apart from the card, so the thread is hard to follow back.</p></div>
@@ -661,12 +662,12 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       </div>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">02</span><h3>Reframed on the first prototype</h3><p>The question the work started from</p></div>
+      <div class="subhead"><h3>Reframed on the first prototype</h3><p>The question the work started from</p></div>
       <p class="brief">How might people find their way, efficiently, inside a project that keeps growing?</p>
       <p class="brief-after lede">I led the build of Clink's first prototype, and it became the base for the question. Testing the direction against a working board, rather than a mockup, showed that a bigger canvas was not the answer; the way through it was. The exploration started there.</p>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">03</span><h3>Where a team's context goes</h3><p>Four places, one project</p></div>
+      <div class="subhead"><h3>Where a team's context goes</h3><p>Four places, one project</p></div>
       <div class="scatter-panel board">
         <div class="scatter" role="img" aria-label="Group chat, shared drive, task doc and email threads, crossed out, become one Clink board">
           <span>Group chat</span><span>Shared drive</span><span>Task doc</span><span>Email threads</span>
@@ -688,14 +689,14 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <p class="lede">Turning an internal tool into a product is a strategic call, not a design one. Two things made the case, and the strategy that followed was to expand it independently: keep it as our internal workflow tool, and grow it from there into something other teams can pick up.</p>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">01</span><h3>Two reasons</h3><p>What made the case</p></div>
+      <div class="subhead"><h3>Two reasons</h3><p>What made the case</p></div>
       <div class="grid-2 stagger">
         <div class="card ic-card"><svg class="fi" aria-hidden="true"><use href="#cl-trending-up"/></svg><h4>Market value</h4><p>Read against the tools teams already use, a workspace shaped around how a small team actually works together still looked worth making.</p></div>
         <div class="card ic-card"><svg class="fi" aria-hidden="true"><use href="#cl-kanban"/></svg><h4>Project management</h4><p>A small team rarely has someone whose whole job is coordinating it, so the coordinating has to live in the workspace itself. The dashboard was already doing that inside the program.</p></div>
       </div>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">02</span><h3>What the shift changed</h3><p>From our tool to anyone's</p></div>
+      <div class="subhead"><h3>What the shift changed</h3><p>From our tool to anyone's</p></div>
       <ul class="shift stagger">
         <li><svg class="fi" aria-hidden="true"><use href="#cl-package"/></svg><div><b>From sub-component to product</b><p>The dashboard stopped being scoped by the mentorship program and needed a direction of its own.</p></div></li>
         <li><svg class="fi" aria-hidden="true"><use href="#cl-book-open"/></svg><div><b>From our habits to the interface</b><p>Conventions we carried in our heads had to become things the interface states, because another team arrives without our context.</p></div></li>
@@ -713,7 +714,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <p class="lede">Clink is an infinite canvas where a block can be a document, a poll, an availability grid, a reference card or a conversation, all on one surface. Each of its three ideas answers one of the problems: blocks that join make the canvas easy to start, organizing keeps a growing board readable, and wayfinding keeps the talk and the way next to the work.</p>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">01</span><h3>Blocks</h3><p>Everything is a block, and blocks join up</p></div>
+      <div class="subhead"><h3>Blocks</h3><p>Everything is a block, and blocks join up</p></div>
       <div class="idea">
         <div>
           <p class="body-text">Write a note, drop in a PDF, paste a link, add a table, a chart, a to-do list or a calendar. Hold one block against another and they become one, the way a team builds a page together.</p>
@@ -728,7 +729,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       </div>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">02</span><h3>Organizing</h3><p>A growing project, kept tidy</p></div>
+      <div class="subhead"><h3>Organizing</h3><p>A growing project, kept tidy</p></div>
       <div class="idea">
         <div>
           <p class="body-text">Projects pile up fast: references, drafts, notes from every meeting. Every block lines up on the same grid, so the board still makes sense in week ten.</p>
@@ -743,7 +744,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       </div>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">03</span><h3>Wayfinding</h3><p>Always know where to go next</p></div>
+      <div class="subhead"><h3>Wayfinding</h3><p>Always know where to go next</p></div>
       <div class="idea">
         <div>
           <p class="body-text">Conversation points straight at the work. Come back after a weekend and Clink shows what changed and who changed it, so nobody has to ask where that file is.</p>
@@ -758,16 +759,16 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       </div>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">04</span><h3>How a team uses it</h3><p>The same four steps for two people or a studio</p></div>
+      <div class="subhead"><h3>How a team uses it</h3><p>The same four steps for two people or a studio</p></div>
       <ol class="steps stagger">
-        <li><svg class="pen step-pen" data-pen="s1" viewBox="0 0 120 76" aria-hidden="true"></svg><span class="sn">01</span><h4>Start from a template</h4><p>Task Management sets up a to-do list with progress and a calendar; Brainstorming adds idea sections and a vote.</p></li>
-        <li><svg class="pen step-pen" data-pen="s2" viewBox="0 0 120 76" aria-hidden="true"></svg><span class="sn">02</span><h4>Bring the team in</h4><p>Teammates join from the board's link as editors; a tutor or a client can join to view and comment.</p></li>
-        <li><svg class="pen step-pen" data-pen="s3" viewBox="0 0 120 76" aria-hidden="true"></svg><span class="sn">03</span><h4>Work on one canvas</h4><p>Drafts and references go up, tasks get split and dated, and the talk happens in comments and chat as you go.</p></li>
-        <li><svg class="pen step-pen" data-pen="s4" viewBox="0 0 120 76" aria-hidden="true"></svg><span class="sn">04</span><h4>Review and present</h4><p>Feedback on each draft, a vote on the options, and slides presented straight from the board.</p></li>
+        <li><svg class="pen step-pen" data-pen="s1" viewBox="0 0 120 76" aria-hidden="true"></svg><h4>Start from a template</h4><p>Task Management sets up a to-do list with progress and a calendar; Brainstorming adds idea sections and a vote.</p></li>
+        <li><svg class="pen step-pen" data-pen="s2" viewBox="0 0 120 76" aria-hidden="true"></svg><h4>Bring the team in</h4><p>Teammates join from the board's link as editors; a tutor or a client can join to view and comment.</p></li>
+        <li><svg class="pen step-pen" data-pen="s3" viewBox="0 0 120 76" aria-hidden="true"></svg><h4>Work on one canvas</h4><p>Drafts and references go up, tasks get split and dated, and the talk happens in comments and chat as you go.</p></li>
+        <li><svg class="pen step-pen" data-pen="s4" viewBox="0 0 120 76" aria-hidden="true"></svg><h4>Review and present</h4><p>Feedback on each draft, a vote on the options, and slides presented straight from the board.</p></li>
       </ol>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">05</span><h3>Everything on the board</h3><p>What a small team needs, nothing it has to set up</p></div>
+      <div class="subhead"><h3>Everything on the board</h3><p>What a small team needs, nothing it has to set up</p></div>
       <div class="tiles">
         <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h5>Real-time together</h5><p>Everyone edits the same board at once and sees who is around.</p></div>
         <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><h5>Comments and chat</h5><p>Talk about the work right where it is, with @mentions.</p></div>
@@ -795,7 +796,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <p class="lede">I took the full stack: the first prototype, then a real service with a closed beta. Every round ran the same loop. What I built went to real users, their feedback came back through a structure we ran ourselves, and a teammate's review of it set up the next round of interaction design.</p>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">01</span><h3>The loop</h3><p>One round, again and again</p></div>
+      <div class="subhead"><h3>The loop</h3><p>One round, again and again</p></div>
       <div class="loop" id="loop">
         <ol class="loop-steps">
           <li><svg class="fi" aria-hidden="true"><use href="#cl-code-xml"/></svg><span class="who">Me</span><b>Build</b><p>The board engine, the real-time back end and the server, in one pair of hands.</p></li>
@@ -807,7 +808,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       </div>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">02</span><h3>The full stack</h3><p>Prototype first, then a real service</p></div>
+      <div class="subhead"><h3>The full stack</h3><p>Prototype first, then a real service</p></div>
       <p class="body-text small">The first prototype was a board list and a board canvas. Making it a service people could rely on meant a back end that holds a team's board, its files and who is on it at the moment, and a way to let testers in before anyone else.</p>
       <ul class="stack stagger">
         <li><svg class="fi" aria-hidden="true"><use href="#cl-layout-dashboard"/></svg><div><b>Board engine</b><p>The canvas, its blocks and joins, docks, sorting, and a phone view that reads the board as a feed.</p></div></li>
@@ -817,7 +818,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       </ul>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">03</span><h3>A feedback structure of our own</h3><p>Try it: the product's dialog</p></div>
+      <div class="subhead"><h3>A feedback structure of our own</h3><p>Try it: the product's dialog</p></div>
       <p class="body-text small">Any board's help button opens Give feedback: a suggestion or a bug, a name, what happened and up to four screenshots. It lands as a card on a Clink board of our own, linked to the board it came from, with no email or account detail written in. Users' feedback is read on the same kind of board it is about.</p>
       <div class="fbk board">
         <div class="fbk-dlg" id="fbkDlg">
@@ -845,7 +846,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <p class="after">The posts are illustrative. The dialog, its wording and where a post goes are the product's.</p>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">04</span><h3>What the rounds changed</h3><p>Interaction design shipped in the closed beta</p></div>
+      <div class="subhead"><h3>What the rounds changed</h3><p>Interaction design shipped in the closed beta</p></div>
       <div class="grid-2 stagger">
         <div class="card ic-card"><svg class="fi" aria-hidden="true"><use href="#cl-smartphone"/></svg><h4>The board as a feed on phones</h4><p>On a phone the canvas reads as a chronological feed that scrolls like a page; nothing has to be dragged.</p></div>
         <div class="card ic-card"><svg class="fi" aria-hidden="true"><use href="#cl-layers"/></svg><h4>Sections that find each other</h4><p>Sort by section places sections that are about the same thing one under another, not only ones that share words.</p></div>
@@ -865,14 +866,14 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <p class="lede">A board is easier to show than to describe, so Clink is explained in two films and a set of drawings, all made from the product's own pieces and drawn in one marker ink.</p>
     </div>
     <div class="block reveal" id="film">
-      <div class="subhead"><span class="no">01</span><h3>How Clink works</h3><p>The explainer film</p></div>
+      <div class="subhead"><h3>How Clink works</h3><p>The explainer film</p></div>
       <div class="film board">
         <video controls playsinline preload="none" width="1280" height="720" poster="assets/images/clink-how-it-works.webp" src="assets/video/clink-how-it-works.mp4" aria-label="How Clink works: Mark asks how to do things, and Jane shows him on a Clink board"></video>
       </div>
       <div class="film-cap"><p>An animated two-person explainer: Mark asks how to do things, and Jane shows him. The film is an HTML page that draws every frame from one clock, so it scrubs, stays in sync with the voices and exports to MP4 frame by frame.</p><span class="len">4&nbsp;min · with sound</span></div>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">02</span><h3>One hand-&#8288;drawn voice</h3><p>The film's marker ink, everywhere</p></div>
+      <div class="subhead"><h3>One hand-&#8288;drawn voice</h3><p>The film's marker ink, everywhere</p></div>
       <p class="body-text small">The film's Jane and Mark and its doodles carry the brand: black marker ink, the showcase's yellow and white paper cards, the line roughened like a marker's and redrawn twelve times a second. The showcase at the top of this page is the other film. The drawings here are the product page's own, run from the same script.</p>
       <div class="cast-panel board">
         <div class="cast" aria-hidden="true"><svg class="dd dd-compass" data-cast="compass" viewBox="0 0 300 300"></svg><svg class="dd dd-jane" data-cast="jane" viewBox="0 0 300 300"></svg><svg class="dd dd-mouth" data-cast="mouth" viewBox="0 0 300 300"></svg><svg class="dd dd-mark" data-cast="mark" viewBox="0 0 300 300"></svg><svg class="dd dd-dividers" data-cast="dividers" viewBox="0 0 300 300"></svg></div>
@@ -891,11 +892,11 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <p class="lede">Clink &amp; Afterwork is a work in progress, incubating through 2026 and 2027. The lesson I would carry forward is about where products come from: this one came out of building something else carefully enough to notice what we kept needing, and the sub-component turned out to be the part with a future of its own.</p>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">01</span><h3>The open question</h3><p>What incubation is for</p></div>
+      <div class="subhead"><h3>The open question</h3><p>What incubation is for</p></div>
       <p class="lede body-text">Conventions that are obvious to the people who made them have to become obvious to a team that was not in the room. Every internal tool meets that question on the way out, and the loop of building, hearing back and reviewing is how Clink answers it.</p>
     </div>
     <div class="block reveal">
-      <div class="subhead"><span class="no">02</span><h3>Next on the board</h3><p>What comes after the beta</p></div>
+      <div class="subhead"><h3>Next on the board</h3><p>What comes after the beta</p></div>
       <ul class="next stagger">
         <li><svg class="fi" aria-hidden="true"><use href="#cl-plug"/></svg><div><b>Your other apps <em>Coming soon</em></b><p>Google Drive, Notion, Asana, Figma, Discord and Canvas, brought onto the board.</p></div></li>
         <li><svg class="fi" aria-hidden="true"><use href="#cl-sparkles"/></svg><div><b>Your AI, on the board <em>Coming soon</em></b><p>Connect an AI app you already use and ask it about the board, through Clink MCP.</p></div></li>
@@ -1293,7 +1294,7 @@ const clamp01 = x => Math.min(1, Math.max(0, x));
   const v = document.getElementById('showcase'), rail = document.getElementById('rail'), now = document.getElementById('railNow'), btn = document.getElementById('playBtn');
   const BEATS = [['Blocks', 0], ['Comments', 12], ['Votes', 16], ['To-dos', 22], ['Availability', 29], ['Chat', 36], ['The board', 44]];
   const END = 60;
-  rail.innerHTML = BEATS.map(([n], i) => `<button type="button" data-i="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${n}<i></i></button>`).join('');
+  rail.innerHTML = BEATS.map(([n], i) => `<button type="button" data-i="${i}">${n}<i></i></button>`).join('');
   const bs = [...rail.children];
   let loaded = false, held = REDUCED, seen = false, raf = 0;
   const load = () => { if (loaded) return; loaded = true; v.src = v.dataset.src; };
