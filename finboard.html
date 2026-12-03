@@ -437,11 +437,13 @@ main{overflow-x:clip}
 /* reflection and close */
 .reflect .lede{max-width:62ch}
 /* impact: the images still to come hold their place in the brand colour */
-.im-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
-.im-ph i{display:block;aspect-ratio:3/2;border-radius:var(--r-panel);background:var(--brand)}
-.im-q{margin-top:var(--gap)}
+.im-ph{container-type:inline-size}
+.im-ph i{display:block;height:calc((100cqw - var(--gap)) / 3);border-radius:var(--r-panel);background:var(--brand)}
+@media (max-width:640px){.im-ph i{height:auto;aspect-ratio:2/1}}
+/* what people said sits on the page itself, in the page's own ink */
+.im-q{margin:clamp(32px,3.4vw,48px) 0 0}
 .im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.38;font-weight:500;letter-spacing:-.018em;max-width:40ch}
-.im-q figcaption{margin-top:18px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.im-q figcaption{margin-top:14px;font-size:13px;line-height:1.45;color:var(--ink-3)}
 .im-t{max-width:62ch}
 .im-t p+p{margin-top:1em}
 /* the roadmap: two directions, the one under way marked */
@@ -1378,8 +1380,8 @@ main{overflow-x:clip}
       <div class="subhead"><h3>From inside a bank</h3><p>An interview, November 17, 2026</p></div>
       <div>
         <!-- image placeholders: replace each <i> with an <img> -->
-        <div class="im-ph" aria-hidden="true"><i></i><i></i></div>
-        <figure class="panel im-q">
+        <div class="im-ph" aria-hidden="true"><i></i></div>
+        <figure class="im-q">
           <blockquote><p>Concepts like this, around access to account information, are on banks’ radar. For security reasons, none of them is in development yet.</p></blockquote>
           <figcaption>Former TD engineer, security department · Interview, November 17, 2026</figcaption>
         </figure>

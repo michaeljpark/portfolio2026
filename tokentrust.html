@@ -217,11 +217,14 @@ main{overflow-x:clip}
 .stack{display:grid;gap:16px;min-width:0;align-content:start}
 .mt-l{margin-top:clamp(72px,8vw,112px)}
 /* impact: the images still to come hold their place in the brand colour */
-.im-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
-.im-ph i{display:block;aspect-ratio:3/2;border-radius:var(--r-panel);background:var(--brand)}
-.im-qs{margin-top:var(--gap)}
+.im-ph{container-type:inline-size}
+.im-ph i{display:block;height:calc((100cqw - var(--gap)) / 3);border-radius:var(--r-panel);background:var(--brand)}
+@media (max-width:640px){.im-ph i{height:auto;aspect-ratio:2/1}}
+/* what people said sits on the page itself, in the page's own ink */
+.im-qs{margin-top:clamp(32px,3.4vw,48px)}
+.im-q{margin:0}
 .im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.34;font-weight:300;letter-spacing:-.015em}
-.im-q figcaption{margin-top:16px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.im-q figcaption{margin-top:14px;font-size:13px;line-height:1.45;color:var(--ink-3)}
 .im-t{max-width:62ch}
 .im-t p+p{margin-top:1em}
 
@@ -1390,10 +1393,10 @@ html[data-theme="dark"] figure.diagram svg{filter:invert(1) hue-rotate(180deg)}
     </div>
     <div class="block reveal"><div class="subhead"><span class="sh-ico"><svg class="lc" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" pathLength="1" style="transition-delay:120ms"/><path d="M8 12a2 2 0 0 0 2-2V8H8" pathLength="1" style="transition-delay:260ms"/><path d="M14 12a2 2 0 0 0 2-2V8h-2" pathLength="1" style="transition-delay:400ms"/></svg></span><div><h3>What people said</h3><p>The survey, 24 February to 9 March 2026</p></div></div><div>
       <!-- image placeholders: replace each <i> with an <img> -->
-      <div class="im-ph" aria-hidden="true"><i></i><i></i></div>
+      <div class="im-ph" aria-hidden="true"><i></i></div>
       <div class="grid-2 im-qs">
-        <figure class="panel im-q"><p>86% of the people who answered accepted the idea of being refunded for the data they give AI.</p><figcaption>Google Form · 24 February to 9 March 2026 · 28 answers</figcaption></figure>
-        <figure class="panel im-q"><p>81% already saw a pricing problem in AI before they heard what TokenTrust proposes.</p><figcaption>Google Form · 24 February to 9 March 2026 · 28 answers</figcaption></figure>
+        <figure class="im-q"><p>86% of the people who answered accepted the idea of being refunded for the data they give AI.</p><figcaption>Google Form · 24 February to 9 March 2026 · 28 answers</figcaption></figure>
+        <figure class="im-q"><p>81% already saw a pricing problem in AI before they heard what TokenTrust proposes.</p><figcaption>Google Form · 24 February to 9 March 2026 · 28 answers</figcaption></figure>
       </div>
     </div></div>
     <div class="block mt-l reveal"><div class="subhead"><span class="sh-ico"><svg class="lc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" pathLength="1" style="transition-delay:120ms"/><path d="M9 18h6" pathLength="1" style="transition-delay:260ms"/><path d="M10 22h4" pathLength="1" style="transition-delay:400ms"/></svg></span><div><h3>My read</h3><p>What the answers tell me</p></div></div><div class="lede im-t"><p>The survey answered the question the team set out with: if data has value, would people accept being paid for it? Most would, and most already felt the pricing was off. The doubt sat elsewhere, in whether they could see what happens to their data and whether a refund would make their usage harder to follow.</p><p>That tells me trust is earned in the receipt, not the promise. People accept the idea; they will believe it when they can see the calculation.</p></div></div>

@@ -191,11 +191,14 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .body-text{max-width:66ch}
 .body-text+*{margin-top:28px}
 /* impact: the images still to come hold their place in the brand colour */
-.im-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.im-ph i{display:block;aspect-ratio:3/2;border-radius:20px;background:var(--yellow)}
-.im-qs{margin-top:12px}
+.im-ph{container-type:inline-size}
+.im-ph i{display:block;height:calc((100cqw - 12px) / 3);border-radius:20px;background:var(--yellow)}
+@media (max-width:640px){.im-ph i{height:auto;aspect-ratio:2/1}}
+/* what people said sits on the page itself, in the page's own ink */
+.im-qs{margin-top:clamp(32px,3.4vw,48px);gap:28px var(--gap)}
+.im-q{margin:0}
 .im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.38;font-weight:500;letter-spacing:-.018em}
-.im-q figcaption{margin-top:16px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.im-q figcaption{margin-top:14px;font-size:13px;line-height:1.45;color:var(--ink-3)}
 .im-t{max-width:62ch}
 
 /* at a glance */
@@ -927,10 +930,10 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <div class="subhead"><h3>What testers said</h3><p>The closed beta, November 2026</p></div>
       <div>
         <!-- image placeholders: replace each <i> with an <img> -->
-        <div class="im-ph" aria-hidden="true"><i></i><i></i></div>
+        <div class="im-ph" aria-hidden="true"><i></i></div>
         <div class="grid-2 im-qs">
-          <figure class="card im-q"><p>“I like the idea of the workspace having no edges and the docks are a good idea.”</p><figcaption>Closed-beta tester · feedback board, November 23, 2026</figcaption></figure>
-          <figure class="card im-q"><p>One tester moved a term of coursework onto a single board, from thesis drafts to class notes, kept it there into December and filed about twenty notes on how to make it better.</p><figcaption>Closed-beta tester · their own board, October 29 to December 1, 2026</figcaption></figure>
+          <figure class="im-q"><p>“I like the idea of the workspace having no edges and the docks are a good idea.”</p><figcaption>Closed-beta tester · feedback board, November 23, 2026</figcaption></figure>
+          <figure class="im-q"><p>One tester moved a term of coursework onto a single board, from thesis drafts to class notes, kept it there into December and filed about twenty notes on how to make it better.</p><figcaption>Closed-beta tester · their own board, October 29 to December 1, 2026</figcaption></figure>
         </div>
       </div>
     </div>

@@ -1320,11 +1320,13 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
 .cs-sub p{margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--grey);max-width:24ch}
 .cs-body{grid-column:2;min-width:0}
 /* impact: the images still to come hold their place in OnGen's red */
-.im-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.im-ph i{display:block;aspect-ratio:3/2;border-radius:var(--r);background:#FC413D}
-.im-q{margin:14px 0 0;background:var(--raise);border-radius:var(--r);padding:var(--cp)}
+.im-ph{container-type:inline-size}
+.im-ph i{display:block;height:calc((100cqw - 14px) / 3);border-radius:var(--r);background:#FC413D}
+@media (max-width:640px){.im-ph i{height:auto;aspect-ratio:2/1}}
+/* what people said sits on the page itself, in the page's own ink */
+.im-q{margin:clamp(32px,3.4vw,48px) 0 0}
 .im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.38;font-weight:500;letter-spacing:-.018em;max-width:40ch}
-.im-q figcaption{margin-top:16px;font-size:13px;line-height:1.45;color:var(--grey)}
+.im-q figcaption{margin-top:14px;font-size:13px;line-height:1.45;color:var(--grey)}
 .im-t p+p{margin-top:1em}
 /* whatever follows a paragraph in a block starts one step down */
 .cs-body > .cs-text + *{margin-top:28px}
@@ -2179,7 +2181,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         <div class="cs-sub"><h3>What visitors said</h3><p>GradEX 111, May 6 to 10, 2026</p></div>
         <div class="cs-body">
           <!-- image placeholders: replace each <i> with an <img> -->
-          <div class="im-ph" aria-hidden="true"><i></i><i></i></div>
+          <div class="im-ph" aria-hidden="true"><i></i></div>
           <figure class="im-q"><p>“If a service like this expands, I think it would really help me be aware of what I’m going to do, in an ambient environment.”</p><figcaption>Visitor · GradEX 111, May 2026</figcaption></figure>
         </div>
       </div>
