@@ -1300,7 +1300,7 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
 /* a photo from the field, under the chapter’s words and on their column */
 .cs-head .cs-photo{grid-column:2;margin:16px 0 0}
 .cs-photo img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:24px;background:var(--raise)}
-.cs-photo .ph{display:block;aspect-ratio:2/1;border-radius:24px;background:#FC413D}
+.cs-photo.r2 img{aspect-ratio:2/1}
 .cs-photo figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--grey)}
 /* on a phone the photo is only ~120px tall, so its corners tighten with it */
 @media (max-width:640px){.cs-photo img{border-radius:16px}}
@@ -1890,8 +1890,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         <div class="cs-tag">How it works</div>
         <h2 class="cs-h2" id="howTitle">A Context Adaptive Model. <span class="soft">Every show is shaped by the user’s context.</span></h2>
         <p class="cs-lede">OnGen reads the user’s context, their calendar, mail, AI chats and where they are, and adapts each show to it: when it airs, how long it runs and what it covers. The panel below steps through the working prototype one card at a time, and each card can be used directly.</p>
-        <!-- image placeholder: replace the <i> with an <img> -->
-        <figure class="cs-photo" aria-hidden="true"><i class="ph"></i></figure>
+        <figure class="cs-photo r2"><img src="assets/images/ongen-phone-mockup.webp" width="1560" height="780" loading="lazy" decoding="async" alt="A phone at an angle showing OnGen’s home screen: the App Connector with Gmail, mail, Claude and ChatGPT connected, a Google Home Mini smart speaker connected, and the upcoming Commute Briefing with a red play button"></figure>
       </div>
       <div class="cs-block og-tour" id="ogTour">
         <div class="cs-sub og-tour-head">
