@@ -1321,9 +1321,10 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
 .cs-sub p{margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--grey);max-width:24ch}
 .cs-body{grid-column:2;min-width:0}
 /* impact: the images still to come hold their place in OnGen's red */
-.im-ph{container-type:inline-size}
-.im-ph i{display:block;height:calc((100cqw - 14px) / 3);border-radius:var(--r);background:#FC413D}
-@media (max-width:640px){.im-ph i{height:auto;aspect-ratio:2/1}}
+.im-ph{container-type:inline-size;margin:0}
+/* the photo is cropped by the frame: the crowd sits low in it, so the frame holds on the people */
+.im-ph i,.im-ph img{display:block;width:100%;height:calc((100cqw - 14px) / 3);border-radius:var(--r);background:#FC413D;object-fit:cover;object-position:50% 80%}
+@media (max-width:640px){.im-ph i,.im-ph img{height:auto;aspect-ratio:2/1}}
 /* what people said sits on the page itself, in the page's own ink */
 .im-q{margin:clamp(32px,3.4vw,48px) 0 0}
 .im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.38;font-weight:500;letter-spacing:-.018em;max-width:40ch}
@@ -2182,8 +2183,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
       <div class="cs-block">
         <div class="cs-sub"><h3>What visitors said</h3><p>GradEX 111, May 6 to 10, 2026</p></div>
         <div class="cs-body">
-          <!-- image placeholders: replace each <i> with an <img> -->
-          <div class="im-ph" aria-hidden="true"><i></i></div>
+          <figure class="im-ph"><img src="assets/images/ongen-gradex-floor.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="Visitors crowd the GradEX 111 floor at OCAD University, talking and moving between project booths under a white industrial ceiling"></figure>
           <figure class="im-q"><p>“If a service like this expands, I think it would really help me be aware of what I’m going to do, in an ambient environment.”</p><figcaption>Visitor · GradEX 111, May 2026</figcaption></figure>
         </div>
       </div>
