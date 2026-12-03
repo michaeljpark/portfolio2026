@@ -281,6 +281,23 @@ main{overflow-x:clip}
 .steps li.on{color:#fff}
 .demo-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
 .demo-act .btn{min-width:0}
+/* the widget tour: six features in one panel; the stage and the panel keep their size while the feature changes */
+.tour-t,.tour-sides{display:grid}
+.tour-t>*,.tour-sides>*{grid-area:1/1}
+.tour-sides{align-items:center}
+.tour-nav{display:flex;align-items:center;gap:4px;margin-top:24px}
+.tour-dots{display:flex;align-items:center;padding:0 4px}
+.tour-dots button{height:36px;padding:0 3px;display:grid;place-items:center}
+.tour-dots button::before{content:"";display:block;width:8px;height:8px;border-radius:4px;background:var(--ctl-2);transition:width .4s var(--spring),background .3s}
+.tour-dots button:hover::before{background:var(--ink-3)}
+.tour-dots button[aria-current="true"]{cursor:default}
+.tour-dots button[aria-current="true"]::before{width:22px;background:#fff}
+.tour-stage{position:relative;aspect-ratio:1;overflow:hidden;background:var(--stage);border-radius:calc(var(--r-panel) - clamp(12px,1.4vw,18px))}
+.tour-stage>.tl{position:absolute;inset:0;width:auto;aspect-ratio:auto;border-radius:0}
+/* one feature leaves before the next arrives, each sliding a little the way the tour moves */
+.tl{opacity:0;visibility:hidden;transform:translateX(calc(var(--dir,1) * -16px));transition:opacity .18s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+.tl.on{opacity:1;visibility:visible;transform:none;transition:opacity .32s var(--ease) .14s,transform .55s var(--spring) .14s,visibility 0s}
+.tl.pre{transform:translateX(calc(var(--dir,1) * 16px));transition:none}
 .dots{display:flex;gap:6px;align-items:center;margin:0 6px}
 .dots span{display:block;width:8px;height:8px;border-radius:4px;background:var(--ctl-2);transition:width .4s var(--spring),background .3s}
 .dots span.on{width:22px;background:#fff}
@@ -419,6 +436,14 @@ main{overflow-x:clip}
 
 /* reflection and close */
 .reflect .lede{max-width:62ch}
+/* impact: the images still to come hold their place in the brand colour */
+.im-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.im-ph i{display:block;aspect-ratio:3/2;border-radius:var(--r-panel);background:var(--brand)}
+.im-q{margin-top:var(--gap)}
+.im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.38;font-weight:500;letter-spacing:-.018em;max-width:40ch}
+.im-q figcaption{margin-top:18px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.im-t{max-width:62ch}
+.im-t p+p{margin-top:1em}
 /* the roadmap: two directions, the one under way marked */
 .road-c{background:var(--surface)}
 .road-h{display:flex;justify-content:space-between;align-items:center;min-height:24px;margin-bottom:18px}
@@ -568,12 +593,19 @@ main{overflow-x:clip}
   .block>*:not(.subhead){grid-column:1}
   .subhead p{max-width:none}
   .offset{margin-left:0}
+  .tour-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .tour-t{flex:1;min-width:0}
+  .tour-nav{flex:none;margin:0}
 }
 @media (max-width:860px){
   .grid-2,.grid-3,.viz,.lab-g,.apps,.close-links{grid-template-columns:minmax(0,1fr)}
   .grid-3{row-gap:40px}
   .demo{grid-template-columns:minmax(0,1fr);gap:8px}
   .demo-side{padding:10px 8px 8px}
+  .tour-stage{width:min(100%,480px);justify-self:center}
+  /* in one column the text sits right under the stage and the panel takes the height of the feature on show */
+  .tour-sides{display:block;position:relative}
+  .tour-sides>.tl:not(.on){position:absolute;left:0;right:0;top:0}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
   .astats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
@@ -597,7 +629,9 @@ main{overflow-x:clip}
   .block+.block{margin-top:64px}
   .panel{border-radius:20px;padding:20px}
   .demo{padding:10px}
-  .demo .fs,.demo .mini{border-radius:10px}
+  .demo .fs,.demo .mini,.tour-stage{border-radius:10px}
+  .im-ph i{border-radius:20px}
+  .tour-head{flex-direction:column;align-items:stretch;gap:14px}
   /* on a phone the rail keeps all seven moments in one row as plain segments; the moment's name sits below it */
   .rail{gap:4px;padding:2px 12px 0}
   .rail button{align-items:center;padding:14px 0 13px;font-size:0;line-height:1}
@@ -839,6 +873,7 @@ main{overflow-x:clip}
       <button data-go="widgets">Widgets</button>
       <button data-go="prototype">Prototype</button>
       <button data-go="audit">Audit</button>
+      <button data-go="impact">Impact</button>
       <button data-go="reflection">Reflection</button>
       <span class="ind" aria-hidden="true"></span>
     </nav>
@@ -1076,111 +1111,92 @@ main{overflow-x:clip}
     <div class="sec-head reveal">
       <div class="tag">The widgets</div>
       <h2 class="h2" id="wgTitle">Banking data, before the apps.</h2>
-      <p class="lede">The motion at the top runs on the same components as the cards below. Each card is live HTML: tap, swipe and press it the way you would on the Home Screen.</p>
+      <p class="lede">The motion at the top runs on the same components as the widgets below. Each one is live HTML: tap, swipe and press it the way you would on the Home Screen.</p>
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><h3>From alert to widget</h3><p>A bank text becomes something you can read</p></div>
-      <div class="panel demo reveal" id="demoAlert">
-        <div class="fs" style="--ar:4/3" aria-label="Interactive: a bank text alert that turns into a locked finboard widget and unlocks with Face ID"></div>
-        <div class="demo-side">
-          <div class="t">Tap the card, or use the button</div>
-          <ol class="steps"><li>A bank text alert lands on the Home Screen</li><li>It becomes a locked finboard widget</li><li>Face ID unlocks it in the Dynamic Island</li></ol>
-          <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Turn it into a widget</button></div>
-          <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-message-square-text"/></svg><span><b>Alert to widget</b><span class="pr"><span class="vh">Problem: </span>The bank’s text alert ends with “review your activity in the app”, so seeing anything means a login.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The same alert becomes a finboard widget that shows the activity on the Home Screen.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-lock"/></svg><span><b>Private by default</b><span class="pr"><span class="vh">Problem: </span>Spending on the Home Screen can be read by anyone who picks up the phone.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The summary stays locked until Face ID confirms it’s you.</span></span></span></li></ul>
+      <div class="subhead reveal tour-head">
+        <div class="tour-t">
+          <div class="tl on"><h3>From alert to widget</h3><p>A bank text becomes something you can read</p></div>
+          <div class="tl" aria-hidden="true"><h3>Read aloud</h3><p>Today's summary, then one action</p></div>
+          <div class="tl" aria-hidden="true"><h3>Not relevant</h3><p>The ordinary widget makes way</p></div>
+          <div class="tl" aria-hidden="true"><h3>One card, four readings</h3><p>Swipe to the mode you read best</p></div>
+          <div class="tl" aria-hidden="true"><h3>Widget controls</h3><p>Set the limit without opening the app</p></div>
+          <div class="tl" aria-hidden="true"><h3>Dynamic Island</h3><p>Three Live Activities, each in every size</p></div>
         </div>
+        <div class="tour-nav" role="group" aria-label="Widgets"><button class="round" type="button" id="tourPrev" aria-label="Previous widget"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4"/></svg></button><span class="tour-dots" id="tourDots"></span><button class="round" type="button" id="tourNext" aria-label="Next widget"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3l4 4-4 4"/></svg></button></div>
       </div>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>Read aloud</h3><p>Today's summary, then one action</p></div>
-      <div class="panel demo reveal" id="demoRead">
-        <div class="fs" style="--ar:4/3" aria-label="Interactive: the unlocked widget reads today's summary aloud and turns its question into a Set $40 button"></div>
-        <div class="demo-side">
-          <div class="t">Press play, then answer</div>
-          <ol class="steps"><li>Today's summary is ready</li><li>It reads the day aloud, and the island becomes a Live Activity</li><li>The forward-looking range is marked as it's read</li><li>The question becomes one button</li></ol>
-          <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Play today's summary</button></div>
-          <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-audio-lines"/></svg><span><b>Spoken summary</b><span class="pr"><span class="vh">Problem: </span>A widget full of numbers still has to be read and worked out, and the people most overwhelmed skip it.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Today’s spending is read aloud in a few sentences, and the Dynamic Island carries it as a Live Activity.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-highlighter"/></svg><span><b>What’s ahead, marked</b><span class="pr"><span class="vh">Problem: </span>In a full summary, the part you can still act on is easy to miss.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Only the forward-looking range, $35–&#8288;55 tonight, is highlighted.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-circle-check"/></svg><span><b>One-tap action</b><span class="pr"><span class="vh">Problem: </span>Acting on a summary usually means opening the app and finding the right setting.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The closing question becomes a button that sets tonight’s cap from the widget.</span></span></span></li></ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>Not relevant</h3><p>The ordinary widget makes way</p></div>
-      <div class="panel demo reveal" id="demoSplit">
-        <div class="fs" style="--ar:4/3" aria-label="Interactive: the ordinary stocks widget is marked not relevant and splits into the Daily Tracker and the finboard app icon"></div>
-        <div class="demo-side">
-          <div class="t">Tap the ordinary widget</div>
-          <ol class="steps"><li>A market widget nobody reads for spending</li><li>Marked not relevant, it greys out into a droplet</li><li>It splits into the Daily Tracker and the app icon</li></ol>
-          <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Mark it not relevant</button></div>
-          <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-layout-grid"/></svg><span><b>Space reused</b><span class="pr"><span class="vh">Problem: </span>Home Screen space is already taken by widgets that say nothing about spending.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The irrelevant widget’s slot becomes the Daily Tracker and the app icon, so the screen gets no busier.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-gauge"/></svg><span><b>Today at a glance</b><span class="pr"><span class="vh">Problem: </span>Bank widgets show a balance, and a balance doesn’t say how today is going.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The Daily Tracker shows today’s spending, −&#8288;$57.30, the moment it appears.</span></span></span></li></ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>One card, four readings</h3><p>Swipe to the mode you read best</p></div>
-      <div class="panel demo reveal" id="demoSwipe">
-        <div class="fs" style="--ar:1" aria-label="Interactive: the small widget switches between four visual modes, the Daily Tracker, Transactions, the Weekly Trend and Until Payday"></div>
-        <div class="demo-side">
-          <div class="t">Swipe the card left or right</div>
-          <ol class="steps"><li>Daily Tracker: the day as one number</li><li>Transactions: the day as a list</li><li>Weekly Trend: the week as a chart</li><li>Until Payday: what's left, per day</li></ol>
-          <div class="demo-act"><button class="round" type="button" data-prev aria-label="Previous reading"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4"/></svg></button><span class="dots" data-dots></span><button class="round" type="button" data-next aria-label="Next reading"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3l4 4-4 4"/></svg></button></div>
-          <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-sliders-horizontal"/></svg><span><b>Visual modes, by preference</b><span class="pr"><span class="vh">Problem: </span>People read money differently: some want one number, some a list, some a trend. One fixed layout suits only some of them.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The small widget switches between four visual modes, so each person keeps the one they read best.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-gallery-horizontal"/></svg><span><b>Switched on the Home Screen</b><span class="pr"><span class="vh">Problem: </span>Changing what an iOS widget shows means pressing and holding to edit it, or opening the app.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>A swipe on the card changes the mode in place.</span></span></span></li></ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>Widget controls</h3><p>Set the limit without opening the app</p></div>
-      <div class="panel demo reveal" id="demoCtl">
-        <div class="mini" style="--ar:393/452" data-w="393" data-h="452">
-          <div class="mini-in" style="width:393px;height:452px">
-            <div class="island" id="ctlIsland" style="left:133px;top:11px;width:127px;height:37.33px;border-radius:18.67px">
-              <div class="lay" id="ctlLa"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 12px"><svg width="17" height="14" viewBox="27 0 280 236" style="color:var(--brand)"><use href="#fbLogo"/></svg><span style="font-size:15px;font-variant-numeric:tabular-nums" id="ctlLaAmt">−&#8288;$4.75</span></div></div>
+      <div class="panel demo tour reveal" id="tour" role="region" aria-roledescription="carousel" aria-label="Six widgets">
+        <div class="tour-stage">
+          <div class="fs tl on" data-l="fs" aria-label="Interactive: a bank text alert that turns into a locked finboard widget and unlocks with Face ID"></div>
+          <div class="mini fit tl" data-l="ctl" data-w="393" data-h="452">
+            <div class="mini-in" style="width:393px;height:452px">
+              <div class="island" id="ctlIsland" style="left:133px;top:11px;width:127px;height:37.33px;border-radius:18.67px">
+                <div class="lay" id="ctlLa"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 12px"><svg width="17" height="14" viewBox="27 0 280 236" style="color:var(--brand)"><use href="#fbLogo"/></svg><span style="font-size:15px;font-variant-numeric:tabular-nums" id="ctlLaAmt">−&#8288;$4.75</span></div></div>
+              </div>
+              <div class="w-shell" style="left:27.5px;top:66px;width:338px;height:158px;padding:14px 16px">
+                <div class="w-row"><span class="w-k">Today</span><span class="w-k" id="ctlLimTop">Limit $40</span></div>
+                <div class="w-row" style="margin-top:8px;justify-content:flex-start;gap:8px;align-items:baseline"><span class="w-amt" id="ctlSpent"><small>$</small>23.50</span><span class="w-k" id="ctlLeft">$16.50 left</span></div>
+                <div class="w-bar" id="ctlBar" style="margin-top:10px"><i style="width:59%"></i></div>
+                <div class="w-swap"><ul class="w-tx" id="ctlTx"><li><span>Tim Hortons<small>TD ••2075</small></span><b>−&#8288;$7.85</b></li><li><span>Presto<small>Scotiabank ••6390</small></span><b>−&#8288;$3.30</b></li></ul><div class="w-ai off" id="ctlAi"><svg width="14" height="14" aria-hidden="true"><use href="#iSpark"/></svg><p><b>AI Accountant</b> <span id="ctlAiTx">Already over the new limit.</span></p></div></div>
+              </div>
+              <div class="lbl12" style="left:196.5px;top:230px">Today</div>
+              <div class="w-shell" style="left:27.5px;top:258px;width:338px;height:158px;padding:14px 16px">
+                <div class="w-row"><span class="w-v" style="font-weight:600">Controls</span><span class="w-k">Student plan</span></div>
+                <div class="w-row" style="margin-top:12px"><label class="w-k" for="ctlRange" style="color:#fff;font-size:15px;line-height:20px">Daily limit</label><span class="w-v" style="font-size:15px;line-height:20px" id="ctlLim">$40</span></div>
+                <input class="ios-range" id="ctlRange" type="range" min="10" max="80" step="5" value="40" style="height:34px;margin-top:0">
+                <div class="w-row" style="margin-top:4px;align-items:center"><span id="ctlPushL" style="font-size:15px;line-height:20px">Push notifications</span><button class="ios-switch" id="ctlPush" type="button" role="switch" aria-checked="true" aria-labelledby="ctlPushL"></button></div>
+              </div>
+              <div class="lbl12" style="left:196.5px;top:422px">Controls</div>
             </div>
-            <div class="w-shell" style="left:27.5px;top:66px;width:338px;height:158px;padding:14px 16px">
-              <div class="w-row"><span class="w-k">Today</span><span class="w-k" id="ctlLimTop">Limit $40</span></div>
-              <div class="w-row" style="margin-top:8px;justify-content:flex-start;gap:8px;align-items:baseline"><span class="w-amt" id="ctlSpent"><small>$</small>23.50</span><span class="w-k" id="ctlLeft">$16.50 left</span></div>
-              <div class="w-bar" id="ctlBar" style="margin-top:10px"><i style="width:59%"></i></div>
-              <div class="w-swap"><ul class="w-tx" id="ctlTx"><li><span>Tim Hortons<small>TD ••2075</small></span><b>−&#8288;$7.85</b></li><li><span>Presto<small>Scotiabank ••6390</small></span><b>−&#8288;$3.30</b></li></ul><div class="w-ai off" id="ctlAi"><svg width="14" height="14" aria-hidden="true"><use href="#iSpark"/></svg><p><b>AI Accountant</b> <span id="ctlAiTx">Already over the new limit.</span></p></div></div>
+          </div>
+          <div class="mini fit tl" data-l="isl" data-w="393" data-h="392">
+            <div class="mini-in" style="width:393px;height:392px">
+              <div class="island" id="isl" style="left:72px;top:18px;width:250px;height:37.33px;border-radius:18.67px"></div>
+              <svg class="tap-ring" id="islRing" width="393" height="392" viewBox="0 0 393 392" aria-hidden="true"><path opacity="0"/><path opacity="0"/></svg>
+              <div class="lbl12" id="islLbl" style="left:196.5px;top:65px">Compact</div>
+              <div class="la-lock" id="laLock" style="top:100px"></div>
+              <div class="lbl12" id="lockLbl" style="left:196.5px;top:220px">Lock Screen</div>
             </div>
-            <div class="lbl12" style="left:196.5px;top:230px">Today</div>
-            <div class="w-shell" style="left:27.5px;top:258px;width:338px;height:158px;padding:14px 16px">
-              <div class="w-row"><span class="w-v" style="font-weight:600">Controls</span><span class="w-k">Student plan</span></div>
-              <div class="w-row" style="margin-top:12px"><label class="w-k" for="ctlRange" style="color:#fff;font-size:15px;line-height:20px">Daily limit</label><span class="w-v" style="font-size:15px;line-height:20px" id="ctlLim">$40</span></div>
-              <input class="ios-range" id="ctlRange" type="range" min="10" max="80" step="5" value="40" style="height:34px;margin-top:0">
-              <div class="w-row" style="margin-top:4px;align-items:center"><span id="ctlPushL" style="font-size:15px;line-height:20px">Push notifications</span><button class="ios-switch" id="ctlPush" type="button" role="switch" aria-checked="true" aria-labelledby="ctlPushL"></button></div>
-            </div>
-            <div class="lbl12" style="left:196.5px;top:422px">Controls</div>
           </div>
         </div>
-        <div class="demo-side">
-          <div class="t">Drag the limit, flip push, charge a card</div>
-          <ol class="steps" id="ctlSteps"><li>Drag the daily-limit slider in place</li><li>The new limit saves with no app launch</li><li>Today's bar recalculates, or the AI Accountant flags an overspend</li></ol>
-          <div class="demo-act"><button class="btn btn-brand" type="button" id="ctlCharge">Charge $4.75 at Jimmy's Coffee</button><button class="btn btn-text" type="button" id="ctlReset">Reset</button></div>
-          <p class="state-line" id="ctlState" aria-live="polite"><b>Under the limit.</b> $16.50 left of today's $40.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>Dynamic Island</h3><p>Three Live Activities, each in every size</p></div>
-      <div class="panel demo reveal" id="demoIsl">
-        <div class="mini" style="--ar:393/392" data-w="393" data-h="392">
-          <div class="mini-in" style="width:393px;height:392px">
-            <div class="island" id="isl" style="left:72px;top:18px;width:250px;height:37.33px;border-radius:18.67px"></div>
-            <svg class="tap-ring" id="islRing" width="393" height="392" viewBox="0 0 393 392" aria-hidden="true"><path opacity="0"/><path opacity="0"/></svg>
-            <div class="lbl12" id="islLbl" style="left:196.5px;top:65px">Compact</div>
-            <div class="la-lock" id="laLock" style="top:100px"></div>
-            <div class="lbl12" id="lockLbl" style="left:196.5px;top:220px">Lock Screen</div>
+        <div class="tour-sides">
+          <div class="demo-side tl on" role="group" aria-roledescription="slide" aria-label="From alert to widget" data-a="Interactive: a bank text alert that turns into a locked finboard widget and unlocks with Face ID">
+            <div class="t">Tap the card, or use the button</div>
+            <ol class="steps"><li>A bank text alert lands on the Home Screen</li><li>It becomes a locked finboard widget</li><li>Face ID unlocks it in the Dynamic Island</li></ol>
+            <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Turn it into a widget</button></div>
+            <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-message-square-text"/></svg><span><b>Alert to widget</b><span class="pr"><span class="vh">Problem: </span>The bank’s text alert ends with “review your activity in the app”, so seeing anything means a login.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The same alert becomes a finboard widget that shows the activity on the Home Screen.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-lock"/></svg><span><b>Private by default</b><span class="pr"><span class="vh">Problem: </span>Spending on the Home Screen can be read by anyone who picks up the phone.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The summary stays locked until Face ID confirms it’s you.</span></span></span></li></ul>
           </div>
-        </div>
-        <div class="demo-side">
-          <div class="t">Pick an activity, then a size</div>
-          <div class="seg" role="tablist" aria-label="Live Activity" id="islKind"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-k="tx">Transaction</button><button role="tab" aria-selected="false" data-k="cap">Tonight’s cap</button><button role="tab" aria-selected="false" data-k="read">Read aloud</button></div>
-          <div class="seg" role="tablist" aria-label="Size" id="islSize" style="margin-top:10px"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="false" data-s="min">Minimal</button><button role="tab" aria-selected="true" data-s="cmp">Compact</button><button role="tab" aria-selected="false" data-s="exp">Expanded</button></div>
-          <ul class="how" style="margin-top:24px"><li><svg class="fi" aria-hidden="true"><use href="#fb-maximize-2"/></svg><span><b>Every size, designed</b><span class="pr"><span class="vh">Problem: </span>iOS decides how much room the island gets, from a small circle to a full card, so a message written for one size breaks in the others.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Each activity is drawn at every size: Minimal keeps the mark, the ring or the sound bars, Compact adds the number, and Expanded adds the detail and the one action, Set $40. Tap the island to step through them.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-smartphone"/></svg><span><b>Lock Screen</b><span class="pr"><span class="vh">Problem: </span>Unlocking the phone just to check a number is a step people skip.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Each activity also has a Lock Screen version that reads before the phone unlocks, and today’s summary can set tonight’s cap from there.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-accessibility"/></svg><span><b>Reduce Motion</b><span class="pr"><span class="vh">Problem: </span>Moving sound bars can be uncomfortable for people who are sensitive to motion.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>With Reduce Motion on, the read-aloud’s sound bars and waveform hold still.</span></span></span></li></ul>
+          <div class="demo-side tl" role="group" aria-roledescription="slide" aria-label="Read aloud" data-a="Interactive: the unlocked widget reads today's summary aloud and turns its question into a Set $40 button">
+            <div class="t">Press play, then answer</div>
+            <ol class="steps"><li>Today's summary is ready</li><li>It reads the day aloud, and the island becomes a Live Activity</li><li>The forward-looking range is marked as it's read</li><li>The question becomes one button</li></ol>
+            <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Play today's summary</button></div>
+            <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-audio-lines"/></svg><span><b>Spoken summary</b><span class="pr"><span class="vh">Problem: </span>A widget full of numbers still has to be read and worked out, and the people most overwhelmed skip it.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Today’s spending is read aloud in a few sentences, and the Dynamic Island carries it as a Live Activity.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-highlighter"/></svg><span><b>What’s ahead, marked</b><span class="pr"><span class="vh">Problem: </span>In a full summary, the part you can still act on is easy to miss.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Only the forward-looking range, $35–&#8288;55 tonight, is highlighted.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-circle-check"/></svg><span><b>One-tap action</b><span class="pr"><span class="vh">Problem: </span>Acting on a summary usually means opening the app and finding the right setting.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The closing question becomes a button that sets tonight’s cap from the widget.</span></span></span></li></ul>
+          </div>
+          <div class="demo-side tl" role="group" aria-roledescription="slide" aria-label="Not relevant" data-a="Interactive: the ordinary stocks widget is marked not relevant and splits into the Daily Tracker and the finboard app icon">
+            <div class="t">Tap the ordinary widget</div>
+            <ol class="steps"><li>A market widget nobody reads for spending</li><li>Marked not relevant, it greys out into a droplet</li><li>It splits into the Daily Tracker and the app icon</li></ol>
+            <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Mark it not relevant</button></div>
+            <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-layout-grid"/></svg><span><b>Space reused</b><span class="pr"><span class="vh">Problem: </span>Home Screen space is already taken by widgets that say nothing about spending.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The irrelevant widget’s slot becomes the Daily Tracker and the app icon, so the screen gets no busier.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-gauge"/></svg><span><b>Today at a glance</b><span class="pr"><span class="vh">Problem: </span>Bank widgets show a balance, and a balance doesn’t say how today is going.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The Daily Tracker shows today’s spending, −&#8288;$57.30, the moment it appears.</span></span></span></li></ul>
+          </div>
+          <div class="demo-side tl" role="group" aria-roledescription="slide" aria-label="One card, four readings" data-a="Interactive: the small widget switches between four visual modes, the Daily Tracker, Transactions, the Weekly Trend and Until Payday">
+            <div class="t">Swipe the card, or use the button</div>
+            <ol class="steps"><li>Daily Tracker: the day as one number</li><li>Transactions: the day as a list</li><li>Weekly Trend: the week as a chart</li><li>Until Payday: what's left, per day</li></ol>
+            <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Swipe to Transactions</button></div>
+            <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-sliders-horizontal"/></svg><span><b>Visual modes, by preference</b><span class="pr"><span class="vh">Problem: </span>People read money differently: some want one number, some a list, some a trend. One fixed layout suits only some of them.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The small widget switches between four visual modes, so each person keeps the one they read best.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-gallery-horizontal"/></svg><span><b>Switched on the Home Screen</b><span class="pr"><span class="vh">Problem: </span>Changing what an iOS widget shows means pressing and holding to edit it, or opening the app.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>A swipe on the card changes the mode in place.</span></span></span></li></ul>
+          </div>
+          <div class="demo-side tl" role="group" aria-roledescription="slide" aria-label="Widget controls">
+            <div class="t">Drag the limit, flip push, charge a card</div>
+            <ol class="steps" id="ctlSteps"><li>Drag the daily-limit slider in place</li><li>The new limit saves with no app launch</li><li>Today's bar recalculates, or the AI Accountant flags an overspend</li></ol>
+            <div class="demo-act"><button class="btn btn-brand" type="button" id="ctlCharge">Charge $4.75 at Jimmy's Coffee</button><button class="btn btn-text" type="button" id="ctlReset">Reset</button></div>
+            <p class="state-line" id="ctlState" aria-live="polite"><b>Under the limit.</b> $16.50 left of today's $40.</p>
+          </div>
+          <div class="demo-side tl" role="group" aria-roledescription="slide" aria-label="Dynamic Island">
+            <div class="t">Pick an activity, then a size</div>
+            <div class="seg" role="tablist" aria-label="Live Activity" id="islKind"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-k="tx">Transaction</button><button role="tab" aria-selected="false" data-k="cap">Tonight’s cap</button><button role="tab" aria-selected="false" data-k="read">Read aloud</button></div>
+            <div class="seg" role="tablist" aria-label="Size" id="islSize" style="margin-top:10px"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="false" data-s="min">Minimal</button><button role="tab" aria-selected="true" data-s="cmp">Compact</button><button role="tab" aria-selected="false" data-s="exp">Expanded</button></div>
+            <ul class="how" style="margin-top:24px"><li><svg class="fi" aria-hidden="true"><use href="#fb-maximize-2"/></svg><span><b>Every size, designed</b><span class="pr"><span class="vh">Problem: </span>iOS decides how much room the island gets, from a small circle to a full card, so a message written for one size breaks in the others.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Each activity is drawn at every size: Minimal keeps the mark, the ring or the sound bars, Compact adds the number, and Expanded adds the detail and the one action, Set $40. Tap the island to step through them.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-smartphone"/></svg><span><b>Lock Screen</b><span class="pr"><span class="vh">Problem: </span>Unlocking the phone just to check a number is a step people skip.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Each activity also has a Lock Screen version that reads before the phone unlocks, and today’s summary can set tonight’s cap from there.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-accessibility"/></svg><span><b>Reduce Motion</b><span class="pr"><span class="vh">Problem: </span>Moving sound bars can be uncomfortable for people who are sensitive to motion.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>With Reduce Motion on, the read-aloud’s sound bars and waveform hold still.</span></span></span></li></ul>
+          </div>
         </div>
       </div>
     </div>
@@ -1346,6 +1362,36 @@ main{overflow-x:clip}
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="sec" id="impact" data-chapter="Impact" aria-labelledby="imTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag">Impact</div>
+      <h2 class="h2" id="imTitle">Banks are watching the idea. <span class="soft">Security is what holds it back.</span></h2>
+      <p class="lede">finboard is a concept, so the test of its impact is whether the people who build banking take the problem seriously. In November 2026 I put it to someone who had worked on exactly that side of a bank.</p>
+    </div>
+    <div class="block reveal">
+      <div class="subhead"><h3>From inside a bank</h3><p>An interview, November 17, 2026</p></div>
+      <div>
+        <!-- image placeholders: replace each <i> with an <img> -->
+        <div class="im-ph" aria-hidden="true"><i></i><i></i></div>
+        <figure class="panel im-q">
+          <blockquote><p>Concepts like this, around access to account information, are on banks’ radar. For security reasons, none of them is in development yet.</p></blockquote>
+          <figcaption>Former TD engineer, security department · Interview, November 17, 2026</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="block reveal">
+      <div class="subhead"><h3>My read</h3><p>What the interview tells me</p></div>
+      <div class="lede im-t"><p>The need is not in question: a bank’s security side does not track ideas nobody wants. What stands in the way is trust in where the data goes once it leaves the app.</p><p>finboard was designed around that objection from the start. The summary stays locked until Face ID confirms it is the owner looking, the widget shows only what the person chose to show, and nothing is read aloud unless asked. The interface already meets the bank halfway; what is missing is the infrastructure that lets a bank prove it.</p></div>
+    </div>
+    <div class="block reveal">
+      <div class="subhead"><h3>Vision</h3><p>Where finboard goes</p></div>
+      <div class="lede im-t"><p>Reading your own money should not start with a login. I see finboard as the reading layer a bank hands its data to: consent-based connections across banks, unlocking on the device, and widgets measured against WCAG on every layer. When a bank can say yes to that on security grounds, spending moves onto the Home Screen for everyone, starting with the people a full banking app overwhelms most.</p></div>
     </div>
   </div>
 </section>
@@ -1968,6 +2014,11 @@ function FinStage(host, opt) {
     setS($('small'), 'transform', `scale(${sc(33.25, 34.0, .45).toFixed(4)})`);
     setS($('icon'), 'transform', `scale(${sc(33.35, 34.1, .35).toFixed(4)})`);
   }
+  /* a stage that changes framing fades the parts the new framing leaves out, instead of switching them off */
+  function applyVis() {
+    if (!opt.vis) return;
+    for (const k in opt.vis) { const v = opt.vis[k], el = $(k); if (v < 1) el.style.opacity = (parseFloat(el.style.opacity || 1) * v).toFixed(3); el.style.visibility = v < .002 ? 'hidden' : ''; }
+  }
   /* a fluid stage keeps its height in points and widens to the box, so the film can run 16:9 or 4:3 */
   function fit() {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
@@ -1980,7 +2031,7 @@ function FinStage(host, opt) {
   return {
     host, K,
     measure,
-    draw(t, rt) { RT = rt; applyCam(t); render(t); applyLit(t); },
+    draw(t, rt) { RT = rt; applyCam(t); render(t); applyLit(t); applyVis(); },
     setHint(h) { if (h !== hint) { hint = h; hintT0 = RT; } }
   };
 }
@@ -2026,56 +2077,155 @@ function Film() {
   };
 }
 
-/* ---- demo cards: hold a frame, play a segment on each interaction ---- */
-function Demo(id, cfg) {
-  const el = document.getElementById(id), host = el.querySelector('.fs');
-  const st = FinStage(host, { cam: cfg.cam, lit: cfg.lit || [1, 1], W: 1080, H: 1080, fluid: true, hide: cfg.hide, fade: cfg.fade });
-  const steps = [...el.querySelectorAll('.steps li')], actBtn = el.querySelector('[data-act]');
-  let t = cfg.start, rt = 0, q = [], si = 0, idle = 0, busy = false, shown = false;
-  const S = () => cfg.states[si];
+/* ---- the widget tour: six features in one panel. The first four are moments of the film, so they share one stage and
+   going on to the next is the film's own camera move; the last two are hand-built and trade places with the stage ---- */
+function Tour() {
+  const root = document.getElementById('tour'), frame = root.querySelector('.tour-stage'), host = frame.querySelector('.fs');
+  const layers = [...frame.children], sides = [...root.querySelectorAll('.tour-sides > .demo-side')];
+  const heads = [...document.querySelectorAll('.tour-t > .tl')];
+  const prevB = document.getElementById('tourPrev'), nextB = document.getElementById('tourNext'), dotsEl = document.getElementById('tourDots');
+  /* framings for a square stage: wide enough for the 359pt alert, low on the Home Screen, and the 2x2 alone */
+  const TOP = { x: 196.5, y: 131, z: 1.875 }, LOW = { x: 196.5, y: 353, z: 1.875 }, TWO = { x: 106.5, y: 353, z: 3.27 };
+  const SC = [
+    { l: 'fs', cam: TOP, vis: { ord: 0, ordLab: 0 }, start: .9, intro: [.9, 2.6],
+      states: [
+        { hint: 'banner', btn: 'Turn it into a widget', go: [{ to: 4.5 }], next: 1 },
+        { btn: 'Unlock with Face ID', go: [{ to: 8.3 }], next: 2 },
+        { last: true, go: [{ jump: .9, fade: true }, { to: 2.6 }], next: 0 }
+      ], stepOf: t => t < 3.0 ? 0 : t < 5.0 ? 1 : 2 },
+    { l: 'fs', cam: TOP, vis: { ord: 0, ordLab: 0 }, start: 8.3,
+      states: [
+        { hint: 'play', btn: "Play today's summary", go: [{ to: ACT.morph[1] + .3, speed: 1.35 }], next: 1 },
+        { hint: 'act', btn: 'Set $40', go: [{ jump: ACT.tap[0] - .05 }, { to: ACT.tap[1] + .7 }], next: 2 },
+        { last: true, go: [{ jump: 8.3, fade: true }], next: 0 }
+      ], stepOf: t => t < 8.6 ? 0 : t < wordT(KW[0]) ? 1 : t < ACT.morph[0] ? 2 : 3 },
+    { l: 'fs', cam: LOW, vis: { fb: 0, fbLab: 0, island: 0 }, start: 18.9,
+      states: [
+        { hint: 'ord', btn: 'Try finboard', go: [{ to: 23.9 }], next: 1 },
+        { last: true, go: [{ jump: 18.9, fade: true }], next: 0 }
+      ], stepOf: t => t < 19.3 ? 0 : t < 20.7 ? 1 : 2 },
+    /* Until Payday runs to 31.15 so every digit of the dial lands */
+    { l: 'fs', cam: TWO, vis: { fb: 0, fbLab: 0, icon: 0, iconLab: 0, island: 0, ord: 0, goo: 0 }, start: 24.2, swipe: true,
+      states: [
+        { hint: 'card', btn: 'Swipe to Transactions', go: [{ to: 25.6 }], next: 1 },
+        { btn: 'Swipe to Weekly Trend', go: [{ jump: 26.95 }, { to: 28.3 }], next: 2, back: [{ to: 24.2 }], prev: 0 },
+        { btn: 'Swipe to Until Payday', go: [{ jump: 29.3 }, { to: 31.15 }], next: 3, back: [{ to: 26.95 }, { jump: 25.6 }], prev: 1 },
+        { last: true, go: [{ jump: 24.2, fade: true }], next: 0, back: [{ to: 29.3 }, { jump: 28.3 }], prev: 2 }
+      ] },
+    { l: 'ctl' },
+    { l: 'isl' }
+  ];
+  const VK = ['ord', 'ordLab', 'fb', 'fbLab', 'island', 'icon', 'iconLab', 'goo'];
+  const visOf = j => { const o = {}; VK.forEach(k => { o[k] = SC[j].vis && k in SC[j].vis ? SC[j].vis[k] : 1; }); return o; };
+  const cam = { ...SC[0].cam }, vis = visOf(0);
+  const st = FinStage(host, { cam, lit: [1, 1], W: 1080, H: 1080, fluid: true, vis });
+  const inner = host.firstElementChild;
+  const NEXT = 'Next<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3l4 4-4 4"/></svg>';
+
+  let cur = 0, t = SC[0].start, rt = 0, q = [], si = 0, idle = 0, busy = false, shown = false, tr = null, fsUntil = 0;
+  const S = () => SC[cur].states[si];
+  const onStage = () => SC[cur].l === 'fs';
   /* a tap while a segment plays finishes it at once; the next tap moves on */
   function flush() { while (q.length) { const a = q.shift(); if ('state' in a) si = a.state; else if ('jump' in a) t = a.jump; else t = a.to; } }
   function go(actions, next) { q = actions.map(a => ({ ...a })); q.push({ state: next }); idle = 0; }
-  function advance() { if (busy) return; if (q.length) { flush(); return; } const s = S(); if (s.go) go(s.go, s.next); }
-  function back() { if (busy) return; if (q.length) { flush(); return; } const s = S(); if (s.back) go(s.back, s.prev); }
+  function advance() { if (tr || busy || !onStage()) return; if (q.length) { flush(); return; } const s = S(); if (s.go) go(s.go, s.next); }
+  function back() { if (tr || busy || !onStage()) return; if (q.length) { flush(); return; } const s = S(); if (s.back) go(s.back, s.prev); }
+  const atEnd = () => onStage() && !tr && !busy && !q.length && !!S().last;
+
+  /* the end state of a film feature shows Next and Replay; Next goes on to the following feature in place */
+  SC.forEach((s, i) => {
+    s.title = heads[i].querySelector('h3').textContent;
+    if (s.l !== 'fs') return;
+    s.steps = [...sides[i].querySelectorAll('.steps li')];
+    s.act = sides[i].querySelector('[data-act]');
+    s.replay = document.createElement('button');
+    s.replay.type = 'button'; s.replay.className = 'btn btn-ctl'; s.replay.textContent = 'Replay'; s.replay.hidden = true;
+    s.act.after(s.replay);
+    s.act.addEventListener('click', () => { if (cur !== i) return; if (atEnd()) show(i + 1); else advance(); });
+    s.replay.addEventListener('click', () => { if (cur === i) advance(); });
+  });
   function sync() {
-    const s = S(), cur = cfg.stepOf ? cfg.stepOf(t, si) : si;
-    steps.forEach((li, i) => { li.classList.toggle('on', i === cur); li.classList.toggle('done', i < cur); });
-    /* the end state shows Next and Replay; once Replay is pressed the first step's label is back at once */
-    const end = atEnd(), lab = end ? 'next' : s.last ? cfg.states[s.next].btn : s.btn;
-    if (actBtn && actBtn._l !== lab) {
-      actBtn._l = lab;
-      actBtn.innerHTML = end ? 'Next<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3l4 4-4 4"/></svg>' : lab;
-      if (end && nextBlock) actBtn.setAttribute('aria-label', 'Next: ' + nextBlock.querySelector('h3').textContent); else actBtn.removeAttribute('aria-label');
-      if (replayBtn) replayBtn.hidden = !end;
+    if (!onStage()) return;
+    const s = SC[cur], now = S(), c = s.stepOf ? s.stepOf(t, si) : si;
+    s.steps.forEach((li, i) => { li.classList.toggle('on', i === c); li.classList.toggle('done', i < c); });
+    const end = atEnd(), lab = end ? 'next' : now.last ? s.states[now.next].btn : now.btn;
+    if (s.act._l !== lab) {
+      s.act._l = lab;
+      s.act.innerHTML = end ? NEXT : lab;
+      if (end) s.act.setAttribute('aria-label', 'Next: ' + SC[cur + 1].title); else s.act.removeAttribute('aria-label');
+      s.replay.hidden = !end;
     }
-    cfg.sync && cfg.sync(si, !!q.length);
   }
-  /* at the end the brand button moves on to the next card, and Replay sits to its right in dark grey */
-  const nextBlock = el.closest('.block').nextElementSibling;
-  let replayBtn = null;
-  if (actBtn && cfg.states.some(s => s.last)) {
-    replayBtn = document.createElement('button');
-    replayBtn.type = 'button'; replayBtn.className = 'btn btn-ctl'; replayBtn.textContent = 'Replay'; replayBtn.hidden = true;
-    actBtn.after(replayBtn);
-    replayBtn.addEventListener('click', advance);
+
+  /* moving between two film features: from the end of one straight into the next, the stage plays on and the camera
+     glides, as in the film; any other move fades the stage down and up while the camera travels */
+  function land() {
+    const s = SC[cur]; si = 0; idle = 0; q = [];
+    if (s.l === 'fs' && s.intro) { if (REDUCED) t = s.intro[1]; else { t = s.intro[0]; q = [{ to: s.intro[1] }]; } }
   }
-  function atEnd() { return !!S().last && !q.length && !busy; }
-  function onAct() {
-    if (!atEnd()) { advance(); return; }
-    if (!nextBlock) return;
-    nextBlock.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
-    const f = nextBlock.querySelector('[data-act],[data-next],button'); f && f.focus({ preventScroll: true });
+  function applyTr() {
+    const k = tr.k, e = eIO(k);
+    cam.x = lerp(tr.cA.x, tr.cB.x, e); cam.y = lerp(tr.cA.y, tr.cB.y, e); cam.z = Math.exp(lerp(Math.log(tr.cA.z), Math.log(tr.cB.z), e));
+    if (tr.glide) { t = lerp(tr.tA, tr.tB, k); VK.forEach(v => { vis[v] = lerp(tr.vA[v], tr.vB[v], e); }); return; }
+    const m = .42;
+    if (k >= m && !tr.swapped) { tr.swapped = true; t = tr.tB; Object.assign(vis, tr.vB); }
+    inner.style.transition = 'none';
+    inner.style.opacity = (k < m ? 1 - eIO(k / m) : eIO((k - m) / (1 - m))).toFixed(3);
   }
+  function endTr() { tr.k = 1; applyTr(); inner.style.opacity = ''; inner.style.transition = ''; tr = null; land(); }
+  function swapTo(list, j, dir) {
+    list.forEach((x, i) => {
+      const on = x.classList.contains('on');
+      if (i === j && !on) { x.style.setProperty('--dir', dir); x.classList.add('pre'); void x.offsetWidth; x.classList.remove('pre'); x.classList.add('on'); }
+      else if (i !== j && on) { x.style.setProperty('--dir', dir); x.classList.remove('on'); }
+      if (x.closest('.tour-stage')) return;
+      x.inert = i !== j; if (i === j) x.removeAttribute('aria-hidden'); else x.setAttribute('aria-hidden', 'true');
+    });
+  }
+  function show(j) {
+    if (j === cur || j < 0 || j >= SC.length) return;
+    if (tr) endTr();
+    const i = cur, dir = j > i ? 1 : -1, A = SC[i], B = SC[j];
+    const natural = A.l === 'fs' && B.l === 'fs' && j === i + 1 && atEnd() && B.start >= t - .01 && B.start - t < 2;
+    q = []; busy = false; host.classList.remove('fade');
+    cur = j;
+    if (B.l === 'fs') {
+      if (A.l !== 'fs' || REDUCED) { Object.assign(cam, B.cam); Object.assign(vis, visOf(j)); t = B.start; land(); }
+      else { tr = { glide: natural, k: 0, dur: natural ? 1.05 : .8, cA: { ...cam }, cB: B.cam, vA: { ...vis }, vB: visOf(j), tA: t, tB: B.start, swapped: false }; si = 0; }
+      host.setAttribute('aria-label', sides[j].dataset.a);
+    } else if (A.l === 'fs') fsUntil = rt + .6;
+    swapTo(layers, layers.findIndex(x => x.dataset.l === B.l), dir);
+    swapTo(sides, j, dir); swapTo(heads, j, dir);
+    navSync(); sync();
+  }
+
+  /* the feature nav: chevrons and a dot per feature */
+  SC.forEach(s => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', s.title); dotsEl.appendChild(d); });
+  const dots = [...dotsEl.children];
+  dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+  prevB.addEventListener('click', () => show(cur - 1));
+  nextB.addEventListener('click', () => show(cur + 1));
+  prevB.parentElement.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    show(cur + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault();
+  });
+  function navSync() {
+    dots.forEach((d, i) => d.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+    prevB.disabled = cur === 0; nextB.disabled = cur === SC.length - 1;
+  }
+  navSync();
+  sides.forEach((x, i) => { x.inert = i !== cur; });
+
   const ctl = {
-    onShow() { if (!shown) { shown = true; if (cfg.intro && !REDUCED) { t = cfg.intro[0]; q = [{ to: cfg.intro[1] }]; } } },
+    onShow() { if (!shown) { shown = true; if (cur === 0) land(); } },
     tick(dt) {
       rt += dt;
-      if (q.length && !busy) {
+      if (tr) { tr.k = Math.min(1, tr.k + dt / tr.dur); applyTr(); if (tr.k >= 1) endTr(); }
+      else if (onStage() && q.length && !busy) {
         const a = q[0];
-        if ('state' in a) { si = a.state; q.shift(); idle = 0; }
+        if ('state' in a) { si = a.state; q.shift(); }
         else if ('jump' in a) {
-          if (a.fade && !REDUCED) { busy = true; host.classList.add('fade'); setTimeout(() => { t = a.jump; q.shift(); host.classList.remove('fade'); busy = false; }, 170); }
+          if (a.fade && !REDUCED) { busy = true; host.classList.add('fade'); setTimeout(() => { if (!busy) return; t = a.jump; q.shift(); host.classList.remove('fade'); busy = false; }, 170); }
           else { t = a.jump; q.shift(); }
         } else {
           const sp = REDUCED ? 1e3 : (a.speed || 1) * dt;
@@ -2084,76 +2234,23 @@ function Demo(id, cfg) {
         }
         idle = 0;
       } else idle += dt;
-      st.setHint(!q.length && idle > 1.4 && S().hint ? S().hint : null);
-      st.draw(t, rt); sync();
+      if (onStage() || rt < fsUntil) { st.setHint(onStage() && !tr && !q.length && idle > 1.4 && S().hint ? S().hint : null); st.draw(t, rt); }
+      sync();
     }
   };
-  if (actBtn) actBtn.addEventListener('click', onAct);
-  const prev = el.querySelector('[data-prev]'), next = el.querySelector('[data-next]');
-  prev && prev.addEventListener('click', back);
-  next && next.addEventListener('click', advance);
-  /* tap advances; on the swipe card a horizontal drag goes either way */
+  /* a tap on the stage moves the feature on a step; on the four readings a horizontal drag goes either way */
   let x0 = null, y0 = 0;
   host.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
   host.addEventListener('pointerup', e => {
     if (x0 === null) return;
     const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-    if (cfg.swipe && Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? advance() : back(); return; }
+    if (SC[cur].swipe && Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? advance() : back(); return; }
     if (Math.abs(dx) < 10 && Math.abs(dy) < 10) advance();
   });
   host.addEventListener('pointercancel', () => { x0 = null; });
-  watch(host, ctl);
-  ctl.st = st; ctl.peek = () => ({ t: +t.toFixed(3), si, q: q.length, busy });
+  watch(frame, ctl);
+  ctl.st = st; ctl.show = show; ctl.peek = () => ({ cur, t: +t.toFixed(3), si, q: q.length, busy, tr: !!tr });
   return ctl;
-}
-
-const DEMOS = [];
-function buildDemos() {
-  DEMOS.push(Demo('demoAlert', {
-    /* only the alert, the widget it becomes and the island: no market widget underneath; the lock takes no touch hint */
-    cam: { x: 196.5, y: 132, z: 2.5 }, start: .9, intro: [.9, 2.6], hide: ['ord', 'ordLab'],
-    states: [
-      { hint: 'banner', btn: 'Turn it into a widget', go: [{ to: 4.5 }], next: 1 },
-      { btn: 'Unlock with Face ID', go: [{ to: 8.3 }], next: 2 },
-      { last: true, go: [{ jump: .9, fade: true }, { to: 2.6 }], next: 0 }
-    ],
-    stepOf: t => t < 3.0 ? 0 : t < 5.0 ? 1 : 2
-  }));
-  DEMOS.push(Demo('demoRead', {
-    cam: { x: 196.5, y: 132, z: 2.5 }, start: 8.3, hide: ['ord', 'ordLab'],
-    states: [
-      { hint: 'play', btn: "Play today's summary", go: [{ to: ACT.morph[1] + .3, speed: 1.35 }], next: 1 },
-      { hint: 'act', btn: 'Set $40', go: [{ jump: ACT.tap[0] - .05 }, { to: ACT.tap[1] + .7 }], next: 2 },
-      { last: true, go: [{ jump: 8.3, fade: true }], next: 0 }
-    ],
-    stepOf: t => t < 8.6 ? 0 : t < wordT(KW[0]) ? 1 : t < ACT.morph[0] ? 2 : 3
-  }));
-  DEMOS.push(Demo('demoSplit', {
-    cam: { x: 196.5, y: 353, z: 2.5 }, start: 18.9, hide: ['fb', 'fbLab', 'island'],
-    states: [
-      { hint: 'ord', btn: 'Try finboard', go: [{ to: 23.9 }], next: 1 },
-      { last: true, go: [{ jump: 18.9, fade: true }], next: 0 }
-    ],
-    stepOf: t => t < 19.3 ? 0 : t < 20.7 ? 1 : 2
-  }));
-  const sw = Demo('demoSwipe', {
-    /* the 2x2 alone, filling the frame; Until Payday runs to 31.15 so every digit of the dial lands */
-    cam: { x: 106.5, y: 353, z: 3.27 }, start: 24.2, swipe: true, hide: ['fb', 'fbLab', 'icon', 'iconLab', 'island', 'ord', 'goo'],
-    states: [
-      { hint: 'card', go: [{ to: 25.6 }], next: 1 },
-      { go: [{ jump: 26.95 }, { to: 28.3 }], next: 2, back: [{ to: 24.2 }], prev: 0 },
-      { go: [{ jump: 29.3 }, { to: 31.15 }], next: 3, back: [{ to: 26.95 }, { jump: 25.6 }], prev: 1 },
-      { go: [{ jump: 24.2, fade: true }], next: 0, back: [{ to: 29.3 }, { jump: 28.3 }], prev: 2 }
-    ],
-    sync(si, moving) {
-      const el = document.getElementById('demoSwipe');
-      el.querySelectorAll('[data-dots] span').forEach((d, i) => d.classList.toggle('on', i === si));
-      el.querySelector('[data-prev]').disabled = si === 0;
-    }
-  });
-  const dots = document.querySelector('#demoSwipe [data-dots]');
-  dots.setAttribute('aria-hidden', 'true'); dots.innerHTML = '<span></span>'.repeat(4);
-  DEMOS.push(sw);
 }
 
 /* ==========================================================================
@@ -2161,8 +2258,14 @@ function buildDemos() {
    ========================================================================== */
 /* scale an iOS-point canvas to its box */
 function fitMini(el) {
-  const inner = el.querySelector('.mini-in'), W = +el.dataset.w;
-  const f = () => { inner.style.transform = `scale(${el.clientWidth / W})`; };
+  const inner = el.querySelector('.mini-in'), W = +el.dataset.w, H = +el.dataset.h;
+  const f = () => {
+    const w = el.clientWidth, h = el.clientHeight;
+    if (!el.classList.contains('fit')) { inner.style.transform = `scale(${w / W})`; return; }
+    /* in the tour a card sits whole and centred in the square stage */
+    const k = Math.min(w / W, h / H);
+    inner.style.transform = `translate(${((w - W * k) / 2).toFixed(2)}px, ${((h - H * k) / 2).toFixed(2)}px) scale(${k})`;
+  };
   new ResizeObserver(f).observe(el); f();
 }
 document.querySelectorAll('.mini').forEach(fitMini);
@@ -2927,8 +3030,9 @@ function seg(root, onPick) {
 /* start the stages once the fonts are in, so the read-out measures true */
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
   const film = Film();
-  buildDemos();
-  [film.st, ...DEMOS.map(d => d.st)].forEach(s => s.measure());
+  const tour = Tour();
+  window.TOUR = tour;
+  [film.st, tour.st].forEach(s => s.measure());
   watch(document.getElementById('filmStage'), film);
 });
 </script>

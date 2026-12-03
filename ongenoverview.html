@@ -1319,6 +1319,13 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
 .cs-sub h3{font-size:20px;line-height:1.25;letter-spacing:-.02em}
 .cs-sub p{margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--grey);max-width:24ch}
 .cs-body{grid-column:2;min-width:0}
+/* impact: the images still to come hold their place in OnGen's red */
+.im-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.im-ph i{display:block;aspect-ratio:3/2;border-radius:var(--r);background:#FC413D}
+.im-q{margin:14px 0 0;background:var(--raise);border-radius:var(--r);padding:var(--cp)}
+.im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.38;font-weight:500;letter-spacing:-.018em;max-width:40ch}
+.im-q figcaption{margin-top:16px;font-size:13px;line-height:1.45;color:var(--grey)}
+.im-t p+p{margin-top:1em}
 /* whatever follows a paragraph in a block starts one step down */
 .cs-body > .cs-text + *{margin-top:28px}
 .cs-body > .fx-wide,.cs-body > .r-find,.cs-body > .wx-methods,.cs-body > .r-verdict,.cs-body > .p-grid{margin-top:0}
@@ -1333,6 +1340,32 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
 .cs-demo-side{min-width:0}
 .cs-demo-side .p-how{margin-top:22px}
 @media (min-width:861px){.cs-demo-side{position:sticky;top:calc(var(--nav) + 40px)}}
+/* how it works as one panel: the stage keeps its size while the card changes; titles and notes change in place */
+.og-tour .p-ch{padding:0;border:0}
+.og-tour-t,.og-tour-sides{display:grid}
+.og-tour-t>*,.og-tour-sides>*{grid-area:1/1}
+.og-tour-grid,.og-tour-sides{align-items:center}
+@media (min-width:861px){.og-tour .cs-demo-side{position:relative;top:auto}}
+.og-tour-nav{display:flex;align-items:center;gap:6px;margin-top:24px}
+.og-nb{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:12px;background:#232323;color:#F2F2EF;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);cursor:pointer;transition:background .2s,opacity .2s}
+.og-nb:hover{background:#2E2E2E}
+.og-nb:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.45)}
+.og-nb:disabled{opacity:.3;cursor:default}
+.og-nb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme="light"] .og-nb{background:#F3F3F0;color:#141414;box-shadow:none}
+html[data-theme="light"] .og-nb:hover{background:#E6E6E2}
+html[data-theme="light"] .og-nb:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.12)}
+.og-dots{display:flex;align-items:center;padding:0 4px}
+.og-dots button{height:40px;padding:0 3px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.og-dots button::before{content:"";display:block;width:6px;height:6px;border-radius:3px;background:var(--dim);transition:width .4s var(--ease),background .3s}
+.og-dots button:hover::before{background:var(--grey)}
+.og-dots button[aria-current="true"]{cursor:default}
+.og-dots button[aria-current="true"]::before{width:18px;background:var(--ink)}
+/* one card's notes leave before the next arrive, each sliding a little the way the panel moves */
+.og-tl{opacity:0;visibility:hidden;transform:translateX(calc(var(--dir,1) * -16px));transition:opacity .18s ease,transform .3s ease,visibility 0s .3s}
+.og-tl.on{opacity:1;visibility:visible;transform:none;transition:opacity .32s ease .14s,transform .55s var(--ease) .14s,visibility 0s}
+.og-tl.pre{transform:translateX(calc(var(--dir,1) * 16px));transition:none}
+@media (prefers-reduced-motion:reduce){.og-tl,.og-tl.on{transition:none;transform:none}}
 
 /* ---------- close ---------- */
 .cs-close{background:var(--raise);margin-top:clamp(112px,12vw,168px);padding:clamp(80px,9vw,120px) 0 36px}
@@ -1378,11 +1411,17 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
   .cs-sub p{max-width:none}
   .cs-body{grid-column:1}
   .cs-offset{margin-left:0}
+  .og-tour-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .og-tour-t{flex:1;min-width:0}
+  .og-tour-nav{flex:none;margin:0}
   .cs-facts{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
 }
 @media (max-width:860px){
   .cs-demo-grid,.cs-split,.cs-links{grid-template-columns:minmax(0,1fr)}
   .cs-demo-grid{gap:28px}
+  /* in one column the notes sit right under the stage and take their own height */
+  .og-tour-sides{display:block;position:relative}
+  .og-tour-sides>.og-tl:not(.on){position:absolute;left:0;right:0;top:0}
   .cs-stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
   .cs-links a{min-height:0;gap:20px}
 }
@@ -1395,6 +1434,7 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
   .cs-band{margin-top:72px;padding:64px 0}
   .cs-head{margin-bottom:48px;row-gap:18px}
   .cs-block + .cs-block{margin-top:64px}
+  .og-tour-head{flex-direction:column;align-items:stretch;gap:14px}
   .cs-pitch{grid-template-columns:minmax(0,1fr);gap:26px}
   .cs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1494,6 +1534,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
       <button type="button" data-go="how">How it works</button>
       <button type="button" data-go="research">Research</button>
       <button type="button" data-go="review">Field test</button>
+      <button type="button" data-go="impact">Impact</button>
       <button type="button" data-go="conclusion">Conclusion</button>
       <i class="cs-ind" aria-hidden="true"></i>
     </nav>
@@ -1839,92 +1880,64 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     </div>
   </section>
 
-  <!-- HOW IT WORKS: each block holds one live card of the prototype -->
+  <!-- HOW IT WORKS: one panel steps through the live cards of the prototype -->
   <section class="cs-sec" id="how" data-chapter="How it works" aria-labelledby="howTitle">
     <div class="cs-wrap">
       <div class="cs-head">
         <div class="cs-tag">How it works</div>
         <h2 class="cs-h2" id="howTitle">A Context Adaptive Model. <span class="soft">Every show is shaped by the user’s context.</span></h2>
-        <p class="cs-lede">OnGen reads the user’s context, their calendar, mail, AI chats and where they are, and adapts each show to it: when it airs, how long it runs and what it covers. Each block below is one card of the working prototype, and you can use it directly. The context is held at 17:50 on a Wednesday: John, in Toronto, is hearing the Traffic Update, and the Commute Briefing airs next at 18:10.</p>
+        <p class="cs-lede">OnGen reads the user’s context, their calendar, mail, AI chats and where they are, and adapts each show to it: when it airs, how long it runs and what it covers. The panel below steps through the working prototype one card at a time, and each card can be used directly. The context is held at 17:50 on a Wednesday: John, in Toronto, is hearing the Traffic Update, and the Commute Briefing airs next at 18:10.</p>
       </div>
-      <article class="p-ch cs-block cs-demo" id="ch-timetable" data-h="292" data-side="right" data-card="screen" data-needs="home" data-intro="screen">
-        <div class="cs-sub"><svg class="ic" aria-hidden="true"><use href="#og-calendar-clock"/></svg><h3>Daily Program Lineup</h3><p>Today's shows on a timetable</p></div>
+      <div class="cs-block og-tour" id="ogTour">
+        <div class="cs-sub og-tour-head">
+          <div class="og-tour-t">
+            <div class="og-tl on"><svg class="ic" aria-hidden="true"><use href="#og-calendar-clock"/></svg><h3>Daily Program Lineup</h3><p>Today's shows on a timetable</p></div>
+            <div class="og-tl" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#og-list-music"/></svg><h3>Program Details</h3><p>Editing a show's corners and their minutes</p></div>
+            <div class="og-tl" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#og-plug-zap"/></svg><h3>Resources &amp; Context</h3><p>Choosing sources and generating a show</p></div>
+            <div class="og-tl" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#og-radio"/></svg><h3>Personalized Radio</h3><p>The script, line by line</p></div>
+            <div class="og-tl" aria-hidden="true"><svg class="ic ic-fill" aria-hidden="true"><use href="#og-apple"/></svg><h3>iOS Native Player</h3><p>The Now Playing panel, opening from the camera cutout</p></div>
+            <div class="og-tl" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#og-repeat"/></svg><h3>Radio Modes</h3><p>The mode dial: Daily, Hourly or Weekly Radio</p></div>
+          </div>
+          <div class="og-tour-nav" role="group" aria-label="Prototype cards"><button type="button" class="og-nb" id="ogTourPrev" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><span class="og-dots" id="ogTourDots"></span><button type="button" class="og-nb" id="ogTourNext" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div>
+        </div>
         <div class="cs-body">
-          <div class="cs-demo-grid">
+          <div class="cs-demo-grid og-tour-grid" role="region" aria-roledescription="carousel" aria-label="The prototype, card by card">
             <div class="p-slot" aria-hidden="true"></div>
-            <div class="cs-demo-side">
-              <p class="cs-text">The top screen is John's day as a radio schedule. OnGen writes a show for each gap between his plans and places it at its air time, with his own music in between.</p>
-              <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-calendar-clock"/></svg><span><b>Scheduled programs</b>Every show written for today sits at its air time, fitted to the gap it fills.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-radio"/></svg><span><b>On air now</b>The red line marks the current time, so what's playing and what airs next read at a glance. Scroll back or ahead and it returns to now on its own.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-square-pen"/></svg><span><b>Edit the program</b>Tap a show to open its program in the card below and change what it covers.</span></li></ul>
-              <div class="p-read"><span class="led" data-led="timetable"></span><span data-read="timetable"></span></div>
+            <div class="og-tour-sides">
+              <div class="cs-demo-side p-ch og-tl on" id="ch-timetable" data-h="292" data-side="right" data-card="screen" data-needs="home" data-intro="screen" role="group" aria-roledescription="slide" aria-label="Daily Program Lineup">
+                <p class="cs-text">The top screen is John's day as a radio schedule. OnGen writes a show for each gap between his plans and places it at its air time, with his own music in between.</p>
+                <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-calendar-clock"/></svg><span><b>Scheduled programs</b>Every show written for today sits at its air time, fitted to the gap it fills.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-radio"/></svg><span><b>On air now</b>The red line marks the current time, so what's playing and what airs next read at a glance. Scroll back or ahead and it returns to now on its own.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-square-pen"/></svg><span><b>Edit the program</b>Tap a show to open its program in the card below and change what it covers.</span></li></ul>
+                <div class="p-read"><span class="led" data-led="timetable"></span><span data-read="timetable"></span></div>
+              </div>
+              <div class="cs-demo-side p-ch og-tl" id="ch-program" data-h="212" data-side="right" data-card="program" data-intro="program" role="group" aria-roledescription="slide" aria-label="Program Details">
+                <p class="cs-text">Every show is built from corners, short segments drawn from John's day such as Calendar, Local or Reminders. The program card decides what a show covers and how long each part runs, while the show's total length stays the same.</p>
+                <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-arrow-left-right"/></svg><span><b>Content length</b>Drag between two corners to give one more minutes and the other fewer. Each corner keeps at least 2 minutes.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-list-plus"/></svg><span><b>Add or remove corners</b>Edit removes a corner or adds one not yet in the show, up to six. A new corner takes up to 5 minutes from the longest one.</span></li></ul>
+                <div class="p-read"><span class="led"></span><span data-read="program"></span></div>
+              </div>
+              <div class="cs-demo-side p-ch og-tl" id="ch-sources" data-h="206" data-side="right" data-card="source" data-needs="idle" data-intro="source" role="group" aria-roledescription="slide" aria-label="Resources &amp; Context">
+                <p class="cs-text">The connection card sets what OnGen is allowed to read: mail and AI chats through App Connector, and a smart speaker for listening at home. The Generate key below it writes and voices the next show.</p>
+                <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-plug-zap"/></svg><span><b>Connected sources</b>Switch each app on or off. Only connected sources reach the show: with no mail app on, the host skips the email step.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-sparkles"/></svg><span><b>Generate</b>One press reads the calendar, mail and AI chats, writes the corners and voices the host. It's the only key that glows, because it's the only way to put a show on air.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-refresh-cw"/></svg><span><b>Always current</b>If a source changes after a show is made, the show is marked out of date and asks to be generated again.</span></li></ul>
+                <div class="p-read"><span class="led"></span><span data-read="sources"></span></div><div class="p-read"><span class="led" data-led="generate"></span><span data-read="generate"></span></div>
+              </div>
+              <div class="cs-demo-side p-ch og-tl" id="ch-listen" data-h="554" data-side="right" data-card="screen" data-require="player" data-ph-t="The player is closed" data-ph-s="Open the player to read the show line by line." data-ph-act="open-player" data-ph-btn="Open the player" role="group" aria-roledescription="slide" aria-label="Personalized Radio">
+                <p class="cs-text">Opening a show turns the top screen into the player. The timetable gives way to the script, read out by an AI host.</p>
+                <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-scroll-text"/></svg><span><b>Live script</b>The line being read stays in focus while the rest of the script steps back.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-highlighter"/></svg><span><b>Word-by-word highlight</b>Each word lights up as the host says it. Here the voice is muted, so the highlight keeps its own time.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-audio-lines"/></svg><span><b>Where you are</b>The waveform, the corner on air, its length and the elapsed time show how far into the show you are.</span></li></ul>
+                <div class="p-read"><span class="led" data-led="listen"></span><span data-read="listen"></span></div>
+              </div>
+              <div class="cs-demo-side p-ch og-tl" id="ch-live" data-h="300" data-side="right" data-card="now" role="group" aria-roledescription="slide" aria-label="iOS Native Player">
+                <p class="cs-text">Leaving the player doesn't stop the show. Back on the home screen, a red panel opens from the camera cutout with the current line, a waveform and the time left.</p>
+                <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-panel-top-open"/></svg><span><b>Keeps playing</b>The panel grows out of the island to full width, and the cards below fold away while it's open.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-circle-pause"/></svg><span><b>Pause and resume</b>Pausing folds the panel back into the island. Tapping the island opens it again.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-list-music"/></svg><span><b>Program progress</b>The program bar follows playback, so the corner on air and the one after it are always in view.</span></li></ul>
+                <div class="p-read"><span class="led" data-led="live"></span><span data-read="live"></span></div>
+              </div>
+              <div class="cs-demo-side p-ch og-tl" id="ch-modes" data-h="76" data-side="right" data-card="modes" data-needs="idle" data-intro="modes" role="group" aria-roledescription="slide" aria-label="Radio Modes">
+                <p class="cs-text">The bottom row sets how often OnGen airs.</p>
+                <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-repeat"/></svg><span><b>Broadcast frequency</b>Choose Daily, Hourly or Weekly Radio by moving the ruler under the red needle. It settles on the nearest mode.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-info"/></svg><span><b>In this prototype</b>The dial changes the display only. The timetable above follows the Hourly schedule.</span></li></ul>
+                <div class="p-read"><span class="led"></span><span data-read="modes"></span></div>
+              </div>
             </div>
           </div>
         </div>
-      </article>
-      <article class="p-ch cs-block cs-demo" id="ch-program" data-h="212" data-side="right" data-card="program" data-intro="program">
-        <div class="cs-sub"><svg class="ic" aria-hidden="true"><use href="#og-list-music"/></svg><h3>Program Details</h3><p>Editing a show's corners and their minutes</p></div>
-        <div class="cs-body">
-          <div class="cs-demo-grid">
-            <div class="p-slot" aria-hidden="true"></div>
-            <div class="cs-demo-side">
-              <p class="cs-text">Every show is built from corners, short segments drawn from John's day such as Calendar, Local or Reminders. The program card decides what a show covers and how long each part runs, while the show's total length stays the same.</p>
-              <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-arrow-left-right"/></svg><span><b>Content length</b>Drag between two corners to give one more minutes and the other fewer. Each corner keeps at least 2 minutes.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-list-plus"/></svg><span><b>Add or remove corners</b>Edit removes a corner or adds one not yet in the show, up to six. A new corner takes up to 5 minutes from the longest one.</span></li></ul>
-              <div class="p-read"><span class="led"></span><span data-read="program"></span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="p-ch cs-block cs-demo" id="ch-sources" data-h="206" data-side="right" data-card="source" data-needs="idle" data-intro="source">
-        <div class="cs-sub"><svg class="ic" aria-hidden="true"><use href="#og-plug-zap"/></svg><h3>Resources &amp; Context</h3><p>Choosing sources and generating a show</p></div>
-        <div class="cs-body">
-          <div class="cs-demo-grid">
-            <div class="p-slot" aria-hidden="true"></div>
-            <div class="cs-demo-side">
-              <p class="cs-text">The connection card sets what OnGen is allowed to read: mail and AI chats through App Connector, and a smart speaker for listening at home. The Generate key below it writes and voices the next show.</p>
-              <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-plug-zap"/></svg><span><b>Connected sources</b>Switch each app on or off. Only connected sources reach the show: with no mail app on, the host skips the email step.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-sparkles"/></svg><span><b>Generate</b>One press reads the calendar, mail and AI chats, writes the corners and voices the host. It's the only key that glows, because it's the only way to put a show on air.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-refresh-cw"/></svg><span><b>Always current</b>If a source changes after a show is made, the show is marked out of date and asks to be generated again.</span></li></ul>
-              <div class="p-read"><span class="led"></span><span data-read="sources"></span></div><div class="p-read"><span class="led" data-led="generate"></span><span data-read="generate"></span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="p-ch cs-block cs-demo" id="ch-listen" data-h="554" data-side="right" data-card="screen" data-require="player" data-ph-t="The player is closed" data-ph-s="Open the player to read the show line by line." data-ph-act="open-player" data-ph-btn="Open the player">
-        <div class="cs-sub"><svg class="ic" aria-hidden="true"><use href="#og-radio"/></svg><h3>Personalized Radio</h3><p>The script, line by line</p></div>
-        <div class="cs-body">
-          <div class="cs-demo-grid">
-            <div class="p-slot" aria-hidden="true"></div>
-            <div class="cs-demo-side">
-              <p class="cs-text">Opening a show turns the top screen into the player. The timetable gives way to the script, read out by an AI host.</p>
-              <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-scroll-text"/></svg><span><b>Live script</b>The line being read stays in focus while the rest of the script steps back.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-highlighter"/></svg><span><b>Word-by-word highlight</b>Each word lights up as the host says it. Here the voice is muted, so the highlight keeps its own time.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-audio-lines"/></svg><span><b>Where you are</b>The waveform, the corner on air, its length and the elapsed time show how far into the show you are.</span></li></ul>
-              <div class="p-read"><span class="led" data-led="listen"></span><span data-read="listen"></span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="p-ch cs-block cs-demo" id="ch-live" data-h="300" data-side="right" data-card="now">
-        <div class="cs-sub"><svg class="ic ic-fill" aria-hidden="true"><use href="#og-apple"/></svg><h3>iOS Native Player</h3><p>The Now Playing panel, opening from the camera cutout</p></div>
-        <div class="cs-body">
-          <div class="cs-demo-grid">
-            <div class="p-slot" aria-hidden="true"></div>
-            <div class="cs-demo-side">
-              <p class="cs-text">Leaving the player doesn't stop the show. Back on the home screen, a red panel opens from the camera cutout with the current line, a waveform and the time left.</p>
-              <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-panel-top-open"/></svg><span><b>Keeps playing</b>The panel grows out of the island to full width, and the cards below fold away while it's open.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-circle-pause"/></svg><span><b>Pause and resume</b>Pausing folds the panel back into the island. Tapping the island opens it again.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-list-music"/></svg><span><b>Program progress</b>The program bar follows playback, so the corner on air and the one after it are always in view.</span></li></ul>
-              <div class="p-read"><span class="led" data-led="live"></span><span data-read="live"></span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="p-ch cs-block cs-demo" id="ch-modes" data-h="76" data-side="right" data-card="modes" data-needs="idle" data-intro="modes">
-        <div class="cs-sub"><svg class="ic" aria-hidden="true"><use href="#og-repeat"/></svg><h3>Radio Modes</h3><p>The mode dial: Daily, Hourly or Weekly Radio</p></div>
-        <div class="cs-body">
-          <div class="cs-demo-grid">
-            <div class="p-slot" aria-hidden="true"></div>
-            <div class="cs-demo-side">
-              <p class="cs-text">The bottom row sets how often OnGen airs.</p>
-              <ul class="p-how"><li><svg class="fi" aria-hidden="true"><use href="#og-repeat"/></svg><span><b>Broadcast frequency</b>Choose Daily, Hourly or Weekly Radio by moving the ruler under the red needle. It settles on the nearest mode.</span></li><li><svg class="fi" aria-hidden="true"><use href="#og-info"/></svg><span><b>In this prototype</b>The dial changes the display only. The timetable above follows the Hourly schedule.</span></li></ul>
-              <div class="p-read"><span class="led"></span><span data-read="modes"></span></div>
-            </div>
-          </div>
-        </div>
-      </article>
+      </div>
       <div class="cs-block" id="ch-system">
         <div class="cs-sub"><svg class="ic" aria-hidden="true"><use href="#og-palette"/></svg><h3>Design Language</h3><p>Colour, type and shape: flat dark keys, a black screen</p></div>
         <div class="cs-body">
@@ -2150,6 +2163,33 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         <div><h3>Trust needs to be designed</h3><p>The neutral survey scores came from worry about being listened to. Clear consent copy and visible control over sources belong in the product itself.</p></div>
       </div><p class="r-src">Sources · Firebase event logs from GradEX 111, May 2026; the time and guest/registered breakdowns cover the first four days, May 6 to 10, 107 users · Pilot 1 usability study · concept survey, 22 respondents, March 11 to 25, 2026 · KPI targets from the thesis report.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="cs-sec" id="impact" data-chapter="Impact" aria-labelledby="imTitle">
+    <div class="cs-wrap">
+      <div class="cs-head">
+        <div class="cs-tag">Impact</div>
+        <h2 class="cs-h2" id="imTitle">Knowing what comes next, <span class="soft">without looking.</span></h2>
+        <p class="cs-lede">GradEX 111 ran at OCAD University from May 6 to 10, 2026. The field test has the numbers; what numbers cannot show is what visitors said once a show had played to them.</p>
+      </div>
+      <div class="cs-block">
+        <div class="cs-sub"><h3>What visitors said</h3><p>GradEX 111, May 6 to 10, 2026</p></div>
+        <div class="cs-body">
+          <!-- image placeholders: replace each <i> with an <img> -->
+          <div class="im-ph" aria-hidden="true"><i></i><i></i></div>
+          <figure class="im-q"><p>“If a service like this expands, I think it would really help me be aware of what I’m going to do, in an ambient environment.”</p><figcaption>Visitor · GradEX 111, May 2026</figcaption></figure>
+        </div>
+      </div>
+      <div class="cs-block">
+        <div class="cs-sub"><h3>My read</h3><p>What the floor told me</p></div>
+        <div class="cs-body"><div class="cs-text im-t"><p>That visitor did not describe a radio. They described knowing what comes next without having to look for it, which is the part of OnGen that held up: a third of visitors made a show of their own, and the people who gave it their day by signing in stayed twenty times longer.</p><p>What did not hold up was the glasses. The value was in the voice, not in a screen in front of the eyes.</p></div></div>
+      </div>
+      <div class="cs-block">
+        <div class="cs-sub"><h3>Vision</h3><p>Where OnGen goes</p></div>
+        <div class="cs-body"><div class="cs-text im-t"><p>I see OnGen as an ambient assistant: a person’s day spoken back to them between the things they already listen to, on the speakers already in their home and car, so the next thing on the calendar arrives before they think to check. That is why its next home is devices like Amazon Alexa rather than a headset.</p></div></div>
       </div>
     </div>
   </section>
@@ -3218,9 +3258,11 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   // the Now Playing card is cut to the status bar's own curve (a 56px pill: 28), so the bar and the panel share it
   var RAD = { now: 28, modes: 26 };
   var story = document.getElementById('story');
+  // the How-it-works cards live in one panel and share its single slot; the hero keeps its own
+  var tourEl = document.getElementById('ogTour'), tourSlot = tourEl ? tourEl.querySelector('.p-slot') : null;
   var slots = chapters.map(function(ch){
-    var el = ch.querySelector('.p-slot');
-    var o = { ch: ch, el: el, card: ch.dataset.card || '', h: +ch.dataset.h || 300, snap: null, ph: null, s: 1, rw: 0, rh: 0 };
+    var tour = !!(tourEl && tourEl.contains(ch)), el = tour ? tourSlot : ch.querySelector('.p-slot');
+    var o = { ch: ch, el: el, tour: tour, card: ch.dataset.card || '', h: +ch.dataset.h || 300, snap: null, ph: null, s: 1, rw: 0, rh: 0 };
     if (ch.dataset.phT) {
       var ph = document.createElement('div');
       ph.className = 'p-ph' + (ch.dataset.phRed ? ' red' : '');
@@ -3233,12 +3275,13 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     return o;
   });
   var activeSlot = null;
+  var tourSlots = slots.filter(function(o){ return o.tour; }), tourCur = tourSlots[0] || null, TOUR_H = 0;
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ var o = slots.find(function(x){ return x.el === e.target; }); if (o) o.vis = e.isIntersecting; });
+      es.forEach(function(e){ slots.forEach(function(x){ if (x.el === e.target) x.vis = e.isIntersecting; }); });
       wake();
     }, { rootMargin: '120px 0px' });
-    slots.forEach(function(o){ io.observe(o.el); });
+    slots.forEach(function(o){ if (o.tour && o !== tourSlots[0]) return; io.observe(o.el); });
   }
   function narrow(){ return window.innerWidth <= 860; }
 
@@ -3262,7 +3305,23 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   function cardW(o){ return !o.card ? 390 : (o.card === 'now' ? 390 : 362); }
   // cards sit on a light grey plate; the plate grows with the card (edit chips, a two-row legend)
   function plateP(o){ return 0; }
+  /* the panel's stage keeps one height for every card: the tallest home card at full width, or the player at up to
+     1.1 times the width (of at most 480px); each card then takes the largest scale that fits that height */
+  function sizeTour(){
+    var W = tourSlot.clientWidth || 360, vh = window.innerHeight, H = 0, big = 0;
+    tourSlots.forEach(function(o){
+      var w = cardW(o);
+      o.s0 = narrow() ? Math.min(1.12, W / w) : Math.min(1.5, W / w, vh * .9 / o.h);
+      if (o.ch.dataset.require) big = Math.max(big, Math.min(o.h * o.s0, Math.min(W, 480) * 1.1));
+      else H = Math.max(H, Math.max(o.h, o.hl || 0) * o.s0);
+    });
+    TOUR_H = Math.round(Math.max(H, big));
+    tourSlot.style.height = TOUR_H + 'px';
+    tourSlots.forEach(fitTour);
+  }
+  function fitTour(o){ o.s = Math.min(o.s0, TOUR_H / Math.max(o.h, o.hl || 0)); }
   function sizeSlot(o){
+    if (o.tour) { sizeTour(); return; }
     var W = o.el.clientWidth || 360, w = cardW(o), vh = window.innerHeight, P = plateP(o);
     var s;
     if (o.ch.id === 'ch-intro') { o.el.style.height = Math.round(narrow() ? Math.min(W * 1.02, vh * .66) : Math.min(W * 9 / 16, vh * .74)) + 'px'; o.s = o.s || .6; return; }
@@ -3276,7 +3335,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   function boxFor(o, rw, rh){
     var W = o.el.clientWidth, H = o.el.clientHeight, cw = rw * o.s;
     // cards keep to the outer edge of their column (text left: card right); the hero phone stays centred
-    var x = !o.card ? (W - cw) / 2 : (o.ch.dataset.side === 'left' && !narrow() ? W - cw : 0);
+    var x = !o.card || o.tour ? (W - cw) / 2 : (o.ch.dataset.side === 'left' && !narrow() ? W - cw : 0);
     return { x: x, y: (H - rh * o.s) / 2, w: cw, h: rh * o.s };
   }
   function placePh(o){
@@ -3350,7 +3409,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     var SW = o.el.clientWidth, SH = o.el.clientHeight, small = SW < 600;
     return Math.min(SW * (small ? .92 : .72) / rw, SH * (small ? .88 : .82) / rh, 1.75);
   }
-  function layoutAll(){ slots.forEach(function(o){ sizeSlot(o); layoutSnap(o); placePh(o); }); }
+  function layoutAll(){ if (tourSlot) sizeTour(); slots.forEach(function(o){ if (!o.tour) sizeSlot(o); layoutSnap(o); placePh(o); }); }
 
   function ready(o){
     var req = o.ch.dataset.require, st = A.state();
@@ -3374,6 +3433,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
       if (ab.bottom > vh * .2 && ab.top < vh * .8 && Math.abs(ab.top + ab.height / 2 - vh / 2) < vh * .32) return;
     }
     slots.forEach(function(o){
+      if (o.tour && o !== tourCur) return;
       var b = o.el.getBoundingClientRect();
       if (b.bottom < 0 || b.top > vh) return;
       var d = Math.abs(b.top + b.height / 2 - vh / 2);
@@ -3382,31 +3442,48 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     if (best && best !== activeSlot) activate(best);
   }
   function activate(o){
-    var prev = activeSlot;
+    var prev = activeSlot, inPanel = !!(prev && prev.tour && o.tour);
+    // a move pressed mid-dip first finishes the set-up the dip was holding back, so every card's enter and leave pair up
+    if (prev && prev.tw) { if (!prev.tw.swapped) { prev.tw.swapped = true; prev.tw.swap(); } prev.tw = null; }
     if (prev) {
-      // freeze the outgoing card where it stands, in its finished state
       stopIntros(); A.stopIntros();
-      if (ready(prev)) snapshot(prev);
-      showRest(prev);
+      // freeze the outgoing card where it stands, in its finished state (inside the panel the stage moves on instead)
+      if (!inPanel) { if (ready(prev)) snapshot(prev); showRest(prev); }
     }
-    if (prev) leave(prev.ch.id);
+    // the panel shows one card at a time: no frozen copies or placeholders of the others in its slot
+    if (o.tour) tourSlots.forEach(function(t){ if (t.snap && t !== o) { t.snap.remove(); t.snap = null; } if (t.ph && t !== o) t.ph.hidden = true; });
     activeSlot = o;
     // the hero phone is a looping demo: it takes no taps, drags, wheel or focus; later chapters stay hands-on
     var demo = o.ch.id === 'ch-intro';
     cam.classList.toggle('demo', demo); fit.inert = demo;
+    /* moving within the panel, the crop glides from the old card to the new one. Neighbouring home cards just travel;
+       a jump, or a move to or from the Now Playing card or the dial (which restyle the device), dips the phone out and
+       back while it travels, and the card's set-up runs in the dip */
+    var dip = false;
+    if (inPanel && !reduce && prev.cr) {
+      dip = Math.abs(tourSlots.indexOf(o) - tourSlots.indexOf(prev)) > 1 || /^(now|modes)$/.test(prev.card) || /^(now|modes)$/.test(o.card);
+      o.tw = { t0: performance.now(), D: dip ? 780 : 680, c: copyR(prev.cr), s: prev.sc || prev.s, bx: prev.bx, by: prev.by, R: prev.R || 32, dip: dip, swapped: !dip };
+      o.cr = copyR(prev.cr);
+      o.tw.swap = function(){ leave(prev.ch.id); setUp(o, true); };
+    } else { o.tw = null; o.cr = null; }
+    if (!dip) { cam.style.opacity = ''; if (prev) leave(prev.ch.id); setUp(o, !!prev); }
+    lastT = ''; lastC = '';
+    wake();
+  }
+  function setUp(o, after){
     var st = A.state(), need = o.ch.dataset.needs;
     if ((need === 'home' || need === 'idle') && st.view !== 'home') A.home();
     if (need === 'idle' && st.playing) A.pause();
     enter(o.ch.id);
-    o.cr = null; lastT = ''; lastC = '';
     fit.classList.toggle('carded', !!o.card);
     fit.setAttribute('data-card', o.card || '');
     if (o.snap) o.snap.style.display = 'none';
     // each card plays its entrance the first time it is reached, not on the way back
-    if (prev && !o.played) runIntro(o.ch.dataset.intro);
+    if (after && !o.played) runIntro(o.ch.dataset.intro);
     o.played = true;
-    wake();
   }
+  function copyR(r){ return { x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 }; }
+  function mixR(a, b, k){ return { x0: lerp(a.x0, b.x0, k), y0: lerp(a.y0, b.y0, k), x1: lerp(a.x1, b.x1, k), y1: lerp(a.y1, b.y1, k) }; }
   // every chapter is self-contained: it sets up what its card needs and undoes it on the way out
   var liveT = 0;
   function enter(id){
@@ -3421,7 +3498,9 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     }
   }
   function leave(id){
-    if (id === 'ch-intro') setTimeout(LOOP.sync, 0);
+    // the hero loop stops (and settles the phone) before the next card sets itself up, so a card reached straight from
+    // the hero, such as the open player, keeps its set-up
+    if (id === 'ch-intro') { if (activeSlot && activeSlot.ch.id !== 'ch-intro') LOOP.sync(); else setTimeout(LOOP.sync, 0); }
     if (id === 'ch-sources') A.setGenOpen(true);
     if (id === 'ch-live') { clearTimeout(liveT); NP.leave(); }
     if (id === 'ch-listen' || id === 'ch-live') { A.pause(); A.home(); A.setVoice(false); }
@@ -3443,7 +3522,46 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     if (still > 30) { running = false; return; }
     requestAnimationFrame(frameLoop);
   }
+  /* the panel's stage: the card sits centred in a stage of fixed height; between cards the crop, the scale and the
+     card's place in the stage all travel together on one eased curve */
+  function placeTour(o){
+    var now = performance.now(), tw = o.tw, k = 1;
+    if (tw) { k = Math.min(1, (now - tw.t0) / tw.D); if (!tw.swapped && k >= .42) { tw.swapped = true; tw.swap(); } }
+    var r = ready(o) ? regionOf(o.card) : null;
+    if (o.ph) { var phOff = !!r; if (o.ph.hidden !== phOff) o.ph.hidden = phOff; }
+    if (!r) {
+      cam.classList.add('off'); cam.style.opacity = '';
+      if (o.ph) placePh(o);
+      if (tw && k >= 1) o.tw = null;
+      return !!o.tw;
+    }
+    cam.classList.remove('off');
+    if (o.card === 'now') { var liveH = Math.round(r.y1 - r.y0); if (Math.abs(Math.max(o.h, liveH) - Math.max(o.h, o.hl || 0)) > 2) { o.hl = liveH; fitTour(o); } }
+    var dt = Math.min(64, now - (o.lt || now)); o.lt = now;
+    if (!o.cr || reduce) o.cr = copyR(r); else o.cr = mixR(o.cr, r, 1 - Math.exp(-dt / 70));
+    var W = o.el.clientWidth, H = o.el.clientHeight;
+    var tw_ = o.cr.x1 - o.cr.x0, th_ = o.cr.y1 - o.cr.y0;
+    var bxT = (W - tw_ * o.s) / 2, byT = o.card === 'now' ? (H - Math.max(o.h, o.hl || 0) * o.s) / 2 : (H - th_ * o.s) / 2;
+    var RT = Math.min(RAD[o.card] || 32, th_ / 2);
+    var e = tw ? E.inOut(k) : 1, c = tw ? mixR(tw.c, o.cr, e) : o.cr;
+    var sc = tw ? lerp(tw.s, o.s, e) : o.s;
+    var bx = tw && tw.bx != null ? lerp(tw.bx, bxT, e) : bxT, by = tw && tw.by != null ? lerp(tw.by, byT, e) : byT;
+    var rh = c.y1 - c.y0, R = Math.min(tw ? lerp(tw.R, RT, e) : RT, rh / 2);
+    o.sc = sc; o.bx = bx; o.by = by; o.R = R;
+    var sr = story.getBoundingClientRect(), eb = o.el.getBoundingClientRect();
+    var x = eb.left - sr.left + bx - c.x0 * sc, y = eb.top - sr.top + by - c.y0 * sc;
+    var T = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
+    var C = 'inset(' + c.y0.toFixed(1) + 'px ' + (390 - c.x1).toFixed(1) + 'px ' + (844 - c.y1).toFixed(1) + 'px ' + c.x0.toFixed(1) + 'px round ' + R.toFixed(1) + 'px)';
+    if (tw && tw.dip) cam.style.opacity = (k < .42 ? 1 - E.io(k / .42) : E.io((k - .42) / .58)).toFixed(3);
+    var moved = false;
+    if (T !== lastT) { cam.style.transform = T; lastT = T; moved = true; }
+    if (C !== lastC) { fit.style.clipPath = C; lastC = C; moved = true; }
+    if (tw && k >= 1) { o.tw = null; cam.style.opacity = ''; }
+    return moved || !!tw;
+  }
   function place(){
+    if (activeSlot.tour) return placeTour(activeSlot);
+    cam.style.opacity = '';
     var o = activeSlot, hero = o.ch.id === 'ch-intro', key = hero ? HERO.key : o.card;
     var ok = ready(o), r = ok ? regionOf(key) : null;
     if (o.ph) { var phOff = !!r || (!!o.snap && !o.ch.dataset.require); if (o.ph.hidden !== phOff) o.ph.hidden = phOff; }
@@ -3479,6 +3597,50 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     if (T !== lastT) { cam.style.transform = T; lastT = T; moved = true; }
     if (C !== lastC) { fit.style.clipPath = C; lastC = C; moved = true; }
     return moved;
+  }
+
+  /* ---------- the panel's nav: chevrons and a dot per card; titles and notes change in place ---------- */
+  function tourNav(){
+    if (!tourEl) return;
+    var heads = $$('.og-tour-t > .og-tl', tourEl), sides = tourSlots.map(function(o){ return o.ch; });
+    var prevB = document.getElementById('ogTourPrev'), nextB = document.getElementById('ogTourNext'), dotsEl = document.getElementById('ogTourDots');
+    tourSlots.forEach(function(o, i){
+      var d = document.createElement('button'); d.type = 'button';
+      d.setAttribute('aria-label', heads[i].querySelector('h3').textContent);
+      d.addEventListener('click', function(){ go(i); });
+      dotsEl.appendChild(d);
+    });
+    var dots = $$('button', dotsEl);
+    function swapTo(list, j, dir){
+      list.forEach(function(x, i){
+        var on = x.classList.contains('on');
+        if (i === j && !on) { x.style.setProperty('--dir', dir); x.classList.add('pre'); void x.offsetWidth; x.classList.remove('pre'); x.classList.add('on'); }
+        else if (i !== j && on) { x.style.setProperty('--dir', dir); x.classList.remove('on'); }
+        x.inert = i !== j; if (i === j) x.removeAttribute('aria-hidden'); else x.setAttribute('aria-hidden', 'true');
+      });
+    }
+    function sync(){
+      var i = tourSlots.indexOf(tourCur);
+      dots.forEach(function(d, j){ d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+      prevB.disabled = i === 0; nextB.disabled = i === tourSlots.length - 1;
+    }
+    function go(j){
+      var i = tourSlots.indexOf(tourCur);
+      if (j < 0 || j >= tourSlots.length || j === i) return;
+      var dir = j > i ? 1 : -1;
+      tourCur = tourSlots[j];
+      swapTo(sides, j, dir); swapTo(heads, j, dir); sync();
+      // the panel is on screen when its controls are pressed, so its card goes live straight away
+      if (visible()) activate(tourCur);
+    }
+    prevB.addEventListener('click', function(){ go(tourSlots.indexOf(tourCur) - 1); });
+    nextB.addEventListener('click', function(){ go(tourSlots.indexOf(tourCur) + 1); });
+    prevB.parentElement.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      go(tourSlots.indexOf(tourCur) + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault();
+    });
+    sides.forEach(function(x, i){ x.inert = i !== 0; });
+    sync();
   }
 
   /* ---------- App Connector reveal: the sources scene from the OnGen motion showcase, run on the live card ---------- */
@@ -3722,7 +3884,11 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   function start(){
     layoutAll();
     // static copies of every home card, taken before anything animates
-    slots.forEach(function(o){ if (o.card && !o.ch.dataset.require) snapshot(o); showRest(o); });
+    slots.forEach(function(o){
+      if (o.tour) { if (o === tourCur) snapshot(o); if (o.ph) o.ph.hidden = true; return; }
+      if (o.card && !o.ch.dataset.require) snapshot(o); showRest(o);
+    });
+    tourNav();
     activate(slots[0]);
     if (activeSlot) place();
     LOOP.sync();

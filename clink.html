@@ -190,6 +190,13 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .body-text{max-width:66ch}
 .body-text+*{margin-top:28px}
+/* impact: the images still to come hold their place in the brand colour */
+.im-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.im-ph i{display:block;aspect-ratio:3/2;border-radius:20px;background:var(--yellow)}
+.im-qs{margin-top:12px}
+.im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.38;font-weight:500;letter-spacing:-.018em}
+.im-q figcaption{margin-top:16px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.im-t{max-width:62ch}
 
 /* at a glance */
 .pitch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px var(--gap)}
@@ -251,6 +258,23 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .how li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 .how .fi{margin-top:1px;color:var(--ink)}
 .how b{display:block;margin-bottom:2px;font-size:15.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+/* the three ideas share one panel: titles, text and drawings stack in place, so it keeps its size while they change */
+.tour-t,.tour-text,.art.tour-art{display:grid}
+.tour-t>*,.tour-text>*,.tour-art>*{grid-area:1/1}
+.tour-text{align-items:center}
+.tour-nav{display:flex;align-items:center;gap:4px;margin-top:24px}
+.tour-nav .round:disabled{opacity:.35;cursor:default;transform:none}
+.tour-dots{display:flex;align-items:center;padding:0 4px}
+.tour-dots button{height:38px;padding:0 3px;display:grid;place-items:center}
+.tour-dots button::before{content:"";display:block;width:7px;height:7px;border-radius:999px;background:var(--line-2);transition:width .45s var(--ease),background .3s}
+.tour-dots button:hover::before{background:var(--ink-3)}
+.tour-dots button[aria-current="true"]{cursor:default}
+.tour-dots button[aria-current="true"]::before{width:20px;background:var(--ink)}
+/* one idea leaves before the next arrives, each sliding a little the way the tour moves; the drawing only fades, the board stays */
+.tl{opacity:0;visibility:hidden;transform:translateX(calc(var(--dir,1) * -16px));transition:opacity .18s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+.tl.on{opacity:1;visibility:visible;transform:none;transition:opacity .32s var(--ease) .14s,transform .55s var(--out) .14s,visibility 0s}
+.tl.pre{transform:translateX(calc(var(--dir,1) * 16px));transition:none}
+.tour-art>.tl,.tour-art>.tl.pre{transform:none}
 .art{display:flex;align-items:center;justify-content:center;border-radius:clamp(22px,2.4vw,30px);padding:clamp(16px,2.4vw,30px);background-color:var(--yellow);background-image:radial-gradient(circle,rgba(21,21,20,.09) 1px,transparent 1.3px);background-size:18px 18px;background-position:9px 9px}
 
 /* the drawings (from the product page's about.js and about.css): the film's marker ink (#151514) on the showcase's
@@ -361,12 +385,16 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .block>*:not(.subhead){grid-column:1}
   .subhead p{max-width:none}
   .offset{margin-left:0}
+  .tour-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .tour-t{flex:1;min-width:0}
+  .tour-nav{flex:none;margin:0}
   .path{grid-template-columns:repeat(2,minmax(0,1fr))}
   .path li:nth-child(2)::after{display:none}
 }
 @media (max-width:860px){
   .grid-2,.grid-3,.idea,.next,.close-links{grid-template-columns:minmax(0,1fr)}
   .idea .art{order:-1}
+  .tour-text{align-items:start}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -397,6 +425,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .stage-foot .now{display:block}
   .pitch{grid-template-columns:minmax(0,1fr);gap:26px}
   .path,.steps,.tiles{grid-template-columns:minmax(0,1fr)}
+  .tour-head{flex-direction:column;align-items:stretch;gap:14px}
   .path li::after{display:none}
   .scatter svg{transform:rotate(90deg);flex-basis:100%;height:20px}
   .close{margin-top:88px;padding:64px 0 28px}
@@ -417,6 +446,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .theme{width:40px;height:40px}
   .nav-cta{height:40px}
   .round{width:44px;height:44px}
+  .tour-dots button{height:44px}
   .foot nav a{display:inline-block;padding:11px 0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -546,6 +576,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <button data-go="product">Product</button>
       <button data-go="build">Build</button>
       <button data-go="story">Story</button>
+      <button data-go="impact">Impact</button>
       <button data-go="conclusion">Conclusion</button>
       <span class="ind" aria-hidden="true"></span>
     </nav>
@@ -714,48 +745,49 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <p class="lede">Clink is an infinite canvas where a block can be a document, a poll, an availability grid, a reference card or a conversation, all on one surface. Each of its three ideas answers one of the problems: blocks that join make the canvas easy to start, organizing keeps a growing board readable, and wayfinding keeps the talk and the way next to the work.</p>
     </div>
     <div class="block reveal">
-      <div class="subhead"><h3>Blocks</h3><p>Everything is a block, and blocks join up</p></div>
-      <div class="idea">
-        <div>
-          <p class="body-text">Write a note, drop in a PDF, paste a link, add a table, a chart, a to-do list or a calendar. Hold one block against another and they become one, the way a team builds a page together.</p>
-          <ul class="how">
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-layout-grid"/></svg><span><b>Typed blocks</b>Text, documents, pictures, PDFs, slides, tables, charts, votes and calendars, each moved, resized and connected the same way.</span></li>
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-combine"/></svg><span><b>Join into one</b>Text with text, a picture with its caption: dropped together, two blocks become one.</span></li>
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-users"/></svg><span><b>Work at the same time</b>Who is here, where they point and who wrote which line, live.</span></li>
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-waypoints"/></svg><span><b>Connect ideas</b>Lines between blocks show how one idea leads to the next.</span></li>
-          </ul>
+      <div class="subhead tour-head" id="ideasHead">
+        <div class="tour-t">
+          <div class="tl on"><h3>Blocks</h3><p>Everything is a block, and blocks join up</p></div>
+          <div class="tl" aria-hidden="true"><h3>Organizing</h3><p>A growing project, kept tidy</p></div>
+          <div class="tl" aria-hidden="true"><h3>Wayfinding</h3><p>Always know where to go next</p></div>
         </div>
-        <div class="art"><svg class="pen" data-pen="blocks" viewBox="0 0 320 200" role="img" aria-label="Four cards, each made by a different teammate, drift together, collide and join into one card, and the four teammates line up above it"></svg></div>
+        <div class="tour-nav" role="group" aria-label="Three ideas"><button class="round" type="button" id="ideaPrev" aria-label="Previous idea"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4"/></svg></button><span class="tour-dots" id="ideaDots"></span><button class="round" type="button" id="ideaNext" aria-label="Next idea"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3l4 4-4 4"/></svg></button></div>
       </div>
-    </div>
-    <div class="block reveal">
-      <div class="subhead"><h3>Organizing</h3><p>A growing project, kept tidy</p></div>
-      <div class="idea">
-        <div>
-          <p class="body-text">Projects pile up fast: references, drafts, notes from every meeting. Every block lines up on the same grid, so the board still makes sense in week ten.</p>
-          <ul class="how">
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-folders"/></svg><span><b>Sections and pages</b>Group the work by topic or by week, and fold a section away when it's done.</span></li>
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-layers"/></svg><span><b>Sort</b>By time, by author, by dock, or by section, with sections that say alike placed together.</span></li>
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-list-checks"/></svg><span><b>To-do lists</b>Stages, priorities and due dates, with progress on the card.</span></li>
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-calendar-days"/></svg><span><b>Calendar and availability</b>Everyone paints their free hours; the time that suits all of them becomes the meeting.</span></li>
-          </ul>
+      <div class="idea tour" id="ideas" role="region" aria-roledescription="carousel" aria-label="Three ideas">
+        <div class="tour-text">
+          <div class="tl on" role="group" aria-roledescription="slide" aria-label="Blocks">
+            <p class="body-text">Write a note, drop in a PDF, paste a link, add a table, a chart, a to-do list or a calendar. Hold one block against another and they become one, the way a team builds a page together.</p>
+            <ul class="how">
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-layout-grid"/></svg><span><b>Typed blocks</b>Text, documents, pictures, PDFs, slides, tables, charts, votes and calendars, each moved, resized and connected the same way.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-combine"/></svg><span><b>Join into one</b>Text with text, a picture with its caption: dropped together, two blocks become one.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-users"/></svg><span><b>Work at the same time</b>Who is here, where they point and who wrote which line, live.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-waypoints"/></svg><span><b>Connect ideas</b>Lines between blocks show how one idea leads to the next.</span></li>
+            </ul>
+          </div>
+          <div class="tl" role="group" aria-roledescription="slide" aria-label="Organizing">
+            <p class="body-text">Projects pile up fast: references, drafts, notes from every meeting. Every block lines up on the same grid, so the board still makes sense in week ten.</p>
+            <ul class="how">
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-folders"/></svg><span><b>Sections and pages</b>Group the work by topic or by week, and fold a section away when it's done.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-layers"/></svg><span><b>Sort</b>By time, by author, by dock, or by section, with sections that say alike placed together.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-list-checks"/></svg><span><b>To-do lists</b>Stages, priorities and due dates, with progress on the card.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-calendar-days"/></svg><span><b>Calendar and availability</b>Everyone paints their free hours; the time that suits all of them becomes the meeting.</span></li>
+            </ul>
+          </div>
+          <div class="tl" role="group" aria-roledescription="slide" aria-label="Wayfinding">
+            <p class="body-text">Conversation points straight at the work. Come back after a weekend and Clink shows what changed and who changed it, so nobody has to ask where that file is.</p>
+            <ul class="how">
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-compass"/></svg><span><b>Docks</b>One press takes you to the part of the board that matters.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-message-square-text"/></svg><span><b>Comments in place</b>Pinned to a block, with replies and @mentions, so the discussion moves with the work.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-messages-square"/></svg><span><b>Team chat</b>Links people, blocks and comments; a mentioned block is one tap away.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-bell-dot"/></svg><span><b>What's new</b>What changed since your last visit, and by whom.</span></li>
+            </ul>
+          </div>
         </div>
-        <div class="art"><svg class="pen" data-pen="organize" viewBox="0 0 320 200" role="img" aria-label="Text boxes strewn about with a tangled line settle neatly into three sections"></svg></div>
-      </div>
-    </div>
-    <div class="block reveal">
-      <div class="subhead"><h3>Wayfinding</h3><p>Always know where to go next</p></div>
-      <div class="idea">
-        <div>
-          <p class="body-text">Conversation points straight at the work. Come back after a weekend and Clink shows what changed and who changed it, so nobody has to ask where that file is.</p>
-          <ul class="how">
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-compass"/></svg><span><b>Docks</b>One press takes you to the part of the board that matters.</span></li>
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-message-square-text"/></svg><span><b>Comments in place</b>Pinned to a block, with replies and @mentions, so the discussion moves with the work.</span></li>
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-messages-square"/></svg><span><b>Team chat</b>Links people, blocks and comments; a mentioned block is one tap away.</span></li>
-            <li><svg class="fi" aria-hidden="true"><use href="#cl-bell-dot"/></svg><span><b>What's new</b>What changed since your last visit, and by whom.</span></li>
-          </ul>
+        <div class="art tour-art">
+          <svg class="pen tl on" data-pen="blocks" viewBox="0 0 320 200" role="img" aria-label="Four cards, each made by a different teammate, drift together, collide and join into one card, and the four teammates line up above it"></svg>
+          <svg class="pen tl" data-pen="organize" viewBox="0 0 320 200" role="img" aria-hidden="true" aria-label="Text boxes strewn about with a tangled line settle neatly into three sections"></svg>
+          <svg class="pen tl" data-pen="route" viewBox="0 0 320 200" role="img" aria-hidden="true" aria-label="Three docks beside a board: each one, pressed, draws a way to its spot, where a chat message, a comment or an update is waiting"></svg>
         </div>
-        <div class="art"><svg class="pen" data-pen="route" viewBox="0 0 320 200" role="img" aria-label="Three docks beside a board: each one, pressed, draws a way to its spot, where a chat message, a comment or an update is waiting"></svg></div>
       </div>
     </div>
     <div class="block reveal">
@@ -879,6 +911,36 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
         <div class="cast" aria-hidden="true"><svg class="dd dd-compass" data-cast="compass" viewBox="0 0 300 300"></svg><svg class="dd dd-jane" data-cast="jane" viewBox="0 0 300 300"></svg><svg class="dd dd-mouth" data-cast="mouth" viewBox="0 0 300 300"></svg><svg class="dd dd-mark" data-cast="mark" viewBox="0 0 300 300"></svg><svg class="dd dd-dividers" data-cast="dividers" viewBox="0 0 300 300"></svg></div>
         <p class="cast-names">Jane and Mark, with three of the film's doodles</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="sec" id="impact" data-chapter="Impact" aria-labelledby="imTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag">Impact</div>
+      <h2 class="h2" id="imTitle">Testers kept their real work on it.</h2>
+      <p class="lede">The closed beta opened on tester sign-in in November 2026, with 20+ active users on real boards and 30+ pieces of feedback sent from inside the product. The clearest sign of value was not praise. It was people moving their own work onto a board and asking for the next thing.</p>
+    </div>
+    <div class="block reveal">
+      <div class="subhead"><h3>What testers said</h3><p>The closed beta, November 2026</p></div>
+      <div>
+        <!-- image placeholders: replace each <i> with an <img> -->
+        <div class="im-ph" aria-hidden="true"><i></i><i></i></div>
+        <div class="grid-2 im-qs">
+          <figure class="card im-q"><p>“I like the idea of the workspace having no edges and the docks are a good idea.”</p><figcaption>Closed-beta tester · feedback board, November 23, 2026</figcaption></figure>
+          <figure class="card im-q"><p>One tester moved a term of coursework onto a single board, from thesis drafts to class notes, kept it there into December and filed about twenty notes on how to make it better.</p><figcaption>Closed-beta tester · their own board, October 29 to December 1, 2026</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="block reveal">
+      <div class="subhead"><h3>My read</h3><p>What the beta tells me</p></div>
+      <div class="lede im-t"><p>Most of what came back was requests: zoom into documents, colour on the calendar, recurring meetings, a work-week view. I read that as the strongest signal a beta can give. People ask for those things when they mean to keep using the board, not when they are being polite.</p><p>Where praise came, it landed on the two bets that set Clink apart, the edgeless canvas and the docks. The friction was in learning them, which is a design problem to solve, not a reason to drop them.</p></div>
+    </div>
+    <div class="block reveal">
+      <div class="subhead"><h3>Vision</h3><p>Where Clink goes</p></div>
+      <div class="lede im-t"><p>Clink should be where a small team’s project lives from the first brief to the final review, so nobody has to ask where that file is. Next is bringing in the tools teams already use and letting an AI they already trust read the board, so a project can be understood by someone who was not in the room.</p></div>
     </div>
   </div>
 </section>
@@ -1263,7 +1325,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
   document.querySelectorAll('svg[data-pen]').forEach((svg) => {
     const sc = SCENES[svg.dataset.pen]; if (!sc) return; const o = { svg, sc, on: false, t0: performance.now(), id: 'ink' + (++uidN) };
     if (reduce) { still = true; paint(o, sc.still); still = false; return; }
-    paint(o, 0); live.push(o);
+    svg._pen = o; paint(o, 0); live.push(o);
     new IntersectionObserver((es) => { const was = o.on; o.on = es[0].isIntersecting; if (o.on && !was) o.t0 = performance.now(); }, { rootMargin: '60px' }).observe(svg);
   });
   if (!reduce && (live.length || cast.length || icons.length)) {
@@ -1271,13 +1333,47 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
     const tick = (now) => {
       const f = Math.floor(now / (1000 / FPS));
       if (f !== last && !document.hidden) { last = f; frame = f;
-        for (const o of live) { if (!o.on) continue; const n = o.sc.T * FPS, k = Math.floor(((now - o.t0) / 1000) * FPS) % n; paint(o, k / n); }
+        for (const o of live) { if (!o.on || o.hold) continue; const n = o.sc.T * FPS, k = Math.floor(((now - o.t0) / 1000) * FPS) % n; paint(o, k / n); }
         if (castOn) for (const o of cast) castPaint(o, now);
         for (const o of icons) if (o.on) iconPaint(o, now); }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
+})();
+
+/* product: the three ideas, one at a time; the idea's drawing starts from its first frame as it arrives, and the
+   drawings not on show hold still */
+(() => {
+  const root = document.getElementById('ideas'); if (!root) return;
+  const heads = [...document.querySelectorAll('#ideasHead .tour-t > .tl')], texts = [...root.querySelectorAll('.tour-text > .tl')], arts = [...root.querySelectorAll('.tour-art > .tl')];
+  const prev = document.getElementById('ideaPrev'), next = document.getElementById('ideaNext'), dotsEl = document.getElementById('ideaDots');
+  const names = heads.map((h) => h.querySelector('h3').textContent);
+  let cur = 0;
+  const hold = () => arts.forEach((a, i) => { if (a._pen) { if (i === cur && a._pen.hold) a._pen.t0 = performance.now(); a._pen.hold = i !== cur; } });
+  function swapTo(list, j, dir, aria) {
+    list.forEach((x, i) => {
+      const on = x.classList.contains('on');
+      if (i === j && !on) { x.style.setProperty('--dir', dir); x.classList.add('pre'); void x.offsetWidth; x.classList.remove('pre'); x.classList.add('on'); }
+      else if (i !== j && on) { x.style.setProperty('--dir', dir); x.classList.remove('on'); }
+      if (!aria) return;
+      if (i === j) x.removeAttribute('aria-hidden'); else x.setAttribute('aria-hidden', 'true');
+      if ('inert' in x) x.inert = i !== j;
+    });
+  }
+  const dots = names.map((n, i) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', n); d.addEventListener('click', () => show(i)); dotsEl.appendChild(d); return d; });
+  function sync() { dots.forEach((d, i) => d.setAttribute('aria-current', i === cur ? 'true' : 'false')); prev.disabled = cur === 0; next.disabled = cur === names.length - 1; }
+  function show(j) {
+    if (j === cur || j < 0 || j >= names.length) return;
+    const dir = j > cur ? 1 : -1; cur = j;
+    swapTo(heads, j, dir, true); swapTo(texts, j, dir, true); swapTo(arts, j, dir, true);
+    hold(); sync();
+  }
+  prev.addEventListener('click', () => show(cur - 1));
+  next.addEventListener('click', () => show(cur + 1));
+  prev.parentElement.addEventListener('keydown', (e) => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; show(cur + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault(); });
+  texts.forEach((x, i) => { if ('inert' in x) x.inert = i !== cur; });
+  hold(); sync();
 })();
 </script>
 <script>

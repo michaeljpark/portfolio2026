@@ -1738,6 +1738,34 @@
   .chapter-media-quad .q2{ --w:1.000; }
   .chapter-media-quad .q3{ --w:1.339; }
   .chapter-media-quad .q4{ --w:0.707; }
+  /* the high-fidelity passes, one at a time in one frame: the titles and the passes stack in place, so the
+     section keeps its height while they change; every clip sits in the same 2:1 frame (the 16:9 one gives up
+     only the white above and below its phone) */
+  .pass-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; }
+  .pass-t,.pass-panes{ display:grid; }
+  .pass-t>*,.pass-panes>*{ grid-area:1/1; }
+  .pass-t{ flex:1; min-width:0; }
+  .pass-panes{ align-items:start; }
+  .pass-nav{ flex:none; display:flex; align-items:center; gap:4px; }
+  .pass-nav button{ border:0; padding:0; margin:0; font:inherit; background:none; color:var(--ink); cursor:pointer; }
+  .pass-nav>button{ width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--bg); box-shadow:inset 0 0 0 1px var(--line); transition:background .2s,opacity .2s; }
+  .pass-nav>button svg{ width:13px; height:13px; }
+  @media (hover:hover) and (pointer:fine){ .pass-nav>button:not(:disabled):hover{ background:#f5f5f5; } }
+  .pass-nav>button:disabled{ opacity:.3; cursor:default; }
+  .pass-dots{ display:flex; align-items:center; padding:0 4px; }
+  .pass-dots button{ height:40px; padding:0 3px; display:grid; place-items:center; }
+  .pass-dots button::before{ content:""; width:6px; height:6px; border-radius:999px; background:var(--ink); opacity:.2; transition:width .4s cubic-bezier(.32,.72,0,1),opacity .3s; }
+  .pass-dots button:hover::before{ opacity:.5; }
+  .pass-dots button[aria-current="true"]{ cursor:default; }
+  .pass-dots button[aria-current="true"]::before{ width:18px; opacity:1; }
+  /* one pass leaves before the next arrives, each sliding a little the way the tour moves */
+  .pass-tl{ opacity:0; visibility:hidden; transform:translateX(calc(var(--dir,1) * -16px)); transition:opacity .18s ease,transform .3s ease,visibility 0s .3s; }
+  .pass-tl.on{ opacity:1; visibility:visible; transform:none; transition:opacity .32s ease .14s,transform .55s cubic-bezier(.22,1,.36,1) .14s,visibility 0s; }
+  .pass-tl.pre{ transform:translateX(calc(var(--dir,1) * 16px)); transition:none; }
+  /* a pass that is not on show takes its clip out of the media governor's reach, so only the one on show plays */
+  .pass-panes>.pass-tl:not(.on) video{ display:none; }
+  @media (pointer:coarse){ .pass-nav>button,.pass-dots button{ height:44px; } .pass-nav>button{ width:44px; } }
+  @media (prefers-reduced-motion:reduce){ .pass-tl,.pass-tl.on{ transition:none; } }
   /* subsection within a chapter (e.g. Snapshot inside Overview) */
   .subsec{ margin-top:clamp(48px,6vw,88px); }
   .subsec-title{ font-size:clamp(20px,2vw,30px); font-weight:400; letter-spacing:-0.04em; line-height:1.15; color:var(--ink); }
@@ -2296,34 +2324,41 @@ try{if(matchMedia("(hover:none) and (pointer:coarse)").matches){
     <p class="subsec-lead">Three passes: getting the person in, running the core loop, and giving the season somewhere to go. Each one is the screen set first, then the same flow running.</p>
   </div>
 
-  <div class="subsec">
-    <div class="subsec-title">Scan, listen, keep</div>
-    <img class="subsec-img" width="2894" height="1080" src="./sherwaystamphifi1.png" alt="High-fidelity onboarding: splash, what the service is, language picker, time-in-Canada question, and the first stamp earned" loading="lazy" srcset="./light/sherwaystamphifi1.webp 1440w, ./sherwaystamphifi1.png 2894w" sizes="(max-width: 1500px) 95vw, 1425px" />
-    <p class="phase-note">This is a service for people who are new here, so onboarding carries the most weight. Six languages with English captions kept on, and the one question asked only orders the stories.</p>
-    <div class="subsec-video wide">
-      <video class="snap-vid" data-src="./sherwaystampfeature1.mp4" data-poster="./posters/sherwaystampfeature1.jpg" loop muted playsinline preload="none" data-cursor="Scan the posters and artifacts"></video>
+  <div class="subsec pass-tour" id="passes" role="region" aria-roledescription="carousel" aria-label="Three high-fidelity passes">
+    <div class="pass-head">
+      <div class="subsec-title pass-t">
+        <div class="pass-tl on">Scan, listen, keep</div>
+        <div class="pass-tl" aria-hidden="true">What a stamp is worth</div>
+        <div class="pass-tl" aria-hidden="true">Events, and the walk there</div>
+      </div>
+      <div class="pass-nav" role="group" aria-label="Passes"><button type="button" data-prev aria-label="Previous pass"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4"/></svg></button><span class="pass-dots"></span><button type="button" data-next aria-label="Next pass"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3l4 4-4 4"/></svg></button></div>
     </div>
-    <p class="phase-note">Running, the loop is one move: open the book, point at a poster, stay for the story. The mark only lands once you reach the end, so the reward is for listening rather than for scanning.</p>
-  </div>
-
-  <div class="subsec">
-    <div class="subsec-title">What a stamp is worth</div>
-    <img class="subsec-img" width="2894" height="1080" src="./sherwaystamphifi2.png" alt="High-fidelity core loop: the stamp book, poster scan, story playback with transcript, a retail stamp, and the rewards screen" loading="lazy" srcset="./light/sherwaystamphifi2.webp 1440w, ./sherwaystamphifi2.png 2894w" sizes="(max-width: 1500px) 95vw, 1425px" />
-    <p class="phase-note">The book is the home, not the camera, so the app has a state to return to and the scan sits one tap away rather than as the landing screen.</p>
-    <div class="subsec-video">
-      <video class="snap-vid" data-src="./sherwaystampfeature2.mp4" data-poster="./posters/sherwaystampfeature2.jpg" loop muted playsinline preload="none" data-cursor="Rewards from stamps"></video>
+    <div class="pass-panes">
+      <div class="pass-tl on" role="group" aria-roledescription="slide" aria-label="Scan, listen, keep">
+        <img class="subsec-img" width="2894" height="1080" src="./sherwaystamphifi1.png" alt="High-fidelity onboarding: splash, what the service is, language picker, time-in-Canada question, and the first stamp earned" loading="lazy" srcset="./light/sherwaystamphifi1.webp 1440w, ./sherwaystamphifi1.png 2894w" sizes="(max-width: 1500px) 95vw, 1425px" />
+        <p class="phase-note">This is a service for people who are new here, so onboarding carries the most weight. Six languages with English captions kept on, and the one question asked only orders the stories.</p>
+        <div class="subsec-video wide">
+          <video class="snap-vid" data-src="./sherwaystampfeature1.mp4" data-poster="./posters/sherwaystampfeature1.jpg" loop muted playsinline preload="none" data-cursor="Scan the posters and artifacts"></video>
+        </div>
+        <p class="phase-note">Running, the loop is one move: open the book, point at a poster, stay for the story. The mark only lands once you reach the end, so the reward is for listening rather than for scanning.</p>
+      </div>
+      <div class="pass-tl" role="group" aria-roledescription="slide" aria-label="What a stamp is worth">
+        <img class="subsec-img" width="2894" height="1080" src="./sherwaystamphifi2.png" alt="High-fidelity core loop: the stamp book, poster scan, story playback with transcript, a retail stamp, and the rewards screen" loading="lazy" srcset="./light/sherwaystamphifi2.webp 1440w, ./sherwaystamphifi2.png 2894w" sizes="(max-width: 1500px) 95vw, 1425px" />
+        <p class="phase-note">The book is the home, not the camera, so the app has a state to return to and the scan sits one tap away rather than as the landing screen.</p>
+        <div class="subsec-video wide">
+          <video class="snap-vid" data-src="./sherwaystampfeature2.mp4" data-poster="./posters/sherwaystampfeature2.jpg" loop muted playsinline preload="none" data-cursor="Rewards from stamps"></video>
+        </div>
+        <p class="phase-note">Three marks open the first perk, and Level 1 receipts count themselves in without anyone scanning. Keeping retail in the same book as the poster stamps is what stops it feeling bolted on.</p>
+      </div>
+      <div class="pass-tl" role="group" aria-roledescription="slide" aria-label="Events, and the walk there">
+        <img class="subsec-img" width="2894" height="1080" src="./sherwaystamphifi3.png" alt="High-fidelity: events list, wayfinding to the next stamp, a completed season, and the component set" loading="lazy" srcset="./light/sherwaystamphifi3.webp 1440w, ./sherwaystamphifi3.png 2894w" sizes="(max-width: 1500px) 95vw, 1425px" />
+        <p class="phase-note">Events carry stamps the same way posters do, and a finished season becomes something you keep rather than something that resets.</p>
+        <div class="subsec-video wide">
+          <video class="snap-vid" data-src="./sherwaystampfeature3.mp4" data-poster="./posters/sherwaystampfeature3.jpg" loop muted playsinline preload="none" data-cursor="Wayfinding and discovery at the mall"></video>
+        </div>
+        <p class="phase-note">Each event ends at a walking route rather than a room number, which answers the orientation problem directly.</p>
+      </div>
     </div>
-    <p class="phase-note">Three marks open the first perk, and Level 1 receipts count themselves in without anyone scanning. Keeping retail in the same book as the poster stamps is what stops it feeling bolted on.</p>
-  </div>
-
-  <div class="subsec">
-    <div class="subsec-title">Events, and the walk there</div>
-    <img class="subsec-img" width="2894" height="1080" src="./sherwaystamphifi3.png" alt="High-fidelity: events list, wayfinding to the next stamp, a completed season, and the component set" loading="lazy" srcset="./light/sherwaystamphifi3.webp 1440w, ./sherwaystamphifi3.png 2894w" sizes="(max-width: 1500px) 95vw, 1425px" />
-    <p class="phase-note">Events carry stamps the same way posters do, and a finished season becomes something you keep rather than something that resets.</p>
-    <div class="subsec-video wide">
-      <video class="snap-vid" data-src="./sherwaystampfeature3.mp4" data-poster="./posters/sherwaystampfeature3.jpg" loop muted playsinline preload="none" data-cursor="Wayfinding and discovery at the mall"></video>
-    </div>
-    <p class="phase-note">Each event ends at a walking route rather than a room number, which answers the orientation problem directly.</p>
   </div>
 
   <div class="subsec">
@@ -2386,6 +2421,45 @@ try{if(matchMedia("(hover:none) and (pointer:coarse)").matches){
 
   /* Posters, clip fetching, playback and buffer release are all handled
      by the media governor in lazy-video.js. */
+})();
+</script>
+<script>
+/* high-fidelity passes: one at a time, from the chevrons, the dots or the arrow keys. Only the clip of the pass on
+   show is laid out, and the media governor is told at once, so it loads and plays that one and no other. */
+(function(){
+  var root = document.getElementById('passes'); if(!root) return;
+  var heads = [].slice.call(root.querySelectorAll('.pass-t > .pass-tl')), panes = [].slice.call(root.querySelectorAll('.pass-panes > .pass-tl'));
+  var prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]'), dotsEl = root.querySelector('.pass-dots');
+  var names = heads.map(function(h){ return h.textContent; }), cur = 0;
+  var dots = names.map(function(n, i){ var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', n); d.addEventListener('click', function(){ show(i); }); dotsEl.appendChild(d); return d; });
+  function swapTo(list, j, dir){
+    list.forEach(function(x, i){
+      var on = x.classList.contains('on');
+      if(i === j && !on){ x.style.setProperty('--dir', dir); x.classList.add('pre'); void x.offsetWidth; x.classList.remove('pre'); x.classList.add('on'); }
+      else if(i !== j && on){ x.style.setProperty('--dir', dir); x.classList.remove('on'); }
+      if(i === j) x.removeAttribute('aria-hidden'); else x.setAttribute('aria-hidden', 'true');
+      if('inert' in x) x.inert = i !== j;
+    });
+  }
+  function sync(){
+    dots.forEach(function(d, i){ d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    prev.disabled = cur === 0; next.disabled = cur === names.length - 1;
+  }
+  function show(j){
+    if(j === cur || j < 0 || j >= names.length) return;
+    var v = panes[cur].querySelector('video'); if(v){ try{ v.pause(); }catch(e){} }
+    var dir = j > cur ? 1 : -1; cur = j;
+    swapTo(heads, j, dir); swapTo(panes, j, dir); sync();
+    try{ document.dispatchEvent(new Event('scroll')); }catch(e){}
+  }
+  prev.addEventListener('click', function(){ show(cur - 1); });
+  next.addEventListener('click', function(){ show(cur + 1); });
+  prev.parentElement.addEventListener('keydown', function(e){
+    if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    show(cur + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault();
+  });
+  panes.forEach(function(x, i){ if('inert' in x) x.inert = i !== cur; });
+  sync();
 })();
 </script>
 </body>

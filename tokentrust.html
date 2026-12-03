@@ -216,6 +216,14 @@ main{overflow-x:clip}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .stack{display:grid;gap:16px;min-width:0;align-content:start}
 .mt-l{margin-top:clamp(72px,8vw,112px)}
+/* impact: the images still to come hold their place in the brand colour */
+.im-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.im-ph i{display:block;aspect-ratio:3/2;border-radius:var(--r-panel);background:var(--brand)}
+.im-qs{margin-top:var(--gap)}
+.im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.34;font-weight:300;letter-spacing:-.015em}
+.im-q figcaption{margin-top:16px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.im-t{max-width:62ch}
+.im-t p+p{margin-top:1em}
 
 /* ---------- at a glance ---------- */
 .pitch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px var(--gap)}
@@ -1005,6 +1013,7 @@ html[data-theme="dark"] figure.diagram svg{filter:invert(1) hue-rotate(180deg)}
       <button data-go="prototype">Prototype</button>
       <button data-go="identity">Identity</button>
       <button data-go="models">Models</button>
+      <button data-go="impact">Impact</button>
       <button data-go="reflection">Reflection</button>
       <span class="ind" aria-hidden="true"></span>
     </nav>
@@ -1370,6 +1379,25 @@ html[data-theme="dark"] figure.diagram svg{filter:invert(1) hue-rotate(180deg)}
         <div class="strip" id="pStrip" aria-hidden="true"></div><div class="keys" id="pKeys"></div>
       </div>
     </div></div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="sec" id="impact" data-chapter="Impact" aria-labelledby="imTitle">
+  <div class="wrap">
+    <div class="sec-head nofig reveal">
+      <div class="sh-text"><div class="ch-tag"><span class="ch-ico"><svg class="lc" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7h6v6" pathLength="1" style="transition-delay:120ms"/><path d="m22 7-8.5 8.5-5-5L2 17" pathLength="1" style="transition-delay:260ms"/></svg></span><span>Impact</span></div><h2 class="h2" id="imTitle">Most people said yes to being paid back.</h2><p class="lede">TokenTrust is a framework, not a shipped product, so its impact so far is in whom it convinced. The survey put the problem and the idea to people directly, and the framework is now published as a live site with its full documentation.</p></div>
+    </div>
+    <div class="block reveal"><div class="subhead"><span class="sh-ico"><svg class="lc" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" pathLength="1" style="transition-delay:120ms"/><path d="M8 12a2 2 0 0 0 2-2V8H8" pathLength="1" style="transition-delay:260ms"/><path d="M14 12a2 2 0 0 0 2-2V8h-2" pathLength="1" style="transition-delay:400ms"/></svg></span><div><h3>What people said</h3><p>The survey, 24 February to 9 March 2026</p></div></div><div>
+      <!-- image placeholders: replace each <i> with an <img> -->
+      <div class="im-ph" aria-hidden="true"><i></i><i></i></div>
+      <div class="grid-2 im-qs">
+        <figure class="panel im-q"><p>86% of the people who answered accepted the idea of being refunded for the data they give AI.</p><figcaption>Google Form · 24 February to 9 March 2026 · 28 answers</figcaption></figure>
+        <figure class="panel im-q"><p>81% already saw a pricing problem in AI before they heard what TokenTrust proposes.</p><figcaption>Google Form · 24 February to 9 March 2026 · 28 answers</figcaption></figure>
+      </div>
+    </div></div>
+    <div class="block mt-l reveal"><div class="subhead"><span class="sh-ico"><svg class="lc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" pathLength="1" style="transition-delay:120ms"/><path d="M9 18h6" pathLength="1" style="transition-delay:260ms"/><path d="M10 22h4" pathLength="1" style="transition-delay:400ms"/></svg></span><div><h3>My read</h3><p>What the answers tell me</p></div></div><div class="lede im-t"><p>The survey answered the question the team set out with: if data has value, would people accept being paid for it? Most would, and most already felt the pricing was off. The doubt sat elsewhere, in whether they could see what happens to their data and whether a refund would make their usage harder to follow.</p><p>That tells me trust is earned in the receipt, not the promise. People accept the idea; they will believe it when they can see the calculation.</p></div></div>
+    <div class="block mt-l reveal"><div class="subhead"><span class="sh-ico"><svg class="lc" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44" pathLength="1" style="transition-delay:120ms"/><path d="m13.56 11.747 4.332-.924" pathLength="1" style="transition-delay:260ms"/><path d="m16 21-3.105-6.21" pathLength="1" style="transition-delay:400ms"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z" pathLength="1" style="transition-delay:540ms"/><path d="m6.158 8.633 1.114 4.456" pathLength="1" style="transition-delay:680ms"/><path d="m8 21 3.105-6.21" pathLength="1" style="transition-delay:820ms"/><circle cx="12" cy="13" r="2" pathLength="1" style="transition-delay:960ms"/></svg></span><div><h3>Vision</h3><p>Where TokenTrust goes</p></div></div><div class="lede im-t"><p>I see TokenTrust as the receipt layer for AI: each contribution a person makes measured by DQI, shown back to them in plain terms, and refundable across platforms instead of locked inside one. Compliance is the floor it stands on, so the next step is one AI service, under Canadian privacy law, where a refund can be calculated, shown and paid from end to end.</p></div></div>
   </div>
 </section>
 
