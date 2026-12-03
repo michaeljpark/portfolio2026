@@ -179,6 +179,8 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .sec-head .tag{grid-column:1;grid-row:1;align-self:start;padding-top:clamp(10px,1.1vw,16px)}
 .sec-head .h2{grid-column:2;grid-row:1;max-width:19ch}
 .sec-head .lede{grid-column:2;max-width:62ch}
+.glance-shot{grid-column:2;margin:clamp(16px,2vw,24px) 0 0}
+.glance-shot img{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:var(--r-panel);background:var(--yellow)}
 .block{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:var(--col)}
 .block+.block{margin-top:clamp(72px,8vw,112px)}
 .block>.subhead{grid-column:1;grid-row:1/span 12;align-self:start;position:sticky;top:96px}
@@ -381,7 +383,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .hero .lede{max-width:56ch}
   .sec-head{grid-template-columns:minmax(0,1fr)}
   .sec-head .tag{grid-column:1;grid-row:1;padding-top:0}
-  .sec-head .h2,.sec-head .lede{grid-column:1}
+  .sec-head .h2,.sec-head .lede,.glance-shot{grid-column:1}
   .sec-head .h2{grid-row:2}
   .block{grid-template-columns:minmax(0,1fr)}
   .block>.subhead{grid-column:1;grid-row:auto;position:static;margin-bottom:26px}
@@ -635,6 +637,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <div class="tag">At a glance</div>
       <h2 class="h2" id="glanceTitle">A canvas can hold everything. <span class="soft">Finding your way in it is the hard part.</span></h2>
       <p class="lede">Canvas workspaces put a team's whole project on one surface, and then the surface gets in the way: it is hard to start with, the conversation about the work is hard to follow, and once the project grows nobody can find where anything is. Clink is built around finding the way.</p>
+      <figure class="glance-shot"><img src="assets/images/clink-mockup.webp" srcset="assets/images/clink-mockup-1440.webp 1440w, assets/images/clink-mockup.webp 2400w" sizes="(max-width:1080px) calc(100vw - 40px), 900px" width="2400" height="1200" loading="lazy" decoding="async" alt="Two people in silhouette stand inside a phone's screen, gesturing at a Clink board of notes, tables and docks, against a yellow backdrop"></figure>
     </div>
     <div class="pitch offset reveal stagger">
       <div><span class="k">Problem</span><p>Existing canvas workspaces are not intuitive, make communication hard to track, and make it hard to find what is where.</p></div>
