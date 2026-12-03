@@ -159,14 +159,14 @@ main{overflow-x:clip}
 .film-foot .now{display:none;font-size:14px;color:#fff}
 
 /* ---------- chapters: label column + body column ---------- */
-.sec{padding-top:clamp(112px,12vw,168px)}
+.sec{padding-top:clamp(96px,9.5vw,136px)}
 .band{background:var(--stage);margin-top:clamp(96px,10vw,136px);padding:clamp(80px,9vw,120px) 0;box-shadow:inset 0 .5px 0 var(--line),inset 0 -.5px 0 var(--line)}
-.sec-head{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:var(--col);row-gap:24px;margin-bottom:clamp(64px,7vw,100px)}
+.sec-head{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:var(--col);row-gap:24px;margin-bottom:clamp(52px,5.5vw,80px)}
 .sec-head .tag{grid-column:1;grid-row:1;align-self:start;padding-top:clamp(10px,1.1vw,16px)}
 .sec-head .h2{grid-column:2;grid-row:1;max-width:19ch}
 .sec-head .lede{grid-column:2;max-width:62ch}
 .block{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:var(--col)}
-.block+.block{margin-top:clamp(72px,8vw,112px)}
+.block+.block{margin-top:clamp(64px,6.5vw,92px)}
 .block>.subhead{grid-column:1;grid-row:1/span 12;align-self:start;position:sticky;top:96px}
 .block>*:not(.subhead){grid-column:2;min-width:0}
 .subhead h3{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
@@ -285,19 +285,30 @@ main{overflow-x:clip}
 .tour-t,.tour-sides{display:grid}
 .tour-t>*,.tour-sides>*{grid-area:1/1}
 .tour-sides{align-items:center}
-.tour-nav{display:flex;align-items:center;gap:4px;margin-top:24px}
+/* the feature nav sits under the panel's content: chevron icons and a dot per feature */
+.demo.tour{row-gap:10px}
+.tour-nav{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:2px}
+.tour-nav>button{width:32px;height:32px;display:grid;place-items:center;color:var(--ink-2);transition:color .25s,opacity .25s}
+.tour-nav>button svg{width:7px;height:12px;overflow:visible}
+@media (hover:hover) and (pointer:fine){.tour-nav>button:hover{color:#fff}}
+.tour-nav>button:disabled{opacity:.25;cursor:default;color:var(--ink-2)}
 .tour-dots{display:flex;align-items:center;padding:0 4px}
-.tour-dots button{height:36px;padding:0 3px;display:grid;place-items:center}
-.tour-dots button::before{content:"";display:block;width:8px;height:8px;border-radius:4px;background:var(--ctl-2);transition:width .4s var(--spring),background .3s}
-.tour-dots button:hover::before{background:var(--ink-3)}
+.tour-dots button{height:32px;padding:0 3px;display:grid;place-items:center}
+.tour-dots button::before{content:"";display:block;width:6px;height:6px;border-radius:3px;background:#fff;opacity:.22;transition:width .4s var(--spring),opacity .3s}
+.tour-dots button:hover::before{opacity:.5}
 .tour-dots button[aria-current="true"]{cursor:default}
-.tour-dots button[aria-current="true"]::before{width:22px;background:#fff}
+.tour-dots button[aria-current="true"]::before{width:18px;opacity:1}
 .tour-stage{position:relative;aspect-ratio:1;overflow:hidden;background:var(--stage);border-radius:calc(var(--r-panel) - clamp(12px,1.4vw,18px))}
 .tour-stage>.tl{position:absolute;inset:0;width:auto;aspect-ratio:auto;border-radius:0}
 /* one feature leaves before the next arrives, each sliding a little the way the tour moves */
 .tl{opacity:0;visibility:hidden;transform:translateX(calc(var(--dir,1) * -16px));transition:opacity .18s var(--ease),transform .3s var(--ease),visibility 0s .3s}
 .tl.on{opacity:1;visibility:visible;transform:none;transition:opacity .32s var(--ease) .14s,transform .55s var(--spring) .14s,visibility 0s}
 .tl.pre{transform:translateX(calc(var(--dir,1) * 16px));transition:none}
+/* a run of blocks read one at a time: the titles stack on the left, the items stack on the right at the height of the
+   tallest, and the chevrons sit under them, so nothing moves when the item changes */
+.pg-items{display:grid}
+.pg-items>*{grid-area:1/1;align-self:start;min-width:0}
+.pg-nav{width:max-content;margin:clamp(20px,2.4vw,32px) auto 0}
 .dots{display:flex;gap:6px;align-items:center;margin:0 6px}
 .dots span{display:block;width:8px;height:8px;border-radius:4px;background:var(--ctl-2);transition:width .4s var(--spring),background .3s}
 .dots span.on{width:22px;background:#fff}
@@ -595,9 +606,6 @@ main{overflow-x:clip}
   .block>*:not(.subhead){grid-column:1}
   .subhead p{max-width:none}
   .offset{margin-left:0}
-  .tour-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-  .tour-t{flex:1;min-width:0}
-  .tour-nav{flex:none;margin:0}
 }
 @media (max-width:860px){
   .grid-2,.grid-3,.viz,.lab-g,.apps,.close-links{grid-template-columns:minmax(0,1fr)}
@@ -608,6 +616,8 @@ main{overflow-x:clip}
   /* in one column the text sits right under the stage and the panel takes the height of the feature on show */
   .tour-sides{display:block;position:relative}
   .tour-sides>.tl:not(.on){position:absolute;left:0;right:0;top:0}
+  /* in one column the nav sits right under the stage, so a feature with more text below never moves it */
+  .tour-stage{order:0}.tour-nav{order:1}.tour-sides{order:2}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
   .astats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
@@ -625,15 +635,14 @@ main{overflow-x:clip}
   .h1{font-size:38px;line-height:1.05}
   .h2{font-size:30px;line-height:1.1}
   .lede{font-size:17px}
-  .sec{padding-top:88px}
+  .sec{padding-top:72px}
   .band{margin-top:72px;padding:64px 0}
-  .sec-head{margin-bottom:48px;row-gap:18px}
-  .block+.block{margin-top:64px}
+  .sec-head{margin-bottom:40px;row-gap:18px}
+  .block+.block{margin-top:56px}
   .panel{border-radius:20px;padding:20px}
   .demo{padding:10px}
   .demo .fs,.demo .mini,.tour-stage{border-radius:10px}
   .im-ph i{border-radius:20px}
-  .tour-head{flex-direction:column;align-items:stretch;gap:14px}
   /* on a phone the rail keeps all seven moments in one row as plain segments; the moment's name sits below it */
   .rail{gap:4px;padding:2px 12px 0}
   .rail button{align-items:center;padding:14px 0 13px;font-size:0;line-height:1}
@@ -1035,73 +1044,79 @@ main{overflow-x:clip}
       <div class="lede"><p>I opened the research by fixing the target and the bet: an iOS-native widget dashboard for students and early-career adults in the Canadian banking context, on the hypothesis that surfacing bank data as a widget, outside the login, would improve how people see their own spending.</p><p>Then I mapped the pain across three fronts at once. The weak link is not the tools themselves but their adoption, and the users who struggle most gain the most from low-effort, always-visible cues.</p></div>
     </div>
 
-    <div class="block">
-      <div class="subhead reveal"><h3>Three fronts</h3><p>The market, in-app behaviour, and what crosses banks</p></div>
-      <div class="grid-3 reveal stagger">
-        <div class="front"><h4>The market</h4><ul>
-          <li><b>PFM is the weak link.</b> Basic transactional tools score well; spending analysis and budgeting fail to connect with many users.</li>
-          <li><b>Adoption, not availability,</b> is the bottleneck: promoting wider tool use is the first hurdle.</li>
-          <li>Canada lagged the US on PFM "super tools", <b>a structural gap</b>, not an incidental one.</li>
-        </ul><span class="src">J.D. Power Canada, 2023</span></div>
-        <div class="front"><h4>In-&#8288;app behaviour</h4><ul>
-          <li><b>Information ranks first</b> of four satisfaction factors in 2026, ahead of tools, performance and design.</li>
-          <li>Category satisfaction is flat at <b>678 of 1,000</b>. Apps feel interchangeable.</li>
-          <li>Alerts already move the needle: <b>+33 points</b> for financially vulnerable users. Passive signals work.</li>
-        </ul><span class="src">J.D. Power Canada, 2023 and 2026</span></div>
-        <div class="front"><h4>Across banks</h4><ul>
-          <li>Bank widgets today are <b>balance-only</b>. Scotiabank's quick-balance widget shows no spending at all.</li>
-          <li><b>No Big Five bank</b> offers a cross-institution spending widget, so multi-bank students see a fragmented picture.</li>
-          <li>Everything of value sits behind the login: <b>unlock, open, authenticate, navigate, interpret.</b></li>
-        </ul><span class="src">Scotiabank Help Centre; desk research</span></div>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>What moves satisfaction</h3><p>Where a glanceable surface earns its place</p></div>
-      <div class="panel reveal">
-        <div class="viz">
-          <div>
-            <div class="viz-h"><div class="t">What lifts banking app satisfaction</div><div class="s">Points gained on a 1,000-point scale. Two study years, so read it as magnitude, not as a single ranked table.</div></div>
-            <div class="bars" id="liftBars" role="list">
-              <div class="bar" role="listitem" tabindex="0" data-v="160" data-tip="Using an in-app virtual assistant lifts satisfaction by 160 points (2026). The read-aloud summary borrows from this."><b>+160</b><i></i></div>
-              <div class="bar" role="listitem" tabindex="0" data-v="114" data-tip="Engaging three or more PFM tools lifts satisfaction by 114 points, the largest single lever in the 2023 study. In the US the same lever is worth +127; fewer Canadians ever reach the tools."><b>+114</b><i></i></div>
-              <div class="bar" role="listitem" tabindex="0" data-v="33" data-tip="Alerts add 33 points for financially unhealthy customers (2023): passive signals help most where help is needed most."><b>+33</b><i></i></div>
-              <div class="bar" role="listitem" tabindex="0" data-v="29" data-tip="Alerts add 29 points for financially healthy customers (2023)."><b>+29</b><i></i></div>
+    <div class="block pg-tour">
+      <div class="subhead reveal"><div class="tour-t">
+        <div class="tl on"><h3>Three fronts</h3><p>The market, in-app behaviour, and what crosses banks</p></div>
+        <div class="tl" aria-hidden="true"><h3>What moves satisfaction</h3><p>Where a glanceable surface earns its place</p></div>
+        <div class="tl" aria-hidden="true"><h3>What the studies agree on</h3><p>Three findings that set the shape of the product</p></div>
+        <div class="tl" aria-hidden="true"><h3>The rules</h3><p>Canada's Consumer-Driven Banking Act, read as design input</p></div>
+      </div></div>
+      <div class="pg-body">
+        <div class="pg-items">
+          <div class="tl on">
+          <div class="grid-3 reveal stagger">
+            <div class="front"><h4>The market</h4><ul>
+              <li><b>PFM is the weak link.</b> Basic transactional tools score well; spending analysis and budgeting fail to connect with many users.</li>
+              <li><b>Adoption, not availability,</b> is the bottleneck: promoting wider tool use is the first hurdle.</li>
+              <li>Canada lagged the US on PFM "super tools", <b>a structural gap</b>, not an incidental one.</li>
+            </ul><span class="src">J.D. Power Canada, 2023</span></div>
+            <div class="front"><h4>In-&#8288;app behaviour</h4><ul>
+              <li><b>Information ranks first</b> of four satisfaction factors in 2026, ahead of tools, performance and design.</li>
+              <li>Category satisfaction is flat at <b>678 of 1,000</b>. Apps feel interchangeable.</li>
+              <li>Alerts already move the needle: <b>+33 points</b> for financially vulnerable users. Passive signals work.</li>
+            </ul><span class="src">J.D. Power Canada, 2023 and 2026</span></div>
+            <div class="front"><h4>Across banks</h4><ul>
+              <li>Bank widgets today are <b>balance-only</b>. Scotiabank's quick-balance widget shows no spending at all.</li>
+              <li><b>No Big Five bank</b> offers a cross-institution spending widget, so multi-bank students see a fragmented picture.</li>
+              <li>Everything of value sits behind the login: <b>unlock, open, authenticate, navigate, interpret.</b></li>
+            </ul><span class="src">Scotiabank Help Centre; desk research</span></div>
+          </div>
+          </div>
+          <div class="tl">
+          <div class="panel reveal">
+            <div class="viz">
+              <div>
+                <div class="viz-h"><div class="t">What lifts banking app satisfaction</div><div class="s">Points gained on a 1,000-point scale. Two study years, so read it as magnitude, not as a single ranked table.</div></div>
+                <div class="bars" id="liftBars" role="list">
+                  <div class="bar" role="listitem" tabindex="0" data-v="160" data-tip="Using an in-app virtual assistant lifts satisfaction by 160 points (2026). The read-aloud summary borrows from this."><b>+160</b><i></i></div>
+                  <div class="bar" role="listitem" tabindex="0" data-v="114" data-tip="Engaging three or more PFM tools lifts satisfaction by 114 points, the largest single lever in the 2023 study. In the US the same lever is worth +127; fewer Canadians ever reach the tools."><b>+114</b><i></i></div>
+                  <div class="bar" role="listitem" tabindex="0" data-v="33" data-tip="Alerts add 33 points for financially unhealthy customers (2023): passive signals help most where help is needed most."><b>+33</b><i></i></div>
+                  <div class="bar" role="listitem" tabindex="0" data-v="29" data-tip="Alerts add 29 points for financially healthy customers (2023)."><b>+29</b><i></i></div>
+                </div>
+                <div class="bar-x" aria-hidden="true"><span>Virtual assistant<em>2026</em></span><span>3+ PFM tools<em>2023</em></span><span>Alerts, unhealthy<em>2023</em></span><span>Alerts, healthy<em>2023</em></span></div>
+                <p class="bar-tip" id="liftTip" aria-live="polite">Hover or focus a bar to read it.</p>
+                <span class="src">J.D. Power Canada Banking Mobile App Satisfaction, 2023 and 2026</span>
+              </div>
+              <div>
+                <div class="viz-h"><div class="t">The four satisfaction factors</div><div class="s">Order of importance, 2026. The weights aren't published, so this is ordinal only.</div></div>
+                <ol class="rank"><li>Information</li><li>Tools and capabilities</li><li>System performance</li><li>Design</li></ol>
+                <div class="viz-h" style="margin-top:34px"><div class="t">Who adopts new in-app surfaces first</div><div class="s">Share using an in-app virtual assistant, 2026. Small, but concentrated in exactly this segment.</div></div>
+                <div class="meters" id="adoptMeters"><div>Gen Z<i><b data-w="19"></b></i><em>19%</em></div><div>Millennials<i><b data-w="13"></b></i><em>13%</em></div></div>
+              </div>
             </div>
-            <div class="bar-x" aria-hidden="true"><span>Virtual assistant<em>2026</em></span><span>3+ PFM tools<em>2023</em></span><span>Alerts, unhealthy<em>2023</em></span><span>Alerts, healthy<em>2023</em></span></div>
-            <p class="bar-tip" id="liftTip" aria-live="polite">Hover or focus a bar to read it.</p>
-            <span class="src">J.D. Power Canada Banking Mobile App Satisfaction, 2023 and 2026</span>
           </div>
-          <div>
-            <div class="viz-h"><div class="t">The four satisfaction factors</div><div class="s">Order of importance, 2026. The weights aren't published, so this is ordinal only.</div></div>
-            <ol class="rank"><li>Information</li><li>Tools and capabilities</li><li>System performance</li><li>Design</li></ol>
-            <div class="viz-h" style="margin-top:34px"><div class="t">Who adopts new in-app surfaces first</div><div class="s">Share using an in-app virtual assistant, 2026. Small, but concentrated in exactly this segment.</div></div>
-            <div class="meters" id="adoptMeters"><div>Gen Z<i><b data-w="19"></b></i><em>19%</em></div><div>Millennials<i><b data-w="13"></b></i><em>13%</em></div></div>
+          </div>
+          <div class="tl">
+          <div class="grid-3 reveal stagger">
+            <div class="quote"><span class="k">On effort</span><p>"Promote simple, secure, low-effort tools for the overwhelmed." A widget is the lowest-effort surface iOS offers.</p><span class="src">FCAC, January 2026</span></div>
+            <div class="quote"><span class="k">On feedback</span><p>Glanceable feedback has a surprisingly strong effect on behaviour, and it transfers to spending.</p><span class="src">Gouveia et al., UbiComp '16</span></div>
+            <div class="quote"><span class="k">On the platform</span><p>Widgets refresh every 15 to 60 minutes, so "live" has to mean current pace, not a real-time balance.</p><span class="src">Apple WidgetKit</span></div>
+          </div>
+          </div>
+          <div class="tl">
+          <div class="panel reveal">
+            <div class="rules-h k"><span>What the Act says</span><span></span><span>What finboard does with it</span></div>
+            <div class="rules stagger">
+              <div class="rule"><p>The Act received Royal Assent in March 2026. The Bank of Canada supervises it and maintains a public registry.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>Setup picks the bank from that registry, then authenticates at the bank itself.</p></div>
+              <div class="rule"><p>Express consent is valid for no longer than 12 months, with defined renewal triggers, and records of it are kept for five years.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>Consent renews every 12 months. A lapsed consent degrades the widget instead of breaking it.</p></div>
+              <div class="rule"><p>In scope: balances, and completed, pending and pre-authorized transactions, phasing in by account type.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>Exactly what Today, Transactions and the weekly pace read. Nothing on a widget needs more.</p></div>
+              <div class="rule"><p>Derived data, information significantly enhanced to add usefulness or commercial value, is excluded from the Act.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>finboard's categorisation and insight layer is defensible IP rather than shared data.</p></div>
+              <div class="rule"><p>About nine million Canadians share banking credentials through screen scraping. Its prohibition is written in but not yet in force.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>finboard connects through consent, read-only, and never stores an online banking password.</p></div>
+            </div>
+          </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>What the studies agree on</h3><p>Three findings that set the shape of the product</p></div>
-      <div class="grid-3 reveal stagger">
-        <div class="quote"><span class="k">On effort</span><p>"Promote simple, secure, low-effort tools for the overwhelmed." A widget is the lowest-effort surface iOS offers.</p><span class="src">FCAC, January 2026</span></div>
-        <div class="quote"><span class="k">On feedback</span><p>Glanceable feedback has a surprisingly strong effect on behaviour, and it transfers to spending.</p><span class="src">Gouveia et al., UbiComp '16</span></div>
-        <div class="quote"><span class="k">On the platform</span><p>Widgets refresh every 15 to 60 minutes, so "live" has to mean current pace, not a real-time balance.</p><span class="src">Apple WidgetKit</span></div>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>The rules</h3><p>Canada's Consumer-Driven Banking Act, read as design input</p></div>
-      <div class="panel reveal">
-        <div class="rules-h k"><span>What the Act says</span><span></span><span>What finboard does with it</span></div>
-        <div class="rules stagger">
-          <div class="rule"><p>The Act received Royal Assent in March 2026. The Bank of Canada supervises it and maintains a public registry.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>Setup picks the bank from that registry, then authenticates at the bank itself.</p></div>
-          <div class="rule"><p>Express consent is valid for no longer than 12 months, with defined renewal triggers, and records of it are kept for five years.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>Consent renews every 12 months. A lapsed consent degrades the widget instead of breaking it.</p></div>
-          <div class="rule"><p>In scope: balances, and completed, pending and pre-authorized transactions, phasing in by account type.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>Exactly what Today, Transactions and the weekly pace read. Nothing on a widget needs more.</p></div>
-          <div class="rule"><p>Derived data, information significantly enhanced to add usefulness or commercial value, is excluded from the Act.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>finboard's categorisation and insight layer is defensible IP rather than shared data.</p></div>
-          <div class="rule"><p>About nine million Canadians share banking credentials through screen scraping. Its prohibition is written in but not yet in force.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>finboard connects through consent, read-only, and never stores an online banking password.</p></div>
-        </div>
+        <div class="tour-nav pg-nav" role="group" aria-label="Discovery findings"><button type="button" aria-label="Previous"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1 1 6l5 5"/></svg></button><span class="tour-dots"></span><button type="button" aria-label="Next"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 5 5-5 5"/></svg></button></div>
       </div>
     </div>
   </div>
@@ -1126,7 +1141,6 @@ main{overflow-x:clip}
           <div class="tl" aria-hidden="true"><h3>Widget controls</h3><p>Set the limit without opening the app</p></div>
           <div class="tl" aria-hidden="true"><h3>Dynamic Island</h3><p>Three Live Activities, each in every size</p></div>
         </div>
-        <div class="tour-nav" role="group" aria-label="Widgets"><button class="round" type="button" id="tourPrev" aria-label="Previous widget"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4"/></svg></button><span class="tour-dots" id="tourDots"></span><button class="round" type="button" id="tourNext" aria-label="Next widget"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3l4 4-4 4"/></svg></button></div>
       </div>
       <div class="panel demo tour reveal" id="tour" role="region" aria-roledescription="carousel" aria-label="Six widgets">
         <div class="tour-stage">
@@ -1200,6 +1214,7 @@ main{overflow-x:clip}
             <ul class="how" style="margin-top:24px"><li><svg class="fi" aria-hidden="true"><use href="#fb-maximize-2"/></svg><span><b>Every size, designed</b><span class="pr"><span class="vh">Problem: </span>iOS decides how much room the island gets, from a small circle to a full card, so a message written for one size breaks in the others.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Each activity is drawn at every size: Minimal keeps the mark, the ring or the sound bars, Compact adds the number, and Expanded adds the detail and the one action, Set $40. Tap the island to step through them.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-smartphone"/></svg><span><b>Lock Screen</b><span class="pr"><span class="vh">Problem: </span>Unlocking the phone just to check a number is a step people skip.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Each activity also has a Lock Screen version that reads before the phone unlocks, and today’s summary can set tonight’s cap from there.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-accessibility"/></svg><span><b>Reduce Motion</b><span class="pr"><span class="vh">Problem: </span>Moving sound bars can be uncomfortable for people who are sensitive to motion.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>With Reduce Motion on, the read-aloud’s sound bars and waveform hold still.</span></span></span></li></ul>
           </div>
         </div>
+        <div class="tour-nav" role="group" aria-label="Widgets"><button type="button" id="tourPrev" aria-label="Previous widget"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1 1 6l5 5"/></svg></button><span class="tour-dots" id="tourDots"></span><button type="button" id="tourNext" aria-label="Next widget"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 5 5-5 5"/></svg></button></div>
       </div>
     </div>
   </div>
@@ -1214,45 +1229,52 @@ main{overflow-x:clip}
       <p class="lede">I prototyped in two passes. The first projected the app onto surfaces iOS already provides, built out of native components rather than an invented shell, so the structure could be argued about before any visual style existed. The second made it feel like a real iOS product.</p>
     </div>
 
-    <div class="block">
-      <div class="subhead reveal"><h3>Two passes</h3><p>The same widget stack, low to high fidelity</p></div>
-      <div class="panel demo reveal" id="demoWipe">
-        <div class="mini" style="--ar:393/404;cursor:ew-resize" data-w="393" data-h="404">
-          <div class="mini-in" style="width:393px;height:404px">
-            <div class="lo abs" style="inset:0" id="wipeLo"></div>
-            <div class="wipe-hi" id="wipeHi"></div>
+    <div class="block pg-tour">
+      <div class="subhead reveal"><div class="tour-t">
+        <div class="tl on"><h3>Two passes</h3><p>The same widget stack, low to high fidelity</p></div>
+        <div class="tl" aria-hidden="true"><h3>Three journeys</h3><p>Each wireframed beside the flow that drives it</p></div>
+        <div class="tl" aria-hidden="true"><h3>The app</h3><p>Only what the widget can't do</p></div>
+      </div></div>
+      <div class="pg-body">
+        <div class="pg-items">
+          <div class="tl on">
+          <div class="panel demo reveal" id="demoWipe">
+            <div class="mini" style="--ar:393/404;cursor:ew-resize" data-w="393" data-h="404">
+              <div class="mini-in" style="width:393px;height:404px">
+                <div class="lo abs" style="inset:0" id="wipeLo"></div>
+                <div class="wipe-hi" id="wipeHi"></div>
+              </div>
+              <span class="wipe-line" aria-hidden="true"></span>
+              <span class="wipe-tag" style="left:12px">Low fidelity</span><span class="wipe-tag" style="right:12px">High fidelity</span>
+              <input class="wipe-range" id="wipeRange" type="range" min="0" max="100" value="50" aria-label="Fidelity: drag right for low fidelity, left for high fidelity">
+            </div>
+            <div class="demo-side">
+              <div class="t">Drag across the stack</div>
+              <ol class="steps"><li class="on">Low fidelity: native shapes, real flows, no style</li><li class="on">High fidelity: one component set across every surface</li></ol>
+              <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-component"/></svg><span><b>Native components</b><span class="pr"><span class="vh">Problem: </span>An invented shell gets judged on its style before its structure.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The wireframes used iOS’s own components, so the first pass could be judged as an iOS product.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-library"/></svg><span><b>One component library</b><span class="pr"><span class="vh">Problem: </span>Screens designed one at a time drift apart in icons, type and shape.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Icons, type and card shapes were drawn as a library first, which kept every surface consistent.</span></span></span></li></ul>
+            </div>
           </div>
-          <span class="wipe-line" aria-hidden="true"></span>
-          <span class="wipe-tag" style="left:12px">Low fidelity</span><span class="wipe-tag" style="right:12px">High fidelity</span>
-          <input class="wipe-range" id="wipeRange" type="range" min="0" max="100" value="50" aria-label="Fidelity: drag right for low fidelity, left for high fidelity">
+          </div>
+          <div class="tl">
+          <div class="panel reveal" id="journeys">
+            <div class="seg" role="tablist" aria-label="Journey" id="jSeg"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-j="0">A card is charged</button><button role="tab" aria-selected="false" data-j="1">Long-press Controls</button><button role="tab" aria-selected="false" data-j="2">Weekly forecast</button></div>
+            <div class="jflow" id="jFlow" aria-live="polite"></div>
+            <p class="jnote" id="jNote"></p>
+          </div>
+          </div>
+          <div class="tl">
+          <div class="reveal">
+            <p class="small" style="max-width:66ch;margin-bottom:34px">Because the widget is the product, cutting complexity out of the app came first rather than last. Deciding which elements and which words earned a place on each screen changed the feature priority, and what survived covers a gap in the glance rather than competing with it.</p>
+            <div class="apps stagger">
+              <div><h4><i><svg width="14" height="14" aria-hidden="true"><use href="#iSpark"/></svg></i>AI forecast</h4><p>Four weeks of history behind the weekly projection, with two suggested swaps when the week runs over the goal.</p></div>
+              <div><h4><i>$</i>Bills</h4><p>Recurring costs and autopay, with a reminder two days before each due date so nothing surprises the widget.</p></div>
+              <div><h4><i>▭</i>Cards</h4><p>Linked cards and balances across institutions, read-only, connected through consent at each bank.</p></div>
+              <div><h4><i>⚙︎</i>Settings</h4><p>The switches that decide what the board shows: spending overview, transactions, AI insights, bills, categories and the weekly trend.</p></div>
+            </div>
+          </div>
+          </div>
         </div>
-        <div class="demo-side">
-          <div class="t">Drag across the stack</div>
-          <ol class="steps"><li class="on">Low fidelity: native shapes, real flows, no style</li><li class="on">High fidelity: one component set across every surface</li></ol>
-          <ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-component"/></svg><span><b>Native components</b><span class="pr"><span class="vh">Problem: </span>An invented shell gets judged on its style before its structure.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The wireframes used iOS’s own components, so the first pass could be judged as an iOS product.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-library"/></svg><span><b>One component library</b><span class="pr"><span class="vh">Problem: </span>Screens designed one at a time drift apart in icons, type and shape.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Icons, type and card shapes were drawn as a library first, which kept every surface consistent.</span></span></span></li></ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>Three journeys</h3><p>Each wireframed beside the flow that drives it</p></div>
-      <div class="panel reveal" id="journeys">
-        <div class="seg" role="tablist" aria-label="Journey" id="jSeg"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-j="0">A card is charged</button><button role="tab" aria-selected="false" data-j="1">Long-press Controls</button><button role="tab" aria-selected="false" data-j="2">Weekly forecast</button></div>
-        <div class="jflow" id="jFlow" aria-live="polite"></div>
-        <p class="jnote" id="jNote"></p>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>The app</h3><p>Only what the widget can't do</p></div>
-      <div class="reveal">
-        <p class="small" style="max-width:66ch;margin-bottom:34px">Because the widget is the product, cutting complexity out of the app came first rather than last. Deciding which elements and which words earned a place on each screen changed the feature priority, and what survived covers a gap in the glance rather than competing with it.</p>
-        <div class="apps stagger">
-          <div><h4><i><svg width="14" height="14" aria-hidden="true"><use href="#iSpark"/></svg></i>AI forecast</h4><p>Four weeks of history behind the weekly projection, with two suggested swaps when the week runs over the goal.</p></div>
-          <div><h4><i>$</i>Bills</h4><p>Recurring costs and autopay, with a reminder two days before each due date so nothing surprises the widget.</p></div>
-          <div><h4><i>▭</i>Cards</h4><p>Linked cards and balances across institutions, read-only, connected through consent at each bank.</p></div>
-          <div><h4><i>⚙︎</i>Settings</h4><p>The switches that decide what the board shows: spending overview, transactions, AI insights, bills, categories and the weekly trend.</p></div>
-        </div>
+        <div class="tour-nav pg-nav" role="group" aria-label="Prototype"><button type="button" aria-label="Previous"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1 1 6l5 5"/></svg></button><span class="tour-dots"></span><button type="button" aria-label="Next"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 5 5-5 5"/></svg></button></div>
       </div>
     </div>
   </div>
@@ -1290,79 +1312,86 @@ main{overflow-x:clip}
       </div>
     </div>
 
-    <div class="block">
-      <div class="subhead reveal"><h3>Try the threshold</h3><p>On the widget surface, computed live with the WCAG formula</p></div>
-      <div class="panel reveal" id="labC">
-        <div class="lab-g">
-          <div class="swatch" id="labSw" aria-hidden="true">
-            <div class="rowx"><span>Groceries</span><b>−&#8288;$32.05</b></div>
-            <div class="rowx"><span style="font-size:11px">Card label at 11&nbsp;pt</span><span style="font-size:11px">Today</span></div>
-            <div class="ctrls">
-              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 11 3l7 5.5V18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>
-              <svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l6 7-6 7"/></svg>
-              <span style="width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor"></span>
-              <span style="width:51px;height:31px;border-radius:16px;box-shadow:inset 0 0 0 2px currentColor;position:relative"><span style="position:absolute;left:4px;top:4px;width:23px;height:23px;border-radius:50%;background:currentColor"></span></span>
+    <div class="block pg-tour">
+      <div class="subhead reveal"><div class="tour-t">
+        <div class="tl on"><h3>Try the threshold</h3><p>On the widget surface, computed live with the WCAG formula</p></div>
+        <div class="tl" aria-hidden="true"><h3>Before and after</h3><p>A design pass, not a colour swap</p></div>
+        <div class="tl" aria-hidden="true"><h3>The final set</h3><p>Every widget and view, measured the same way</p></div>
+      </div></div>
+      <div class="pg-body">
+        <div class="pg-items">
+          <div class="tl on">
+          <div class="panel reveal" id="labC">
+            <div class="lab-g">
+              <div class="swatch" id="labSw" aria-hidden="true">
+                <div class="rowx"><span>Groceries</span><b>−&#8288;$32.05</b></div>
+                <div class="rowx"><span style="font-size:11px">Card label at 11&nbsp;pt</span><span style="font-size:11px">Today</span></div>
+                <div class="ctrls">
+                  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 11 3l7 5.5V18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>
+                  <svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l6 7-6 7"/></svg>
+                  <span style="width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor"></span>
+                  <span style="width:51px;height:31px;border-radius:16px;box-shadow:inset 0 0 0 2px currentColor;position:relative"><span style="position:absolute;left:4px;top:4px;width:23px;height:23px;border-radius:50%;background:currentColor"></span></span>
+                </div>
+              </div>
+              <div>
+                <div class="ratio" id="labRatio" aria-live="polite">7.03<small>: 1</small></div>
+                <ul class="checks">
+                  <li>Body text needs 4.5:1<span class="verdict" id="vText"></span></li>
+                  <li>Large text needs 3:1<span class="verdict" id="vLarge"></span></li>
+                  <li>Icons and controls need 3:1<span class="verdict" id="vUi"></span></li>
+                </ul>
+                <div class="grey"><label for="labRange">Foreground grey <b id="labHex">#A1A1A6</b></label><input class="ios-range" id="labRange" type="range" min="30" max="255" value="161"></div>
+                <div class="presets" id="labPresets" aria-label="Measured values from the audit">
+                  <button type="button" data-r="2.6">Inactive tab icon 2.6:1</button>
+                  <button type="button" data-r="2.0">Chevron 2.0:1</button>
+                  <button type="button" data-r="1.4">Unselected radio 1.4:1</button>
+                  <button type="button" data-hex="#8E8E93">#8E8E93</button>
+                  <button type="button" data-hex="#A1A1A6" aria-pressed="true">#A1A1A6</button>
+                </div>
+              </div>
             </div>
           </div>
-          <div>
-            <div class="ratio" id="labRatio" aria-live="polite">7.03<small>: 1</small></div>
-            <ul class="checks">
-              <li>Body text needs 4.5:1<span class="verdict" id="vText"></span></li>
-              <li>Large text needs 3:1<span class="verdict" id="vLarge"></span></li>
-              <li>Icons and controls need 3:1<span class="verdict" id="vUi"></span></li>
-            </ul>
-            <div class="grey"><label for="labRange">Foreground grey <b id="labHex">#A1A1A6</b></label><input class="ios-range" id="labRange" type="range" min="30" max="255" value="161"></div>
-            <div class="presets" id="labPresets" aria-label="Measured values from the audit">
-              <button type="button" data-r="2.6">Inactive tab icon 2.6:1</button>
-              <button type="button" data-r="2.0">Chevron 2.0:1</button>
-              <button type="button" data-r="1.4">Unselected radio 1.4:1</button>
-              <button type="button" data-hex="#8E8E93">#8E8E93</button>
-              <button type="button" data-hex="#A1A1A6" aria-pressed="true">#A1A1A6</button>
+          <p class="after reveal">The presets set the grey to the ratios the audit measured. The background here is the widget surface, #161618; in the audit each layer was measured against its own flattened parent.</p>
+          </div>
+          <div class="tl">
+          <div class="reveal">
+            <p class="lede au-intro">Fixing contrast changed the hierarchy, so this was a design pass and not a colour swap. Larger type means less fits on a widget, which forced a call on what actually earns the space. The screens came out simpler than my first version, and that is the part I would keep.</p>
+            <div class="panel aud" id="audBA">
+              <div class="aud-bar">
+                <div class="seg" role="tablist" aria-label="Before or after the audit" id="audBAseg"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-v="b">Before</button><button role="tab" aria-selected="false" data-v="a">After</button></div>
+                <div class="aud-layers" role="group" aria-label="Marks on the widgets"><button type="button" aria-pressed="true" data-l="c"><i class="d" aria-hidden="true"></i>Contrast</button><button type="button" aria-pressed="true" data-l="t"><i class="q" aria-hidden="true"></i>Touch targets</button></div>
+              </div>
+              <div class="aud-part">
+                <span class="k">Structure: the wireframe</span>
+                <div class="aud-row"><svg class="au-wf" id="audWf" viewBox="0 0 520 180" role="img"></svg><div class="aud-kpis" id="audWfk"></div></div>
+              </div>
+              <div class="aud-part">
+                <span class="k">Measured: the widgets</span>
+                <div class="aud-kpis" id="audBAk"></div>
+                <div class="au-sets" id="audBAw"></div>
+                <p class="aud-read" id="audBAr" aria-live="polite"></p>
+                <div class="aud-legend" aria-hidden="true"><span><i style="background:var(--pass)"></i>Contrast pass</span><span><i style="background:var(--fail)"></i>Contrast fail</span><span><i class="q" style="border-color:var(--pass)"></i>Target ≥ 44&nbsp;pt</span><span><i class="q" style="border-color:var(--warn)"></i>24–&#8288;44&nbsp;pt, or by spacing</span><span><i class="q" style="border-color:var(--fail)"></i>Under 24&nbsp;pt</span></div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-      <p class="after reveal">The presets set the grey to the ratios the audit measured. The background here is the widget surface, #161618; in the audit each layer was measured against its own flattened parent.</p>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>Before and after</h3><p>A design pass, not a colour swap</p></div>
-      <div class="reveal">
-        <p class="lede au-intro">Fixing contrast changed the hierarchy, so this was a design pass and not a colour swap. Larger type means less fits on a widget, which forced a call on what actually earns the space. The screens came out simpler than my first version, and that is the part I would keep.</p>
-        <div class="panel aud" id="audBA">
-          <div class="aud-bar">
-            <div class="seg" role="tablist" aria-label="Before or after the audit" id="audBAseg"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-v="b">Before</button><button role="tab" aria-selected="false" data-v="a">After</button></div>
-            <div class="aud-layers" role="group" aria-label="Marks on the widgets"><button type="button" aria-pressed="true" data-l="c"><i class="d" aria-hidden="true"></i>Contrast</button><button type="button" aria-pressed="true" data-l="t"><i class="q" aria-hidden="true"></i>Touch targets</button></div>
           </div>
-          <div class="aud-part">
-            <span class="k">Structure: the wireframe</span>
-            <div class="aud-row"><svg class="au-wf" id="audWf" viewBox="0 0 520 180" role="img"></svg><div class="aud-kpis" id="audWfk"></div></div>
+          <div class="tl">
+          <div class="reveal">
+            <div class="panel aud" id="audF">
+              <div class="aud-bar">
+                <div class="seg" role="tablist" aria-label="Daily Tracker view" id="audFseg"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-i="0">Daily Tracker</button><button role="tab" aria-selected="false" data-i="1">Transactions</button><button role="tab" aria-selected="false" data-i="2">Weekly Trend</button><button role="tab" aria-selected="false" data-i="3">Until Payday</button></div>
+                <div class="aud-layers" role="group" aria-label="Marks on the widgets"><button type="button" aria-pressed="true" data-l="c"><i class="d" aria-hidden="true"></i>Contrast</button><button type="button" aria-pressed="true" data-l="t"><i class="q" aria-hidden="true"></i>Touch targets</button></div>
+              </div>
+              <div class="aud-part">
+                <div class="aud-kpis" id="audFk"></div>
+                <div class="au-sets" id="audFw"></div>
+                <p class="aud-read" id="audFr" aria-live="polite"></p>
+              </div>
+            </div>
           </div>
-          <div class="aud-part">
-            <span class="k">Measured: the widgets</span>
-            <div class="aud-kpis" id="audBAk"></div>
-            <div class="au-sets" id="audBAw"></div>
-            <p class="aud-read" id="audBAr" aria-live="polite"></p>
-            <div class="aud-legend" aria-hidden="true"><span><i style="background:var(--pass)"></i>Contrast pass</span><span><i style="background:var(--fail)"></i>Contrast fail</span><span><i class="q" style="border-color:var(--pass)"></i>Target ≥ 44&nbsp;pt</span><span><i class="q" style="border-color:var(--warn)"></i>24–&#8288;44&nbsp;pt, or by spacing</span><span><i class="q" style="border-color:var(--fail)"></i>Under 24&nbsp;pt</span></div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="block">
-      <div class="subhead reveal"><h3>The final set</h3><p>Every widget and view, measured the same way</p></div>
-      <div class="reveal">
-        <div class="panel aud" id="audF">
-          <div class="aud-bar">
-            <div class="seg" role="tablist" aria-label="Daily Tracker view" id="audFseg"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-i="0">Daily Tracker</button><button role="tab" aria-selected="false" data-i="1">Transactions</button><button role="tab" aria-selected="false" data-i="2">Weekly Trend</button><button role="tab" aria-selected="false" data-i="3">Until Payday</button></div>
-            <div class="aud-layers" role="group" aria-label="Marks on the widgets"><button type="button" aria-pressed="true" data-l="c"><i class="d" aria-hidden="true"></i>Contrast</button><button type="button" aria-pressed="true" data-l="t"><i class="q" aria-hidden="true"></i>Touch targets</button></div>
-          </div>
-          <div class="aud-part">
-            <div class="aud-kpis" id="audFk"></div>
-            <div class="au-sets" id="audFw"></div>
-            <p class="aud-read" id="audFr" aria-live="polite"></p>
-          </div>
-        </div>
+        <div class="tour-nav pg-nav" role="group" aria-label="Measured"><button type="button" aria-label="Previous"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1 1 6l5 5"/></svg></button><span class="tour-dots"></span><button type="button" aria-label="Next"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 5 5-5 5"/></svg></button></div>
       </div>
     </div>
   </div>
@@ -3003,6 +3032,28 @@ function seg(root, onPick) {
   });
 })();
 
+
+/* runs of blocks shown one at a time, stepped with the chevrons or a dot */
+document.querySelectorAll('.pg-tour').forEach(root => {
+  const heads = [...root.querySelectorAll('.tour-t > .tl')], items = [...root.querySelectorAll('.pg-items > .tl')];
+  const nav = root.querySelector('.pg-nav'), [prev, next] = nav.querySelectorAll(':scope > button'), dotsEl = nav.querySelector('.tour-dots');
+  let cur = 0;
+  heads.forEach((h, i) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', h.querySelector('h3').textContent); d.addEventListener('click', () => go(i)); dotsEl.appendChild(d); });
+  const dots = [...dotsEl.children];
+  const swap = (list, j, dir) => list.forEach((x, i) => {
+    const on = x.classList.contains('on');
+    if (i === j && !on) { x.style.setProperty('--dir', dir); x.classList.add('pre'); void x.offsetWidth; x.classList.remove('pre'); x.classList.add('on'); }
+    else if (i !== j && on) { x.style.setProperty('--dir', dir); x.classList.remove('on'); }
+    x.inert = i !== j; if (i === j) x.removeAttribute('aria-hidden'); else x.setAttribute('aria-hidden', 'true');
+  });
+  function sync() { dots.forEach((d, i) => d.setAttribute('aria-current', i === cur ? 'true' : 'false')); prev.disabled = cur === 0; next.disabled = cur === items.length - 1; }
+  function go(j) { if (j === cur || j < 0 || j >= items.length) return; const dir = j > cur ? 1 : -1; cur = j; swap(heads, j, dir); swap(items, j, dir); sync(); }
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  nav.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { go(cur + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault(); } });
+  items.forEach((x, i) => { x.inert = i !== cur; if (i !== cur) x.setAttribute('aria-hidden', 'true'); });
+  sync();
+});
 
 /* ==========================================================================
    Page chrome: solid bar on scroll, chapter tracking, reveals

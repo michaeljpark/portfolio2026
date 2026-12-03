@@ -1741,19 +1741,19 @@
   /* the high-fidelity passes, one at a time in one frame: the titles and the passes stack in place, so the
      section keeps its height while they change; every clip sits in the same 2:1 frame (the 16:9 one gives up
      only the white above and below its phone) */
-  .pass-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; }
   .pass-t,.pass-panes{ display:grid; }
   .pass-t>*,.pass-panes>*{ grid-area:1/1; }
-  .pass-t{ flex:1; min-width:0; }
   .pass-panes{ align-items:start; }
-  .pass-nav{ flex:none; display:flex; align-items:center; gap:4px; }
+  /* the nav sits under the passes, centred on them: plain chevrons with a dot per pass, in the page's ink */
+  .pass-nav{ display:flex; align-items:center; justify-content:center; gap:4px; margin-top:clamp(16px,1.8vw,24px); }
   .pass-nav button{ border:0; padding:0; margin:0; font:inherit; background:none; color:var(--ink); cursor:pointer; }
-  .pass-nav>button{ width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--bg); box-shadow:inset 0 0 0 1px var(--line); transition:background .2s,opacity .2s; }
-  .pass-nav>button svg{ width:13px; height:13px; }
-  @media (hover:hover) and (pointer:fine){ .pass-nav>button:not(:disabled):hover{ background:#f5f5f5; } }
-  .pass-nav>button:disabled{ opacity:.3; cursor:default; }
-  .pass-dots{ display:flex; align-items:center; padding:0 4px; }
-  .pass-dots button{ height:40px; padding:0 3px; display:grid; place-items:center; }
+  .pass-nav>button{ width:32px; height:32px; display:grid; place-items:center; transition:opacity .3s; }
+  .pass-nav>button svg{ width:7px; height:12px; overflow:visible; }
+  @media (hover:hover) and (pointer:fine){ .pass-nav>button{ opacity:.6; } .pass-nav>button:hover{ opacity:1; } }
+  .pass-nav>button:focus-visible{ opacity:1; }
+  .pass-nav>button:disabled{ opacity:.2; cursor:default; }
+  .pass-dots{ display:flex; align-items:center; padding:0 3px; }
+  .pass-dots button{ height:32px; padding:0 3px; display:grid; place-items:center; }
   .pass-dots button::before{ content:""; width:6px; height:6px; border-radius:999px; background:var(--ink); opacity:.2; transition:width .4s cubic-bezier(.32,.72,0,1),opacity .3s; }
   .pass-dots button:hover::before{ opacity:.5; }
   .pass-dots button[aria-current="true"]{ cursor:default; }
@@ -1764,7 +1764,7 @@
   .pass-tl.pre{ transform:translateX(calc(var(--dir,1) * 16px)); transition:none; }
   /* a pass that is not on show takes its clip out of the media governor's reach, so only the one on show plays */
   .pass-panes>.pass-tl:not(.on) video{ display:none; }
-  @media (pointer:coarse){ .pass-nav>button,.pass-dots button{ height:44px; } .pass-nav>button{ width:44px; } }
+  @media (pointer:coarse){ .pass-nav>button,.pass-dots button{ height:44px; } .pass-nav>button{ width:40px; } }
   @media (prefers-reduced-motion:reduce){ .pass-tl,.pass-tl.on{ transition:none; } }
   /* subsection within a chapter (e.g. Snapshot inside Overview) */
   .subsec{ margin-top:clamp(48px,6vw,88px); }
@@ -2331,7 +2331,6 @@ try{if(matchMedia("(hover:none) and (pointer:coarse)").matches){
         <div class="pass-tl" aria-hidden="true">What a stamp is worth</div>
         <div class="pass-tl" aria-hidden="true">Events, and the walk there</div>
       </div>
-      <div class="pass-nav" role="group" aria-label="Passes"><button type="button" data-prev aria-label="Previous pass"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4"/></svg></button><span class="pass-dots"></span><button type="button" data-next aria-label="Next pass"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3l4 4-4 4"/></svg></button></div>
     </div>
     <div class="pass-panes">
       <div class="pass-tl on" role="group" aria-roledescription="slide" aria-label="Scan, listen, keep">
@@ -2359,6 +2358,7 @@ try{if(matchMedia("(hover:none) and (pointer:coarse)").matches){
         <p class="phase-note">Each event ends at a walking route rather than a room number, which answers the orientation problem directly.</p>
       </div>
     </div>
+    <div class="pass-nav" role="group" aria-label="Passes"><button type="button" data-prev aria-label="Previous pass"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1L1 6l5 5"/></svg></button><span class="pass-dots"></span><button type="button" data-next aria-label="Next pass"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg></button></div>
   </div>
 
   <div class="subsec">

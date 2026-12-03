@@ -1326,7 +1326,9 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
 .im-ph i,.im-ph img{display:block;width:100%;height:calc((100cqw - 14px) / 3);border-radius:var(--r);background:#FC413D;object-fit:cover;object-position:50% 80%}
 @media (max-width:640px){.im-ph i,.im-ph img{height:auto;aspect-ratio:2/1}}
 /* what people said sits on the page itself, in the page's own ink */
-.im-q{margin:clamp(32px,3.4vw,48px) 0 0}
+.im-qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--cg);margin-top:clamp(32px,3.4vw,48px)}
+@media (max-width:860px){.im-qs{grid-template-columns:minmax(0,1fr)}}
+.im-q{margin:0}
 .im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.38;font-weight:500;letter-spacing:-.018em;max-width:40ch}
 .im-q figcaption{margin-top:14px;font-size:13px;line-height:1.45;color:var(--grey)}
 .im-t p+p{margin-top:1em}
@@ -1350,21 +1352,20 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
 .og-tour-t>*,.og-tour-sides>*{grid-area:1/1}
 .og-tour-grid,.og-tour-sides{align-items:center}
 @media (min-width:861px){.og-tour .cs-demo-side{position:relative;top:auto}}
-.og-tour-nav{display:flex;align-items:center;gap:6px;margin-top:24px}
-.og-nb{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:12px;background:#232323;color:#F2F2EF;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);cursor:pointer;transition:background .2s,opacity .2s}
-.og-nb:hover{background:#2E2E2E}
-.og-nb:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.45)}
-.og-nb:disabled{opacity:.3;cursor:default}
-.og-nb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-html[data-theme="light"] .og-nb{background:#F3F3F0;color:#141414;box-shadow:none}
-html[data-theme="light"] .og-nb:hover{background:#E6E6E2}
-html[data-theme="light"] .og-nb:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.12)}
-.og-dots{display:flex;align-items:center;padding:0 4px}
-.og-dots button{height:40px;padding:0 3px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
-.og-dots button::before{content:"";display:block;width:6px;height:6px;border-radius:3px;background:var(--dim);transition:width .4s var(--ease),background .3s}
-.og-dots button:hover::before{background:var(--grey)}
+/* the nav sits under the panel, centred on it: chevron icons and a dot per card, in the page's ink */
+.og-tour-grid{row-gap:20px}
+.og-tour-nav{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:4px}
+.og-nb{width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ink);opacity:.6;cursor:pointer;transition:opacity .3s}
+.og-nb svg{width:7px;height:12px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover) and (pointer:fine){.og-nb:hover{opacity:1}}
+.og-nb:focus-visible{opacity:1}
+.og-nb:disabled{opacity:.2;cursor:default}
+.og-dots{display:flex;align-items:center;padding:0 3px}
+.og-dots button{height:32px;padding:0 3px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.og-dots button::before{content:"";display:block;width:6px;height:6px;border-radius:999px;background:var(--ink);opacity:.2;transition:width .4s var(--ease),opacity .3s}
+.og-dots button:hover::before{opacity:.5}
 .og-dots button[aria-current="true"]{cursor:default}
-.og-dots button[aria-current="true"]::before{width:18px;background:var(--ink)}
+.og-dots button[aria-current="true"]::before{width:18px;opacity:1}
 /* one card's notes leave before the next arrive, each sliding a little the way the panel moves */
 .og-tl{opacity:0;visibility:hidden;transform:translateX(calc(var(--dir,1) * -16px));transition:opacity .18s ease,transform .3s ease,visibility 0s .3s}
 .og-tl.on{opacity:1;visibility:visible;transform:none;transition:opacity .32s ease .14s,transform .55s var(--ease) .14s,visibility 0s}
@@ -1415,16 +1416,16 @@ html[data-theme="light"] .og-nb:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.12
   .cs-sub p{max-width:none}
   .cs-body{grid-column:1}
   .cs-offset{margin-left:0}
-  .og-tour-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-  .og-tour-t{flex:1;min-width:0}
-  .og-tour-nav{flex:none;margin:0}
   .cs-facts{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
 }
 @media (max-width:860px){
   .cs-demo-grid,.cs-split,.cs-links{grid-template-columns:minmax(0,1fr)}
   .cs-demo-grid{gap:28px}
   /* in one column the notes sit right under the stage and take their own height */
-  .og-tour-sides{display:block;position:relative}
+  .og-tour-grid{row-gap:8px}
+  .og-tour-grid>.p-slot{order:1}
+  .og-tour-nav{order:2;margin-bottom:16px}
+  .og-tour-sides{order:3;display:block;position:relative}
   .og-tour-sides>.og-tl:not(.on){position:absolute;left:0;right:0;top:0}
   .cs-stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
   .cs-links a{min-height:0;gap:20px}
@@ -1438,7 +1439,6 @@ html[data-theme="light"] .og-nb:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.12
   .cs-band{margin-top:72px;padding:64px 0}
   .cs-head{margin-bottom:48px;row-gap:18px}
   .cs-block + .cs-block{margin-top:64px}
-  .og-tour-head{flex-direction:column;align-items:stretch;gap:14px}
   .cs-pitch{grid-template-columns:minmax(0,1fr);gap:26px}
   .cs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1903,7 +1903,6 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
             <div class="og-tl" aria-hidden="true"><svg class="ic ic-fill" aria-hidden="true"><use href="#og-apple"/></svg><h3>iOS Native Player</h3><p>The Now Playing panel, opening from the camera cutout</p></div>
             <div class="og-tl" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#og-repeat"/></svg><h3>Radio Modes</h3><p>The mode dial: Daily, Hourly or Weekly Radio</p></div>
           </div>
-          <div class="og-tour-nav" role="group" aria-label="Prototype cards"><button type="button" class="og-nb" id="ogTourPrev" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><span class="og-dots" id="ogTourDots"></span><button type="button" class="og-nb" id="ogTourNext" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div>
         </div>
         <div class="cs-body">
           <div class="cs-demo-grid og-tour-grid" role="region" aria-roledescription="carousel" aria-label="The prototype, card by card">
@@ -1940,6 +1939,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
                 <div class="p-read"><span class="led"></span><span data-read="modes"></span></div>
               </div>
             </div>
+              <div class="og-tour-nav" role="group" aria-label="Prototype cards"><button type="button" class="og-nb" id="ogTourPrev" aria-label="Previous card"><svg viewBox="0 0 7 12" aria-hidden="true"><path d="M6 1 1 6l5 5"/></svg></button><span class="og-dots" id="ogTourDots"></span><button type="button" class="og-nb" id="ogTourNext" aria-label="Next card"><svg viewBox="0 0 7 12" aria-hidden="true"><path d="m1 1 5 5-5 5"/></svg></button></div>
           </div>
         </div>
       </div>
@@ -2184,16 +2184,19 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         <div class="cs-sub"><h3>What visitors said</h3><p>GradEX 111, May 6 to 10, 2026</p></div>
         <div class="cs-body">
           <figure class="im-ph"><img src="assets/images/ongen-gradex-floor.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="Visitors crowd the GradEX 111 floor at OCAD University, talking and moving between project booths under a white industrial ceiling"></figure>
-          <figure class="im-q"><p>“If a service like this expands, I think it would really help me be aware of what I’m going to do, in an ambient environment.”</p><figcaption>Visitor · GradEX 111, May 2026</figcaption></figure>
+          <div class="im-qs">
+            <figure class="im-q"><p>“If a service like this expands, I think it would really help me be aware of what I’m going to do, in an ambient environment.”</p><figcaption>Visitor · GradEX 111, May 2026</figcaption></figure>
+            <figure class="im-q"><p>“Making my own radio station is really interesting. If I could listen to it not just on my own but with my team or other people, I think it would be even more interesting.”</p><figcaption>Visitor · GradEX 111, May 2026</figcaption></figure>
+          </div>
         </div>
       </div>
       <div class="cs-block">
         <div class="cs-sub"><h3>My read</h3><p>What the floor told me</p></div>
-        <div class="cs-body"><div class="cs-text im-t"><p>That visitor did not describe a radio. They described knowing what comes next without having to look for it, which is the part of OnGen that held up: a third of visitors made a show of their own, and the people who gave it their day by signing in stayed twenty times longer.</p><p>What did not hold up was the glasses. The value was in the voice, not in a screen in front of the eyes.</p></div></div>
+        <div class="cs-body"><div class="cs-text im-t"><p>Neither visitor described a radio. One described knowing what comes next without having to look for it; the other wanted a station of their own that a team could listen to together. That is the part of OnGen that held up: a third of visitors made a show of their own, and the people who gave it their day by signing in stayed twenty times longer.</p><p>What did not hold up was the glasses. The value was in the voice, not in a screen in front of the eyes.</p></div></div>
       </div>
       <div class="cs-block">
         <div class="cs-sub"><h3>Vision</h3><p>Where OnGen goes</p></div>
-        <div class="cs-body"><div class="cs-text im-t"><p>I see OnGen as an ambient assistant: a person’s day spoken back to them between the things they already listen to, on the speakers already in their home and car, so the next thing on the calendar arrives before they think to check. That is why its next home is devices like Amazon Alexa rather than a headset.</p></div></div>
+        <div class="cs-body"><div class="cs-text im-t"><p>I see OnGen as an ambient assistant: a person’s day spoken back to them between the things they already listen to, on the speakers already in their home and car, so the next thing on the calendar arrives before they think to check, and a station a team can share, so a group starts the day knowing the same things. That is why its next home is devices like Amazon Alexa rather than a headset.</p></div></div>
       </div>
     </div>
   </section>
