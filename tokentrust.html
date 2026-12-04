@@ -197,6 +197,8 @@ main{overflow-x:clip}
 .sec-head .h2{grid-column:2/4;grid-row:1;max-width:20ch}
 .sec-head .lede{grid-column:2;grid-row:2}
 .sec-head.nofig .lede{grid-column:2/4;max-width:58ch}
+.glance-shot{grid-column:2/4;grid-row:3;margin:12px 0 0}
+.glance-shot img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:var(--r-panel);background:var(--sky)}
 .diagram{grid-column:3;grid-row:2;align-self:center;margin:0;aspect-ratio:3/2;width:100%}
 .diagram svg{display:block;width:100%;height:100%;transform:scale(1.36);overflow:visible}
 .block{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:var(--col)}
@@ -599,7 +601,7 @@ main{overflow-x:clip}
   .sec-head{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:48px}
   .sec-head .h2{grid-column:1/-1;grid-row:1}
   .sec-head .lede{grid-column:1;grid-row:2}
-  .sec-head.nofig .lede{grid-column:1/-1}
+  .sec-head.nofig .lede,.glance-shot{grid-column:1/-1}
   .diagram{grid-column:2;grid-row:2}
   .block{grid-template-columns:minmax(0,1fr)}
   .block>.subhead{grid-column:1;grid-row:auto;position:static;margin-bottom:28px;flex-direction:row;align-items:flex-start;gap:14px}
@@ -667,6 +669,7 @@ main{overflow-x:clip}
   .hero-actions{margin-top:22px;gap:6px}
   .btn{height:46px}
   .stage-wrap{margin:0 -8px;border-radius:12px;padding:6px 6px 12px}
+  .glance-shot img,.im-ph img{border-radius:12px}
   .stage{border-radius:6px}
   .rail{gap:2px;padding:0 6px}
   .rail button{align-items:center;padding:12px 0 14px}
@@ -1065,6 +1068,7 @@ html[data-theme="dark"] figure.diagram svg{filter:invert(1) hue-rotate(180deg)}
     <div class="sec-head nofig reveal">
       <div class="sh-text"><h2 class="h2" id="tldrTitle">Privacy law protects your data. Nothing pays you for it.</h2></div>
       <p class="lede">People give AI their thinking every day. They can't see what it's worth, where it goes, or who profits from it. TokenTrust treats that as a measurement problem, and builds the measurement that was missing.</p>
+      <figure class="glance-shot"><img src="assets/images/tokentrust-poster.webp" srcset="assets/images/tokentrust-poster-1440.webp 1440w, assets/images/tokentrust-poster.webp 2400w" sizes="(max-width:1080px) calc(100vw - 40px), 900px" width="2400" height="800" loading="lazy" decoding="async" alt="A TokenTrust poster on a stone wall above a blue bench: the wordmark beside the line “AI usage, made visible.”"></figure>
     </div>
     <div class="pitch offset reveal stagger">
       <div class="card"><span class="k">Problem</span><p>People have no idea what their data is worth, can't see where it goes, and have no say in who profits from it.</p></div>
