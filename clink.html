@@ -190,9 +190,9 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .body-text{max-width:66ch}
 .body-text+*{margin-top:28px}
 /* impact: the images still to come hold their place in the brand colour */
-.im-ph{container-type:inline-size}
-.im-ph i{display:block;height:calc((100cqw - 12px) / 3);border-radius:var(--r-panel);background:var(--yellow)}
-@media (max-width:640px){.im-ph i{height:auto;aspect-ratio:2/1}}
+.im-ph{container-type:inline-size;margin:0}
+.im-ph img{display:block;width:100%;height:calc((100cqw - 12px) / 3);border-radius:var(--r-panel);background:var(--yellow);object-fit:cover;object-position:50% 50%}
+@media (max-width:640px){.im-ph img{height:auto;aspect-ratio:2/1}}
 /* what people said sits on the page itself, in the page's own ink */
 .im-qs{margin-top:clamp(32px,3.4vw,48px);gap:28px var(--gap)}
 .im-q{margin:0}
@@ -420,7 +420,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .sec-head{margin-bottom:48px;row-gap:18px}
   .block+.block{margin-top:64px}
   .actions .btn-ink{flex:1 1 100%}
-  .stage{border-radius:12px}
+  .stage,.glance-shot img,.im-ph img{border-radius:12px}
   .stage-in{padding:8px 8px 6px}
   .stage video{border-radius:4px}
   /* on a phone the rail keeps all seven moments in one row as plain segments; the moment's name sits below it */
@@ -928,8 +928,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
     <div class="block reveal">
       <div class="subhead"><h3>What testers said</h3><p>The closed beta, November 2026</p></div>
       <div>
-        <!-- image placeholders: replace each <i> with an <img> -->
-        <div class="im-ph" aria-hidden="true"><i></i></div>
+        <figure class="im-ph"><img src="assets/images/clink-impact.webp" width="1800" height="600" loading="lazy" decoding="async" alt="On a yellow backdrop, three people carry oversized cards onto a giant phone showing a Clink board"></figure>
         <div class="grid-2 im-qs">
           <figure class="im-q"><p>No edges, and docks: the whole project fits on one board, and any part of it is one press away. That is what a tester liked most.</p><figcaption>Closed-beta tester · feedback board, November 23, 2026</figcaption></figure>
           <figure class="im-q"><p>Figuring out where everything is was the first pain an engineer outside school named, the exact problem Clink is built to solve.</p><figcaption>Engineering tester (ECE) · in conversation, December 3, 2026</figcaption></figure>
