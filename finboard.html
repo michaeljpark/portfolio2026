@@ -313,7 +313,7 @@ main{overflow-x:clip}
 /* a run of blocks read one at a time: the titles stack on the left, the items stack on the right at the height of the
    tallest, and the chevrons sit under them, so nothing moves when the item changes */
 .pg-items{display:grid}
-.pg-items>*{grid-area:1/1;align-self:start;min-width:0}
+.pg-items>*{grid-area:1/1;align-self:center;min-width:0}
 .pg-nav{width:max-content;margin:clamp(20px,2.4vw,32px) auto 0}
 .dots{display:flex;gap:6px;align-items:center;margin:0 6px}
 .dots span{display:block;width:8px;height:8px;border-radius:4px;background:var(--ctl-2);transition:width .4s var(--spring),background .3s}
@@ -1325,10 +1325,33 @@ main{overflow-x:clip}
       </div>
     </div>
 
+    <div class="block">
+      <div class="subhead reveal"><h3>Before and after</h3><p>A design pass, not a colour swap</p></div>
+      <div class="reveal">
+        <p class="lede au-intro">Fixing contrast changed the hierarchy, so this was a design pass and not a colour swap. Larger type means less fits on a widget, which forced a call on what actually earns the space. The screens came out simpler than my first version, and that is the part I would keep.</p>
+        <div class="panel aud" id="audBA">
+          <div class="aud-bar">
+            <div class="seg" role="tablist" aria-label="Before or after the audit" id="audBAseg"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-v="b">Before</button><button role="tab" aria-selected="false" data-v="a">After</button></div>
+            <div class="aud-layers" role="group" aria-label="Marks on the widgets"><button type="button" aria-pressed="true" data-l="c"><i class="d" aria-hidden="true"></i>Contrast</button><button type="button" aria-pressed="true" data-l="t"><i class="q" aria-hidden="true"></i>Touch targets</button></div>
+          </div>
+          <div class="aud-part">
+            <span class="k">Structure: the wireframe</span>
+            <div class="aud-row"><svg class="au-wf" id="audWf" viewBox="0 0 520 180" role="img"></svg><div class="aud-kpis" id="audWfk"></div></div>
+          </div>
+          <div class="aud-part">
+            <span class="k">Measured: the widgets</span>
+            <div class="aud-kpis" id="audBAk"></div>
+            <div class="au-sets" id="audBAw"></div>
+            <p class="aud-read" id="audBAr" aria-live="polite"></p>
+            <div class="aud-legend" aria-hidden="true"><span><i style="background:var(--pass)"></i>Contrast pass</span><span><i style="background:var(--fail)"></i>Contrast fail</span><span><i class="q" style="border-color:var(--pass)"></i>Target ≥ 44&nbsp;pt</span><span><i class="q" style="border-color:var(--warn)"></i>24–&#8288;44&nbsp;pt, or by spacing</span><span><i class="q" style="border-color:var(--fail)"></i>Under 24&nbsp;pt</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="block pg-tour">
       <div class="subhead reveal"><div class="tour-t">
         <div class="tl on"><h3>Try the threshold</h3><p>On the widget surface, computed live with the WCAG formula</p></div>
-        <div class="tl" aria-hidden="true"><h3>Before and after</h3><p>A design pass, not a colour swap</p></div>
         <div class="tl" aria-hidden="true"><h3>The final set</h3><p>Every widget and view, measured the same way</p></div>
       </div></div>
       <div class="pg-body">
@@ -1365,28 +1388,6 @@ main{overflow-x:clip}
             </div>
           </div>
           <p class="after reveal">The presets set the grey to the ratios the audit measured. The background here is the widget surface, #161618; in the audit each layer was measured against its own flattened parent.</p>
-          </div>
-          <div class="tl">
-          <div class="reveal">
-            <p class="lede au-intro">Fixing contrast changed the hierarchy, so this was a design pass and not a colour swap. Larger type means less fits on a widget, which forced a call on what actually earns the space. The screens came out simpler than my first version, and that is the part I would keep.</p>
-            <div class="panel aud" id="audBA">
-              <div class="aud-bar">
-                <div class="seg" role="tablist" aria-label="Before or after the audit" id="audBAseg"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-v="b">Before</button><button role="tab" aria-selected="false" data-v="a">After</button></div>
-                <div class="aud-layers" role="group" aria-label="Marks on the widgets"><button type="button" aria-pressed="true" data-l="c"><i class="d" aria-hidden="true"></i>Contrast</button><button type="button" aria-pressed="true" data-l="t"><i class="q" aria-hidden="true"></i>Touch targets</button></div>
-              </div>
-              <div class="aud-part">
-                <span class="k">Structure: the wireframe</span>
-                <div class="aud-row"><svg class="au-wf" id="audWf" viewBox="0 0 520 180" role="img"></svg><div class="aud-kpis" id="audWfk"></div></div>
-              </div>
-              <div class="aud-part">
-                <span class="k">Measured: the widgets</span>
-                <div class="aud-kpis" id="audBAk"></div>
-                <div class="au-sets" id="audBAw"></div>
-                <p class="aud-read" id="audBAr" aria-live="polite"></p>
-                <div class="aud-legend" aria-hidden="true"><span><i style="background:var(--pass)"></i>Contrast pass</span><span><i style="background:var(--fail)"></i>Contrast fail</span><span><i class="q" style="border-color:var(--pass)"></i>Target ≥ 44&nbsp;pt</span><span><i class="q" style="border-color:var(--warn)"></i>24–&#8288;44&nbsp;pt, or by spacing</span><span><i class="q" style="border-color:var(--fail)"></i>Under 24&nbsp;pt</span></div>
-              </div>
-            </div>
-          </div>
           </div>
           <div class="tl">
           <div class="reveal">
@@ -2172,7 +2173,15 @@ function Tour() {
   /* a tap while a segment plays finishes it at once; the next tap moves on */
   function flush() { while (q.length) { const a = q.shift(); if ('state' in a) si = a.state; else if ('jump' in a) t = a.jump; else t = a.to; } }
   function go(actions, next) { q = actions.map(a => ({ ...a })); q.push({ state: next }); idle = 0; }
-  function advance() { if (tr || busy || !onStage()) return; if (q.length) { flush(); return; } const s = S(); if (s.go) go(s.go, s.next); }
+  /* every tap answers: mid-move it lands the move, mid-segment it finishes the segment, and during the opening
+     intro it goes straight into the first step */
+  function advance() {
+    if (!onStage()) return;
+    if (tr) { endTr(); return; }
+    if (busy) return;
+    if (q.length) { const intro = q.some(a => a.intro); flush(); if (!intro) return; }
+    const s = S(); if (s.go) go(s.go, s.next);
+  }
   function back() { if (tr || busy || !onStage()) return; if (q.length) { flush(); return; } const s = S(); if (s.back) go(s.back, s.prev); }
   const atEnd = () => onStage() && !tr && !busy && !q.length && !!S().last;
 
@@ -2205,7 +2214,7 @@ function Tour() {
      glides, as in the film; any other move fades the stage down and up while the camera travels */
   function land() {
     const s = SC[cur]; si = 0; idle = 0; q = [];
-    if (s.l === 'fs' && s.intro) { if (REDUCED) t = s.intro[1]; else { t = s.intro[0]; q = [{ to: s.intro[1] }]; } }
+    if (s.l === 'fs' && s.intro) { if (REDUCED) t = s.intro[1]; else { t = s.intro[0]; q = [{ to: s.intro[1], intro: true }]; } }
   }
   function applyTr() {
     const k = tr.k, e = eIO(k);
@@ -2285,15 +2294,17 @@ function Tour() {
   /* a tap on the stage moves the feature on a step, and at its end goes on to the next feature, as Next does (Replay
      replays); on the four readings a horizontal drag goes either way */
   const forward = () => { if (atEnd() && cur < SC.length - 1) show(cur + 1); else advance(); };
-  let x0 = null, y0 = 0;
-  host.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
+  /* taps come from the browser's own click, so a little movement still counts; a horizontal drag on the four
+     readings swipes, and the click it leaves behind is ignored */
+  let x0 = null, y0 = 0, swiped = false;
+  host.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; swiped = false; });
   host.addEventListener('pointerup', e => {
     if (x0 === null) return;
     const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-    if (SC[cur].swipe && Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? forward() : back(); return; }
-    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) forward();
+    if (SC[cur].swipe && Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) { swiped = true; dx < 0 ? forward() : back(); }
   });
   host.addEventListener('pointercancel', () => { x0 = null; });
+  host.addEventListener('click', () => { if (swiped) { swiped = false; return; } forward(); });
   watch(frame, ctl);
   ctl.st = st; ctl.show = show; ctl.peek = () => ({ cur, t: +t.toFixed(3), si, q: q.length, busy, tr: !!tr });
   return ctl;
