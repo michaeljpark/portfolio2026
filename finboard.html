@@ -165,6 +165,8 @@ main{overflow-x:clip}
 .sec-head .tag{grid-column:1;grid-row:1;align-self:start;padding-top:clamp(10px,1.1vw,16px)}
 .sec-head .h2{grid-column:2;grid-row:1;max-width:19ch}
 .sec-head .lede{grid-column:2;max-width:62ch}
+.glance-shot{grid-column:2;margin:16px 0 0}
+.glance-shot img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:var(--r-panel);background:var(--brand)}
 .block{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:var(--col)}
 .block+.block{margin-top:clamp(64px,6.5vw,92px)}
 .block>.subhead{grid-column:1;grid-row:1/span 12;align-self:start;position:sticky;top:96px}
@@ -599,7 +601,7 @@ main{overflow-x:clip}
   .hero .film .fs{--ar:4/3}
   .sec-head{grid-template-columns:minmax(0,1fr)}
   .sec-head .tag{grid-column:1;grid-row:1;padding-top:0}
-  .sec-head .h2,.sec-head .lede{grid-column:1}
+  .sec-head .h2,.sec-head .lede,.glance-shot{grid-column:1}
   .sec-head .h2{grid-row:2}
   .block{grid-template-columns:minmax(0,1fr)}
   .block>.subhead{grid-column:1;grid-row:auto;position:static;margin-bottom:26px}
@@ -642,7 +644,7 @@ main{overflow-x:clip}
   .panel{border-radius:20px;padding:20px}
   .demo{padding:10px}
   .demo .fs,.demo .mini,.tour-stage{border-radius:10px}
-  .im-ph i{border-radius:20px}
+  .im-ph i,.glance-shot img{border-radius:20px}
   /* on a phone the rail keeps all seven moments in one row as plain segments; the moment's name sits below it */
   .rail{gap:4px;padding:2px 12px 0}
   .rail button{align-items:center;padding:14px 0 13px;font-size:0;line-height:1}
@@ -937,6 +939,7 @@ main{overflow-x:clip}
       <div class="tag">At a glance</div>
       <h2 class="h2" id="glanceTitle">The number is already there. <span class="soft">The interface is what makes it unreadable.</span></h2>
       <p class="lede">Early-career adults can't read their own spending. Bank apps already collect every transaction, then keep it behind a login, where it never becomes self-understanding. finboard moves the reading onto the surfaces this group already glances at.</p>
+      <figure class="glance-shot"><img src="assets/images/finboard-glance.webp" width="1461" height="487" loading="lazy" decoding="async" alt="A young man in a black beanie and hoodie, a backpack on one shoulder, reads his phone against a lime backdrop"></figure>
     </div>
     <div class="pitch offset reveal stagger">
       <div><span class="k">Problem</span><p>There is no simple way to understand your spending quickly. The data exists, and the login in front of it is the barrier.</p></div>
