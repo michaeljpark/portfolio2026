@@ -450,9 +450,10 @@ main{overflow-x:clip}
 /* reflection and close */
 .reflect .lede{max-width:62ch}
 /* impact: the images still to come hold their place in the brand colour */
-.im-ph{container-type:inline-size}
-.im-ph i{display:block;height:calc((100cqw - var(--gap)) / 3);border-radius:var(--r-panel);background:var(--brand)}
-@media (max-width:640px){.im-ph i{height:auto;aspect-ratio:2/1}}
+.im-ph{container-type:inline-size;margin:0}
+/* on a phone the frame narrows to 2:1 and holds on the screen at the right of the hall */
+.im-ph i,.im-ph img{display:block;width:100%;height:calc((100cqw - var(--gap)) / 3);border-radius:var(--r-panel);background:var(--brand);object-fit:cover;object-position:75% 50%}
+@media (max-width:640px){.im-ph i,.im-ph img{height:auto;aspect-ratio:2/1}}
 /* what people said sits on the page itself, in the page's own ink */
 .im-q{margin:clamp(32px,3.4vw,48px) 0 0}
 .im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.38;font-weight:500;letter-spacing:-.018em;max-width:40ch}
@@ -644,7 +645,7 @@ main{overflow-x:clip}
   .panel{border-radius:20px;padding:20px}
   .demo{padding:10px}
   .demo .fs,.demo .mini,.tour-stage{border-radius:10px}
-  .im-ph i,.glance-shot img{border-radius:20px}
+  .im-ph i,.im-ph img,.glance-shot img{border-radius:20px}
   /* on a phone the rail keeps all seven moments in one row as plain segments; the moment's name sits below it */
   .rail{gap:4px;padding:2px 12px 0}
   .rail button{align-items:center;padding:14px 0 13px;font-size:0;line-height:1}
@@ -1411,8 +1412,7 @@ main{overflow-x:clip}
     <div class="block reveal">
       <div class="subhead"><h3>From inside a bank</h3><p>An interview, November 17, 2026</p></div>
       <div>
-        <!-- image placeholders: replace each <i> with an <img> -->
-        <div class="im-ph" aria-hidden="true"><i></i></div>
+        <figure class="im-ph"><img src="assets/images/finboard-hall.webp" width="1800" height="600" loading="lazy" decoding="async" alt="A finboard title slide, “Your banking, before the app”, fills a large screen above a stage in a dark auditorium"></figure>
         <figure class="im-q">
           <blockquote><p>Concepts like this, around access to account information, are on banks’ radar. For security reasons, none of them is in development yet.</p></blockquote>
           <figcaption>Former TD engineer, security department · Interview, November 17, 2026</figcaption>
