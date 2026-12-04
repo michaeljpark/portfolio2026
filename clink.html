@@ -544,6 +544,21 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
   .fbk-send{height:44px}
   .fbk-in{padding:11px 12px}
 }
+/* chevron series: trackpad swipe, touch drag and the edge chevrons (swSeries) */
+[data-sw],[data-sw-also]{touch-action:pan-y}
+[data-sw]{overscroll-behavior-x:contain}
+.sw-zone{--o:44px;position:absolute;top:0;bottom:0;z-index:6;width:56px;display:grid;place-items:center;margin:0;padding:0;border:0;background:none;color:var(--ink);opacity:0;cursor:pointer;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}
+.sw-prev{left:calc(var(--o) * -1)}
+.sw-next{right:calc(var(--o) * -1)}
+.sw-zone svg{width:11px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.22,.8,.2,1)}
+.sw-prev svg{transform:translateX(5px)}
+.sw-next svg{transform:translateX(-5px)}
+.sw-zone:hover{opacity:1}
+.sw-zone:hover svg{transform:none}
+.sw-zone[hidden]{display:none}
+@media (max-width:1080px){.sw-zone{--o:28px}}
+@media (max-width:640px){.sw-zone{--o:12px}}
+@media (hover:none),(pointer:coarse){.sw-zone{display:none}}
 </style>
 <style>
 /* the name in the bar reads Home on hover, with Lucide's arrow-left beside it.
@@ -1519,6 +1534,97 @@ const clamp01 = x => Math.min(1, Math.max(0, x));
     sync();
   });
   sync();
+})();
+</script>
+<script>
+/* Chevron series, all of them: a horizontal trackpad swipe, a touch drag and a chevron that shows over either
+   edge on hover each step the series through the same buttons as the chevrons and dots underneath. Controls with
+   a drag of their own (sliders, dials, marked [data-own-swipe]) and anything that scrolls sideways keep theirs.
+   opt.move: what follows the finger; opt.also: more surfaces that step it while opt.when() holds. */
+(function () {
+  var OWN = 'input,textarea,select,[role="slider"],[data-own-swipe]';
+  function scrollsX(el, root, dx) {
+    for (; el && el !== root && el !== document.body; el = el.parentElement) {
+      if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) {
+        if (!dx) return true;
+        if (dx > 0 ? el.scrollLeft + el.clientWidth < el.scrollWidth - 1 : el.scrollLeft > 0) return true;
+      }
+    }
+    return false;
+  }
+  window.swSeries = function (root, prev, next, opt) {
+    if (!root || !prev || !next || root.hasAttribute('data-sw')) return;
+    opt = opt || {};
+    root.setAttribute('data-sw', '');
+    var move = [].concat(opt.move || []).filter(Boolean);
+    var surf = [root].concat(opt.also || []).filter(Boolean);
+    function live(el) { return el === root || !opt.when || opt.when(); }
+    function step(d) { var b = d > 0 ? next : prev; if (!b.disabled) b.click(); }
+    var acc = 0, lock = false, quiet = 0, tp = null, eat = false;
+    function nudge(x) {
+      move.forEach(function (m) {
+        m.style.transition = x ? 'none' : 'translate .4s cubic-bezier(.22,.8,.2,1)';
+        m.style.translate = x ? x.toFixed(1) + 'px 0' : '';
+      });
+    }
+    function up(e) {
+      if (!tp || e.pointerId !== tp.id) return;
+      var dx = e.clientX - tp.x, fast = e.timeStamp - tp.t < 260, h = tp.h; tp = null;
+      if (!h) return;
+      nudge(0);
+      if (e.type === 'pointerup' && (Math.abs(dx) > 56 || (fast && Math.abs(dx) > 24))) {
+        step(dx < 0 ? 1 : -1);
+        eat = true; setTimeout(function () { eat = false; }, 350);
+      }
+    }
+    surf.forEach(function (el) {
+      if (el !== root) el.setAttribute('data-sw-also', '');
+      /* trackpad: one swipe is one step, and the momentum after it is swallowed until the wheel goes quiet */
+      el.addEventListener('wheel', function (e) {
+        if (!live(el)) return;
+        var k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? root.clientWidth : 1, dx = e.deltaX * k, dy = e.deltaY * k;
+        if (Math.abs(dx) <= Math.abs(dy) * 1.1 || e.target.closest(OWN) || scrollsX(e.target, el, dx)) return;
+        e.preventDefault();
+        clearTimeout(quiet); quiet = setTimeout(function () { lock = false; acc = 0; }, 200);
+        if (lock) return;
+        acc += dx;
+        if (Math.abs(acc) >= 36) { lock = true; step(acc > 0 ? 1 : -1); acc = 0; }
+      }, { passive: false });
+      /* touch: the slide follows the finger a little, and a decided sideways drag steps; vertical scrolling stays */
+      el.addEventListener('pointerdown', function (e) {
+        if (!live(el) || e.pointerType === 'mouse' || !e.isPrimary || e.target.closest(OWN) || scrollsX(e.target, el, 0)) return;
+        tp = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, h: null };
+      });
+      el.addEventListener('pointermove', function (e) {
+        if (!tp || e.pointerId !== tp.id) return;
+        var dx = e.clientX - tp.x, dy = e.clientY - tp.y;
+        if (tp.h === null && Math.abs(dx) + Math.abs(dy) > 10) tp.h = Math.abs(dx) > Math.abs(dy) * 1.2;
+        if (tp.h) { var end = dx > 0 ? prev.disabled : next.disabled; nudge(Math.max(-72, Math.min(72, dx * (end ? .12 : .32)))); }
+      });
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', up);
+      /* the tap a drag leaves behind does nothing; the step itself goes through as a click on the nav */
+      el.addEventListener('click', function (e) { if (eat && e.isTrusted) { eat = false; e.stopPropagation(); e.preventDefault(); } }, true);
+    });
+
+    /* mouse: over the left or right edge a chevron fades in, and a click there steps; gone at either end */
+    var host = opt.host || root;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    [[prev, -1, 'sw-prev', 'M9 1 1.5 10 9 19'], [next, 1, 'sw-next', 'M2 1l7.5 9L2 19']].forEach(function (a) {
+      var b = a[0], z = document.createElement('button');
+      z.type = 'button'; z.className = 'sw-zone ' + a[2]; z.tabIndex = -1; z.setAttribute('aria-hidden', 'true');
+      z.innerHTML = '<svg viewBox="0 0 11 20" aria-hidden="true"><path d="' + a[3] + '"/></svg>';
+      z.addEventListener('click', function (e) { e.stopPropagation(); step(a[1]); });
+      host.appendChild(z);
+      function sync() { z.hidden = b.disabled; }
+      new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['disabled'] });
+      sync();
+    });
+  };
+})();
+(function () {
+  var r = document.getElementById('ideas');
+  if (r) swSeries(r, document.getElementById('ideaPrev'), document.getElementById('ideaNext'), { move: [].slice.call(r.children) });
 })();
 </script>
 </body>

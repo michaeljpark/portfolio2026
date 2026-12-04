@@ -309,7 +309,7 @@ main{overflow-x:clip}
 .tl.pre{transform:translateX(calc(var(--dir,1) * 16px));transition:none}
 /* a run of blocks read one at a time: the titles stack on the left, the items stack on the right at the height of the
    tallest, and the chevrons sit under them, so nothing moves when the item changes */
-.pg-items{display:grid}
+.pg-items{display:grid;position:relative}
 .pg-items>*{grid-area:1/1;align-self:center;min-width:0}
 .pg-nav{width:max-content;margin:clamp(20px,2.4vw,32px) auto 0}
 .how{list-style:none;display:grid;gap:10px;margin-top:22px;padding-top:20px;box-shadow:inset 0 .5px 0 var(--line)}
@@ -610,6 +610,7 @@ main{overflow-x:clip}
   .offset{margin-left:0}
 }
 @media (max-width:860px){
+  .pg-items>.tl:not(.on){position:absolute;left:0;right:0;top:0}
   .grid-2,.grid-3,.viz,.lab-g,.apps,.close-links{grid-template-columns:minmax(0,1fr)}
   .grid-3{row-gap:40px}
   .demo{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -846,6 +847,21 @@ main{overflow-x:clip}
 .aud .x-wk .x-days span.x-today{color:#fff}
 .aud .x-runway i{background:rgba(255,255,255,.36) !important}
 .aud .x-runway i.x-today{background:var(--brand) !important}
+/* chevron series: trackpad swipe, touch drag and the edge chevrons (swSeries) */
+[data-sw],[data-sw-also]{touch-action:pan-y}
+[data-sw]{overscroll-behavior-x:contain}
+.sw-zone{--o:44px;position:absolute;top:0;bottom:0;z-index:6;width:56px;display:grid;place-items:center;margin:0;padding:0;border:0;background:none;color:var(--ink);opacity:0;cursor:pointer;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}
+.sw-prev{left:calc(var(--o) * -1)}
+.sw-next{right:calc(var(--o) * -1)}
+.sw-zone svg{width:11px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.22,.8,.2,1)}
+.sw-prev svg{transform:translateX(5px)}
+.sw-next svg{transform:translateX(-5px)}
+.sw-zone:hover{opacity:1}
+.sw-zone:hover svg{transform:none}
+.sw-zone[hidden]{display:none}
+@media (max-width:1080px){.sw-zone{--o:28px}}
+@media (max-width:640px){.sw-zone{--o:12px}}
+@media (hover:none),(pointer:coarse){.sw-zone{display:none}}
 </style>
 <style>
 /* the name in the bar reads Home on hover, with Lucide's arrow-left beside it.
@@ -2229,6 +2245,7 @@ function Tour() {
     const natural = A.l === 'fs' && B.l === 'fs' && j === i + 1 && atEnd() && B.start >= t - .01 && B.start - t < 2;
     q = []; busy = false; host.classList.remove('fade');
     cur = j;
+    host.toggleAttribute('data-own-swipe', !!B.swipe);
     if (B.l === 'fs') {
       if (A.l !== 'fs' || REDUCED) { Object.assign(cam, B.cam); Object.assign(vis, visOf(j)); t = B.start; land(); }
       else { tr = { glide: natural, k: 0, dur: natural ? 1.05 : .8, cA: { ...cam }, cB: B.cam, vA: { ...vis }, vB: visOf(j), tA: t, tB: B.start, swapped: false }; si = 0; }
@@ -3060,7 +3077,19 @@ document.querySelectorAll('.pg-tour').forEach(root => {
     x.inert = i !== j; if (i === j) x.removeAttribute('aria-hidden'); else x.setAttribute('aria-hidden', 'true');
   });
   function sync() { dots.forEach((d, i) => d.setAttribute('aria-current', i === cur ? 'true' : 'false')); prev.disabled = cur === 0; next.disabled = cur === items.length - 1; }
-  function go(j) { if (j === cur || j < 0 || j >= items.length) return; const dir = j > cur ? 1 : -1; cur = j; swap(heads, j, dir); swap(items, j, dir); sync(); }
+  /* in one column the run is only as tall as the item on show, and eases to the next one's height */
+  const box = root.querySelector('.pg-items'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  function go(j) {
+    if (j === cur || j < 0 || j >= items.length) return;
+    const dir = j > cur ? 1 : -1, h0 = box.getBoundingClientRect().height;
+    clearTimeout(box._t); box.style.transition = ''; box.style.height = '';
+    cur = j; swap(heads, j, dir); swap(items, j, dir); sync();
+    const h1 = box.getBoundingClientRect().height;
+    if (Math.abs(h1 - h0) < 1 || still.matches) return;
+    box.style.height = h0 + 'px'; box.style.clipPath = 'inset(0 -100vw)'; void box.offsetHeight;
+    box.style.transition = 'height .45s cubic-bezier(.22,.8,.2,1)'; box.style.height = h1 + 'px';
+    box._t = setTimeout(() => { box.style.height = ''; box.style.transition = ''; box.style.clipPath = ''; }, 480);
+  }
   prev.addEventListener('click', () => go(cur - 1));
   next.addEventListener('click', () => go(cur + 1));
   nav.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { go(cur + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault(); } });
@@ -3100,6 +3129,101 @@ document.querySelectorAll('.pg-tour').forEach(root => {
   [film.st, tour.st].forEach(s => s.measure());
   watch(document.getElementById('filmStage'), film);
 });
+</script>
+<script>
+/* Chevron series, all of them: a horizontal trackpad swipe, a touch drag and a chevron that shows over either
+   edge on hover each step the series through the same buttons as the chevrons and dots underneath. Controls with
+   a drag of their own (sliders, dials, marked [data-own-swipe]) and anything that scrolls sideways keep theirs.
+   opt.move: what follows the finger; opt.also: more surfaces that step it while opt.when() holds. */
+(function () {
+  var OWN = 'input,textarea,select,[role="slider"],[data-own-swipe]';
+  function scrollsX(el, root, dx) {
+    for (; el && el !== root && el !== document.body; el = el.parentElement) {
+      if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) {
+        if (!dx) return true;
+        if (dx > 0 ? el.scrollLeft + el.clientWidth < el.scrollWidth - 1 : el.scrollLeft > 0) return true;
+      }
+    }
+    return false;
+  }
+  window.swSeries = function (root, prev, next, opt) {
+    if (!root || !prev || !next || root.hasAttribute('data-sw')) return;
+    opt = opt || {};
+    root.setAttribute('data-sw', '');
+    var move = [].concat(opt.move || []).filter(Boolean);
+    var surf = [root].concat(opt.also || []).filter(Boolean);
+    function live(el) { return el === root || !opt.when || opt.when(); }
+    function step(d) { var b = d > 0 ? next : prev; if (!b.disabled) b.click(); }
+    var acc = 0, lock = false, quiet = 0, tp = null, eat = false;
+    function nudge(x) {
+      move.forEach(function (m) {
+        m.style.transition = x ? 'none' : 'translate .4s cubic-bezier(.22,.8,.2,1)';
+        m.style.translate = x ? x.toFixed(1) + 'px 0' : '';
+      });
+    }
+    function up(e) {
+      if (!tp || e.pointerId !== tp.id) return;
+      var dx = e.clientX - tp.x, fast = e.timeStamp - tp.t < 260, h = tp.h; tp = null;
+      if (!h) return;
+      nudge(0);
+      if (e.type === 'pointerup' && (Math.abs(dx) > 56 || (fast && Math.abs(dx) > 24))) {
+        step(dx < 0 ? 1 : -1);
+        eat = true; setTimeout(function () { eat = false; }, 350);
+      }
+    }
+    surf.forEach(function (el) {
+      if (el !== root) el.setAttribute('data-sw-also', '');
+      /* trackpad: one swipe is one step, and the momentum after it is swallowed until the wheel goes quiet */
+      el.addEventListener('wheel', function (e) {
+        if (!live(el)) return;
+        var k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? root.clientWidth : 1, dx = e.deltaX * k, dy = e.deltaY * k;
+        if (Math.abs(dx) <= Math.abs(dy) * 1.1 || e.target.closest(OWN) || scrollsX(e.target, el, dx)) return;
+        e.preventDefault();
+        clearTimeout(quiet); quiet = setTimeout(function () { lock = false; acc = 0; }, 200);
+        if (lock) return;
+        acc += dx;
+        if (Math.abs(acc) >= 36) { lock = true; step(acc > 0 ? 1 : -1); acc = 0; }
+      }, { passive: false });
+      /* touch: the slide follows the finger a little, and a decided sideways drag steps; vertical scrolling stays */
+      el.addEventListener('pointerdown', function (e) {
+        if (!live(el) || e.pointerType === 'mouse' || !e.isPrimary || e.target.closest(OWN) || scrollsX(e.target, el, 0)) return;
+        tp = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, h: null };
+      });
+      el.addEventListener('pointermove', function (e) {
+        if (!tp || e.pointerId !== tp.id) return;
+        var dx = e.clientX - tp.x, dy = e.clientY - tp.y;
+        if (tp.h === null && Math.abs(dx) + Math.abs(dy) > 10) tp.h = Math.abs(dx) > Math.abs(dy) * 1.2;
+        if (tp.h) { var end = dx > 0 ? prev.disabled : next.disabled; nudge(Math.max(-72, Math.min(72, dx * (end ? .12 : .32)))); }
+      });
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', up);
+      /* the tap a drag leaves behind does nothing; the step itself goes through as a click on the nav */
+      el.addEventListener('click', function (e) { if (eat && e.isTrusted) { eat = false; e.stopPropagation(); e.preventDefault(); } }, true);
+    });
+
+    /* mouse: over the left or right edge a chevron fades in, and a click there steps; gone at either end */
+    var host = opt.host || root;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    [[prev, -1, 'sw-prev', 'M9 1 1.5 10 9 19'], [next, 1, 'sw-next', 'M2 1l7.5 9L2 19']].forEach(function (a) {
+      var b = a[0], z = document.createElement('button');
+      z.type = 'button'; z.className = 'sw-zone ' + a[2]; z.tabIndex = -1; z.setAttribute('aria-hidden', 'true');
+      z.innerHTML = '<svg viewBox="0 0 11 20" aria-hidden="true"><path d="' + a[3] + '"/></svg>';
+      z.addEventListener('click', function (e) { e.stopPropagation(); step(a[1]); });
+      host.appendChild(z);
+      function sync() { z.hidden = b.disabled; }
+      new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['disabled'] });
+      sync();
+    });
+  };
+})();
+(function () {
+  var t = document.getElementById('tour');
+  if (t) swSeries(t, document.getElementById('tourPrev'), document.getElementById('tourNext'), { move: [t.querySelector('.tour-stage'), t.querySelector('.tour-sides')] });
+  document.querySelectorAll('.pg-tour').forEach(function (r) {
+    var b = r.querySelectorAll('.pg-nav > button'), it = r.querySelector('.pg-items');
+    swSeries(it, b[0], b[1], { move: it });
+  });
+})();
 </script>
 </body>
 </html>
