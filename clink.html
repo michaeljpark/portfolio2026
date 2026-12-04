@@ -547,17 +547,15 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
 /* chevron series: trackpad swipe, touch drag and the edge chevrons (swSeries) */
 [data-sw],[data-sw-also]{touch-action:pan-y}
 [data-sw]{overscroll-behavior-x:contain}
-.sw-zone{--o:44px;position:absolute;top:0;bottom:0;z-index:6;width:56px;display:grid;place-items:center;margin:0;padding:0;border:0;background:none;color:var(--ink);opacity:0;cursor:pointer;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}
-.sw-prev{left:calc(var(--o) * -1)}
-.sw-next{right:calc(var(--o) * -1)}
+.sw-zone{position:absolute;top:0;bottom:0;z-index:6;display:grid;place-items:center;margin:0;padding:0;border:0;background:none;color:var(--ink);opacity:0;cursor:pointer;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}
+.sw-prev{left:var(--swlo,0px);width:var(--swl,40px)}
+.sw-next{right:var(--swro,0px);width:var(--swr,40px)}
 .sw-zone svg{width:11px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.22,.8,.2,1)}
 .sw-prev svg{transform:translateX(5px)}
 .sw-next svg{transform:translateX(-5px)}
 .sw-zone:hover{opacity:1}
 .sw-zone:hover svg{transform:none}
 .sw-zone[hidden]{display:none}
-@media (max-width:1080px){.sw-zone{--o:28px}}
-@media (max-width:640px){.sw-zone{--o:12px}}
 @media (hover:none),(pointer:coarse){.sw-zone{display:none}}
 </style>
 <style>
@@ -1607,9 +1605,22 @@ const clamp01 = x => Math.min(1, Math.max(0, x));
       el.addEventListener('click', function (e) { if (eat && e.isTrusted) { eat = false; e.stopPropagation(); e.preventDefault(); } }, true);
     });
 
-    /* mouse: over the left or right edge a chevron fades in, and a click there steps; gone at either end */
+    /* mouse: as on the home page's strip, each side margin beside the series is a target; a chevron fades in while
+       the pointer is in it and a click there steps; gone at either end. Where there is no margin, a strip inside. */
     var host = opt.host || root;
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    function fit() {
+      var r = host.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+      var mr = Math.min(160, vw - r.right), ml = Math.min(mr, r.left);
+      [['r', mr], ['l', ml]].forEach(function (a) {
+        var out = a[1] >= 28;
+        host.style.setProperty('--sw' + a[0], (out ? a[1] : 40) + 'px');
+        host.style.setProperty('--sw' + a[0] + 'o', (out ? -a[1] : 0) + 'px');
+      });
+    }
+    fit();
+    addEventListener('resize', fit);
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(host);
     [[prev, -1, 'sw-prev', 'M9 1 1.5 10 9 19'], [next, 1, 'sw-next', 'M2 1l7.5 9L2 19']].forEach(function (a) {
       var b = a[0], z = document.createElement('button');
       z.type = 'button'; z.className = 'sw-zone ' + a[2]; z.tabIndex = -1; z.setAttribute('aria-hidden', 'true');
