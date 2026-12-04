@@ -1322,8 +1322,8 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
 .cs-body{grid-column:2;min-width:0}
 /* impact: the images still to come hold their place in OnGen's red */
 .im-ph{container-type:inline-size;margin:0}
-/* the photo is cropped by the frame: the crowd sits low in it, so the frame holds on the people */
-.im-ph i,.im-ph img{display:block;width:100%;height:calc((100cqw - 14px) / 3);border-radius:var(--r);background:#FC413D;object-fit:cover;object-position:50% 80%}
+/* the photo is cropped by the frame; on a phone it keeps the monitor with OnGen and the visitors in front of it */
+.im-ph i,.im-ph img{display:block;width:100%;height:calc((100cqw - 14px) / 3);border-radius:var(--r);background:#FC413D;object-fit:cover;object-position:70% 50%}
 @media (max-width:640px){.im-ph i,.im-ph img{height:auto;aspect-ratio:2/1}}
 /* what people said sits on the page itself, in the page's own ink */
 .im-qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--cg);margin-top:clamp(32px,3.4vw,48px)}
@@ -1755,7 +1755,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         <div class="cs-tag">At a glance</div>
         <h2 class="cs-h2" id="glanceTitle">Radio reaches you without being asked. <span class="soft">AI still waits for a question.</span></h2>
         <p class="cs-lede">AI assistants know a lot about your inbox, calendar and city, but they only answer questions. OnGen plays like radio and uses what AI knows about your day.</p>
-        <figure class="cs-photo"><img src="assets/images/ongen-gradex-show.webp" width="1800" height="600" loading="lazy" decoding="async" alt="Visitors at the OnGen booth at GradEX 111 watch the app on a monitor while it is presented at a microphone"><figcaption>OnGen at GradEX 111, OCAD University’s graduate exhibition.</figcaption></figure>
+        <figure class="cs-photo"><img src="assets/images/ongen-gradex-floor.webp" width="1800" height="1350" loading="lazy" decoding="async" style="object-position:50% 80%" alt="Visitors crowd the GradEX 111 floor at OCAD University, talking and moving between project booths under a white industrial ceiling"><figcaption>GradEX 111, OCAD University’s graduate exhibition, May 6 to 10, 2026.</figcaption></figure>
       </div>
       <div class="cs-pitch cs-offset">
         <div><span class="k">Problem</span><p>What shapes a person's day is spread across many apps and feeds, and radio, the one medium that works hands-free, still plays the same broadcast to everyone.</p></div>
@@ -2183,7 +2183,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
       <div class="cs-block">
         <div class="cs-sub"><h3>What visitors said</h3><p>GradEX 111, May 6 to 10, 2026</p></div>
         <div class="cs-body">
-          <figure class="im-ph"><img src="assets/images/ongen-gradex-floor.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="Visitors crowd the GradEX 111 floor at OCAD University, talking and moving between project booths under a white industrial ceiling"></figure>
+          <figure class="im-ph"><img src="assets/images/ongen-gradex-show.webp" width="1800" height="600" loading="lazy" decoding="async" alt="Visitors at the OnGen booth at GradEX 111 watch the app on a monitor while it is presented at a microphone"></figure>
           <div class="im-qs">
             <figure class="im-q"><p>“If a service like this expands, I think it would really help me be aware of what I’m going to do, in an ambient environment.”</p><figcaption>Visitor · GradEX 111, May 2026</figcaption></figure>
             <figure class="im-q"><p>“Making my own radio station is really interesting. If I could listen to it not just on my own but with my team or other people, I think it would be even more interesting.”</p><figcaption>Visitor · GradEX 111, May 2026</figcaption></figure>
