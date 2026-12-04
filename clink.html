@@ -358,15 +358,19 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
 .eyebrow .wm{font-size:14px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
 .close .h2{max-width:22ch;margin-top:18px}
 .close-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:56px}
-.close-links a{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:160px;padding:22px;border-radius:12px;background:var(--page);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s,transform .3s var(--ease)}
+.close-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:start;gap:36px 16px;min-height:160px;padding:22px;border-radius:12px;background:var(--page);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s,transform .3s var(--ease)}
 .close-links a:hover{box-shadow:inset 0 0 0 1px var(--ink-3)}
 .close-links a:active{transform:scale(.98)}
 .close-links .t{font-size:18px;font-weight:600;letter-spacing:-.022em;line-height:1.25}
 .close-links .s{font-size:13.5px;color:var(--ink-3);margin-top:4px}
-.close-links svg{width:20px;height:20px;order:-1;color:var(--ink-2)}
+.close-links svg{grid-area:1/2;align-self:center;width:20px;height:20px;color:var(--ink-2)}
+.close-links a>div{grid-area:2/1/3/3;align-self:end}
+.close-links .plogo{grid-area:1/1;justify-self:start;width:auto;color:inherit}
+.close-links .m-clink{height:28px}.close-links .m-ongen{height:22px}.close-links .m-fb{height:24px}.close-links .m-tt{height:24px}
 .close-links a.out{background:var(--yellow);color:var(--marker);box-shadow:none}
 .close-links a.out .s,.close-links a.out svg{color:rgba(21,21,20,.72)}
 .close-links a.out:hover{box-shadow:inset 0 0 0 1.5px var(--marker)}
+.close-links a.out .plogo{color:var(--marker)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:88px;font-size:13.5px;color:var(--ink-3)}
 .foot nav{display:flex;gap:22px;flex-wrap:wrap}
 .foot a{text-decoration:none}
@@ -400,7 +404,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .close-links a{min-height:0;gap:20px}
+  .close-links a{min-height:0;gap:20px 16px}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -431,8 +435,11 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .scatter svg{transform:rotate(90deg);flex-basis:100%;height:20px}
   .close{margin-top:88px;padding:64px 0 28px}
   .close-links{margin-top:32px}
-  .close-links a{flex-direction:row;align-items:center;justify-content:space-between;padding:18px 20px}
-  .close-links svg{order:1}
+  .close-links a{grid-template-columns:36px minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;column-gap:16px;padding:18px 20px}
+  .close-links svg{grid-area:1/3}
+  .close-links a>div{grid-area:1/2;align-self:center}
+  .close-links .plogo{grid-area:1/1;justify-self:center}
+  .close-links .m-clink{height:24px}.close-links .m-ongen{height:16px}.close-links .m-fb{height:21px}.close-links .m-tt{height:21px}
   .foot{margin-top:48px;flex-direction:column;gap:14px}
   .end-card .btn{width:100%;max-width:340px}
 }
@@ -973,8 +980,8 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
     <div class="eyebrow"><span class="wm">clink</span>· Full-stack web app · 2026</div>
     <h2 class="h2">A canvas can hold everything. <span class="soft">The work is making the way through it clear.</span></h2>
     <div class="close-links reveal stagger">
-      <a class="out" href="https://plak-1a653.web.app/about" target="_blank" rel="noopener"><div><div class="t">Clink</div><div class="s">The product page, in a new tab</div></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></a>
-      <a href="ongenoverview.html"><div><div class="t">OnGen Radio</div><div class="s">Next case study</div></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <a class="out" href="https://plak-1a653.web.app/about" target="_blank" rel="noopener"><svg class="plogo m-clink" viewBox="0 0 162.89 139.15" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M83.5598 29.1715L32.7096 81.0608C30.4424 83.3283 29.1688 86.4032 29.1688 89.6093C29.1688 92.8154 30.4424 95.8909 32.7096 98.1578C34.9769 100.425 38.0518 101.699 41.2581 101.699C44.4645 101.699 47.5394 100.425 49.8066 98.1578L100.657 46.2685C105.19 41.7349 107.737 35.586 107.737 29.1745C107.737 22.7631 105.19 16.6142 100.657 12.0805C96.123 7.54695 89.9737 5 83.5628 5C77.1513 5 71.002 7.54695 66.4688 12.0805L15.8302 63.7583C12.4181 67.1155 9.70436 71.115 7.84557 75.5256C5.98681 79.9367 5.01979 84.6724 5.0003 89.4588C4.98081 94.2458 5.90923 98.9888 7.73201 103.415C9.55479 107.841 12.2359 111.862 15.6206 115.247C19.0053 118.632 23.0266 121.313 27.4527 123.135C31.8787 124.958 36.6218 125.886 41.4085 125.867C46.1952 125.848 50.9306 124.881 55.3417 123.022C59.7527 121.163 63.7523 118.449 67.1094 115.037"/><path transform="translate(4.37 2.24)" d="M113.697 62.351C113.852 61.5193 114.294 60.7682 114.945 60.2277C115.595 59.6872 116.415 59.3914 117.261 59.3914C118.107 59.3914 118.926 59.6872 119.577 60.2277C120.228 60.7682 120.669 61.5193 120.825 62.351L124.635 82.4998C124.905 83.9327 125.601 85.2502 126.632 86.2812C127.663 87.3116 128.98 88.0078 130.413 88.2786L150.562 92.0884C151.394 92.2437 152.145 92.6855 152.685 93.3364C153.226 93.9866 153.522 94.8061 153.522 95.6522C153.522 96.4983 153.226 97.3178 152.685 97.9687C152.145 98.619 151.394 99.0607 150.562 99.2161L130.413 103.026C128.98 103.297 127.663 103.993 126.632 105.023C125.601 106.054 124.905 107.372 124.635 108.805L120.825 128.954C120.669 129.785 120.228 130.536 119.577 131.077C118.926 131.617 118.107 131.913 117.261 131.913C116.415 131.913 115.595 131.617 114.945 131.077C114.294 130.536 113.852 129.785 113.697 128.954L109.887 108.805C109.616 107.372 108.92 106.054 107.89 105.023C106.859 103.993 105.541 103.297 104.108 103.026L83.9595 99.2161C83.1279 99.0607 82.3767 98.619 81.8364 97.9687C81.2961 97.3178 81 96.4983 81 95.6522C81 94.8061 81.2961 93.9866 81.8364 93.3364C82.3767 92.6855 83.1279 92.2437 83.9595 92.0884L104.108 88.2786C105.541 88.0078 106.859 87.3116 107.89 86.2812C108.92 85.2502 109.616 83.9327 109.887 82.4998L113.697 62.351Z"/></svg><div><div class="t">Clink</div><div class="s">The product page, in a new tab</div></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></a>
+      <a href="ongenoverview.html"><svg class="plogo m-ongen" viewBox="0 0 366 169" fill="currentColor" aria-hidden="true"><path d="M84.5 0C112.993 0 138.191 14.1027 153.497 35.708C144.147 42.3237 138.034 53.2109 138.001 65.5283C138.013 65.5623 138.027 65.5959 138.039 65.6299H166.884C167.583 68.6933 168.115 71.8199 168.471 75H86.627C81.3804 75.0002 77.127 79.2534 77.127 84.5C77.127 89.7466 81.3804 93.9998 86.627 94H168.471C168.115 97.1801 167.583 100.307 166.884 103.37H138.039C138.027 103.404 138.013 103.437 138.001 103.471C138.034 115.788 144.147 126.675 153.497 133.291C138.191 154.897 112.993 169 84.5 169C37.8319 169 0 131.168 0 84.5C0 37.8319 37.8319 0 84.5 0ZM85.6699 29C54.9243 29.0001 30 53.8483 30 84.5C30 115.152 54.9243 140 85.6699 140C109.732 140 130.227 124.78 138.001 103.471L138 103.37H85.0557C74.6341 103.37 66.1855 94.9216 66.1855 84.5C66.1855 74.0784 74.6341 65.6299 85.0557 65.6299H138C138 65.596 138.001 65.5622 138.001 65.5283C130.227 44.2193 109.732 29 85.6699 29ZM246 140H174.63C166.759 140 159.468 137.516 153.497 133.291C159.776 124.428 164.39 114.303 166.884 103.37H246V140ZM310 29C340.376 29 365 53.6243 365 84V140H326V87.5C326 78.3873 318.613 71 309.5 71C300.387 71 293 78.3873 293 87.5V140H255V84C255 53.6243 279.624 29 310 29ZM246 94H168.471C168.82 90.8814 169 87.7117 169 84.5C169 81.2883 168.82 78.1186 168.471 75H246V94ZM246 65.6299H166.884C164.39 54.6968 159.776 44.5712 153.497 35.708C159.468 31.4832 166.759 29 174.63 29H246V65.6299Z"/></svg><div><div class="t">OnGen Radio</div><div class="s">Next case study</div></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       <a href="index.html#work"><div><div class="t">More work</div><div class="s">Back to the portfolio</div></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h8v8M6 14l8-8"/></svg></a>
     </div>
     <div class="foot"><span class="foot-brand">© 2026 Michael Joongmin Park</span><nav aria-label="Site"><a href="index.html#work">Work</a><a href="principle.html">Principle</a><a href="about.html">About</a><a href="index.html#contact">Contact</a><a href="https://michaeljpark.github.io/portfolio2026/Joongmin_Park_Resume.pdf">Résumé</a></nav></div>

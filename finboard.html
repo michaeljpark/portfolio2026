@@ -470,12 +470,15 @@ main{overflow-x:clip}
 .eyebrow svg{height:11px;width:auto;color:var(--brand)}
 .close .h2{max-width:22ch;margin-top:18px}
 .close-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:56px}
-.close-links a{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:160px;padding:22px;border-radius:12px;background:var(--surface);text-decoration:none;transition:box-shadow .25s,transform .3s var(--spring)}
+.close-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:start;gap:36px 16px;min-height:160px;padding:22px;border-radius:12px;background:var(--surface);text-decoration:none;transition:box-shadow .25s,transform .3s var(--spring)}
 .close-links a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 .close-links a:active{transform:scale(.98)}
 .close-links .t{font-size:18px;font-weight:600;letter-spacing:-.022em;line-height:1.25}
 .close-links .s{font-size:13.5px;color:var(--ink-3);margin-top:4px}
-.close-links svg{width:20px;height:20px;order:-1;color:var(--ink-2)}
+.close-links svg{grid-area:1/2;align-self:center;width:20px;height:20px;color:var(--ink-2)}
+.close-links a>div{grid-area:2/1/3/3;align-self:end}
+.close-links .plogo{grid-area:1/1;justify-self:start;width:auto;color:var(--ink)}
+.close-links .m-clink{height:28px}.close-links .m-ongen{height:22px}.close-links .m-fb{height:24px}.close-links .m-tt{height:24px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:88px;font-size:13.5px;color:var(--ink-3)}
 .foot nav{display:flex;gap:22px;flex-wrap:wrap}
 .foot a{text-decoration:none}
@@ -623,7 +626,7 @@ main{overflow-x:clip}
   .astats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
   .miss>div{grid-template-columns:minmax(0,1fr);gap:6px}
   .miss .chipx{justify-self:start}
-  .close-links a{min-height:0;gap:20px}
+  .close-links a{min-height:0;gap:20px 16px}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -663,8 +666,11 @@ main{overflow-x:clip}
   .bar-x{gap:8px}
   .close{margin-top:88px;padding:64px 0 28px}
   .close-links{margin-top:32px}
-  .close-links a{flex-direction:row;align-items:center;justify-content:space-between;padding:18px 20px}
-  .close-links svg{order:1}
+  .close-links a{grid-template-columns:36px minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;column-gap:16px;padding:18px 20px}
+  .close-links svg{grid-area:1/3}
+  .close-links a>div{grid-area:1/2;align-self:center}
+  .close-links .plogo{grid-area:1/1;justify-self:center}
+  .close-links .m-clink{height:24px}.close-links .m-ongen{height:16px}.close-links .m-fb{height:21px}.close-links .m-tt{height:21px}
   .foot{margin-top:48px;flex-direction:column;gap:14px}
 }
 @media (max-width:420px){
@@ -1447,8 +1453,8 @@ main{overflow-x:clip}
     <div class="eyebrow"><svg viewBox="27 0 280 236" aria-hidden="true"><use href="#fbLogo"/></svg>finboard · iOS · July 2026</div>
     <h2 class="h2">Accessibility is not a layer over the design. <span class="soft">It is the design.</span></h2>
     <div class="close-links reveal stagger">
-      <a href="ongenoverview.html"><div><div class="t">OnGen Radio</div><div class="s">Previous case study</div></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></a>
-      <a href="tokentrust.html"><div><div class="t">TokenTrust</div><div class="s">Next case study</div></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <a href="ongenoverview.html"><svg class="plogo m-ongen" viewBox="0 0 366 169" fill="currentColor" aria-hidden="true"><path d="M84.5 0C112.993 0 138.191 14.1027 153.497 35.708C144.147 42.3237 138.034 53.2109 138.001 65.5283C138.013 65.5623 138.027 65.5959 138.039 65.6299H166.884C167.583 68.6933 168.115 71.8199 168.471 75H86.627C81.3804 75.0002 77.127 79.2534 77.127 84.5C77.127 89.7466 81.3804 93.9998 86.627 94H168.471C168.115 97.1801 167.583 100.307 166.884 103.37H138.039C138.027 103.404 138.013 103.437 138.001 103.471C138.034 115.788 144.147 126.675 153.497 133.291C138.191 154.897 112.993 169 84.5 169C37.8319 169 0 131.168 0 84.5C0 37.8319 37.8319 0 84.5 0ZM85.6699 29C54.9243 29.0001 30 53.8483 30 84.5C30 115.152 54.9243 140 85.6699 140C109.732 140 130.227 124.78 138.001 103.471L138 103.37H85.0557C74.6341 103.37 66.1855 94.9216 66.1855 84.5C66.1855 74.0784 74.6341 65.6299 85.0557 65.6299H138C138 65.596 138.001 65.5622 138.001 65.5283C130.227 44.2193 109.732 29 85.6699 29ZM246 140H174.63C166.759 140 159.468 137.516 153.497 133.291C159.776 124.428 164.39 114.303 166.884 103.37H246V140ZM310 29C340.376 29 365 53.6243 365 84V140H326V87.5C326 78.3873 318.613 71 309.5 71C300.387 71 293 78.3873 293 87.5V140H255V84C255 53.6243 279.624 29 310 29ZM246 94H168.471C168.82 90.8814 169 87.7117 169 84.5C169 81.2883 168.82 78.1186 168.471 75H246V94ZM246 65.6299H166.884C164.39 54.6968 159.776 44.5712 153.497 35.708C159.468 31.4832 166.759 29 174.63 29H246V65.6299Z"/></svg><div><div class="t">OnGen Radio</div><div class="s">Previous case study</div></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></a>
+      <a href="tokentrust.html"><svg class="plogo m-tt" viewBox="574 0 97 96" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M645.148 3.18803L629.96 39.7479L666.706 24.5608L670.27 32.4368L633.336 47.6218L670.27 62.8087L666.706 70.6847L629.96 55.4976L645.148 92.0575L637.272 95.6217L622.087 58.6875L606.9 95.6217L599.024 92.0575L614.212 55.4976L577.466 70.6847L573.902 62.8087L610.836 47.6218L573.902 32.4368L577.466 24.5608L614.212 39.7479L599.024 3.18803L606.9 -0.376128L622.087 36.5579L637.272 -0.376128L645.148 3.18803Z"/></svg><div><div class="t">TokenTrust</div><div class="s">Next case study</div></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       <a href="index.html#work"><div><div class="t">More work</div><div class="s">Back to the portfolio</div></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h8v8M6 14l8-8"/></svg></a>
     </div>
     <div class="foot"><span class="foot-brand">© 2026 Michael Joongmin Park</span><nav aria-label="Site"><a href="index.html#work">Work</a><a href="principle.html">Principle</a><a href="about.html">About</a><a href="index.html#contact">Contact</a><a href="https://michaeljpark.github.io/portfolio2026/Joongmin_Park_Resume.pdf">Résumé</a></nav></div>
