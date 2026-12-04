@@ -55,7 +55,7 @@
   --label:250px;
   --col:64px;
   --gap:clamp(24px,3vw,44px);
-  --r-panel:26px;
+  --r-panel:16px;           /* large surfaces: panels, boards, frames (12 on a phone); cards 12 */
   color-scheme:light;
 }
 html[data-theme="dark"]{
@@ -102,7 +102,7 @@ main{overflow-x:clip}
 /* ---------- primitives ---------- */
 .board{background-color:var(--canvas);background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.3px);background-size:18px 18px;background-position:9px 9px}
 .panel{border-radius:var(--r-panel);padding:clamp(20px,2.4vw,32px);min-width:0;background:var(--canvas)}
-.card{border-radius:20px;background:var(--page);box-shadow:inset 0 0 0 1px var(--line);padding:22px 22px 24px;min-width:0}
+.card{border-radius:12px;background:var(--page);box-shadow:inset 0 0 0 1px var(--line);padding:22px 22px 24px;min-width:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .2s,opacity .2s}
 .btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .btn:active{transform:scale(.98)}
@@ -158,11 +158,11 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .facts dd{font-size:15.5px;line-height:1.45;margin-top:6px;max-width:27ch}
 
 /* the showcase: the product's one-minute UI loop on the board, with its moments under it */
-.stage{margin-top:clamp(48px,5.5vw,80px);border-radius:clamp(22px,2.6vw,34px);overflow:hidden}
+.stage{margin-top:clamp(48px,5.5vw,80px);border-radius:var(--r-panel);overflow:hidden}
 /* the picture sits at least the stage's own radius in, so its corners clear the stage's curve;
    on a phone it sits closer, and its corners follow the stage's, concentric */
 .stage-in{display:grid;place-items:center;padding:clamp(22px,2.6vw,36px) clamp(22px,2.6vw,36px) clamp(10px,1.6vw,22px)}
-.stage video{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:4/3;border-radius:clamp(14px,1.8vw,22px);background:#F4F4F3;box-shadow:var(--sh-3)}
+.stage video{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:4/3;border-radius:10px;background:#F4F4F3;box-shadow:var(--sh-3)}
 .rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:944px;margin:0 auto;padding:4px 16px 0}
 .rail button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 2px 12px;font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-3);transition:color .25s;min-width:0}
 .rail button::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:2px;border-radius:2px;background:var(--line-2)}
@@ -194,7 +194,7 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .body-text+*{margin-top:28px}
 /* impact: the images still to come hold their place in the brand colour */
 .im-ph{container-type:inline-size}
-.im-ph i{display:block;height:calc((100cqw - 12px) / 3);border-radius:20px;background:var(--yellow)}
+.im-ph i{display:block;height:calc((100cqw - 12px) / 3);border-radius:var(--r-panel);background:var(--yellow)}
 @media (max-width:640px){.im-ph i{height:auto;aspect-ratio:2/1}}
 /* what people said sits on the page itself, in the page's own ink */
 .im-qs{margin-top:clamp(32px,3.4vw,48px);gap:28px var(--gap)}
@@ -218,7 +218,7 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 
 /* overview: the path from client work to Clink */
 .path{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.path li{position:relative;padding:20px 20px 22px;border-radius:20px;background:var(--canvas)}
+.path li{position:relative;padding:20px 20px 22px;border-radius:12px;background:var(--canvas)}
 .path li b{display:block;margin-top:0;font-size:17px;font-weight:600;letter-spacing:-.015em}
 .path li p{margin-top:6px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
 .path li:last-child{background:var(--yellow);color:var(--marker)}
@@ -252,7 +252,7 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 
 /* discovery: before and after */
 .shift{list-style:none;display:grid;gap:12px}
-.shift li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px;align-items:start;padding:22px;border-radius:20px;background:var(--canvas)}
+.shift li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px;align-items:start;padding:22px;border-radius:12px;background:var(--canvas)}
 .shift b{display:block;font-size:17px;font-weight:600;letter-spacing:-.015em}
 .shift p{margin-top:4px;font-size:15px;line-height:1.55;color:var(--ink-2)}
 
@@ -285,7 +285,7 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .tl.on{opacity:1;visibility:visible;transform:none;transition:opacity .32s var(--ease) .14s,transform .55s var(--out) .14s,visibility 0s}
 .tl.pre{transform:translateX(calc(var(--dir,1) * 16px));transition:none}
 .tour-art>.tl,.tour-art>.tl.pre{transform:none}
-.art{display:flex;align-items:center;justify-content:center;border-radius:clamp(22px,2.4vw,30px);padding:clamp(16px,2.4vw,30px);background-color:var(--yellow);background-image:radial-gradient(circle,rgba(21,21,20,.09) 1px,transparent 1.3px);background-size:18px 18px;background-position:9px 9px}
+.art{display:flex;align-items:center;justify-content:center;border-radius:var(--r-panel);padding:clamp(16px,2.4vw,30px);background-color:var(--yellow);background-image:radial-gradient(circle,rgba(21,21,20,.09) 1px,transparent 1.3px);background-size:18px 18px;background-position:9px 9px}
 
 /* the drawings (from the product page's about.js and about.css): the film's marker ink (#151514) on the showcase's
    yellow, white paper cards; the same in light and dark */
@@ -304,7 +304,7 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 
 /* build: the four steps, each with its doodle */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.steps li{padding:22px 24px 28px;border-radius:24px;background:var(--canvas);transition:background .2s var(--out),color .2s}
+.steps li{padding:22px 24px 28px;border-radius:12px;background:var(--canvas);transition:background .2s var(--out),color .2s}
 .steps li:hover{background:var(--yellow);color:var(--marker)}
 .steps li:hover p{color:rgba(21,21,20,.72)}
 .steps .step-pen{width:120px;max-width:100%;margin:0 0 0 -6px}
@@ -316,18 +316,18 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 
 /* build: what is built (the product page's tiles; their icons redrawn as doodles) */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tile{position:relative;padding:22px 22px 24px;border-radius:22px;background:var(--page);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s}
+.tile{position:relative;padding:22px 22px 24px;border-radius:12px;background:var(--page);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s}
 .tile:hover{background:var(--s2)}
 .tile svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tile h5{margin-top:18px;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
 .tile p{margin-top:6px;font-size:14px;line-height:1.5;color:var(--ink-2)}
-.soon-tag{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--yellow);color:var(--marker);font-size:12px;font-weight:600;white-space:nowrap}
+.soon-tag{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--yellow);color:var(--marker);font-size:12px;font-weight:600;white-space:nowrap}
 svg.doodle{overflow:visible}
 .tile svg.doodle{stroke-width:1.75}
 
 /* build: the explainer film */
 .film{border-radius:var(--r-panel);padding:clamp(10px,1.4vw,16px)}
-.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:calc(var(--r-panel) - clamp(10px,1.4vw,16px));background:#EEEDE9;box-shadow:var(--sh-2)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:max(4px,calc(var(--r-panel) - clamp(10px,1.4vw,16px)));background:#EEEDE9;box-shadow:var(--sh-2)}
 .film-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:16px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
 .film-cap p{max-width:62ch}
 .film-cap .len{font-size:13px;color:var(--ink-3);white-space:nowrap}
@@ -345,11 +345,11 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
 
 /* conclusion: what is next, and the way out to the product */
 .next{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.next li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding:22px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.next li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding:22px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
 .next b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
 .next b em{font-style:normal;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--yellow);color:var(--marker)}
 .next p{margin-top:4px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
-.end-card{margin-top:clamp(72px,8vw,112px);padding:clamp(48px,7vw,88px) 24px;border-radius:clamp(26px,3vw,38px);background:var(--yellow);color:var(--marker);text-align:center}
+.end-card{margin-top:clamp(72px,8vw,112px);padding:clamp(48px,7vw,88px) 24px;border-radius:var(--r-panel);background:var(--yellow);color:var(--marker);text-align:center}
 .end-card h3{font-size:clamp(30px,4.2vw,54px);line-height:1.04;letter-spacing:-.042em;font-weight:650}
 .end-card .team{width:min(440px,86%);margin:18px auto 0}
 .end-card p{margin:6px auto 0;max-width:46ch;font-size:17px;color:rgba(21,21,20,.72)}
@@ -361,7 +361,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
 .eyebrow .wm{font-size:14px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
 .close .h2{max-width:22ch;margin-top:18px}
 .close-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:56px}
-.close-links a{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:160px;padding:22px;border-radius:22px;background:var(--page);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s,transform .3s var(--ease)}
+.close-links a{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:160px;padding:22px;border-radius:12px;background:var(--page);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s,transform .3s var(--ease)}
 .close-links a:hover{box-shadow:inset 0 0 0 1px var(--ink-3)}
 .close-links a:active{transform:scale(.98)}
 .close-links .t{font-size:18px;font-weight:600;letter-spacing:-.022em;line-height:1.25}
@@ -421,9 +421,9 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .sec-head{margin-bottom:48px;row-gap:18px}
   .block+.block{margin-top:64px}
   .actions .btn-ink{flex:1 1 100%}
-  .stage{border-radius:22px}
-  .stage-in{padding:10px 10px 6px}
-  .stage video{border-radius:12px}
+  .stage{border-radius:12px}
+  .stage-in{padding:8px 8px 6px}
+  .stage video{border-radius:4px}
   /* on a phone the rail keeps all seven moments in one row as plain segments; the moment's name sits below it */
   .rail{gap:4px;padding:2px 12px 0}
   .rail button{align-items:center;padding:14px 0 13px;font-size:0;line-height:1}
@@ -462,7 +462,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
 }
 /* build: the loop, one round after another */
 .loop-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.loop-steps li{position:relative;padding:20px 20px 22px;border-radius:20px;background:var(--canvas);transition:background .5s var(--out),color .5s var(--out)}
+.loop-steps li{position:relative;padding:20px 20px 22px;border-radius:12px;background:var(--canvas);transition:background .5s var(--out),color .5s var(--out)}
 .loop-steps .fi{color:var(--ink);transition:color .5s var(--out)}
 .loop-steps .who{display:block;margin-top:14px;font-size:12.5px;color:var(--ink-3);transition:color .5s var(--out)}
 .loop-steps b{display:block;margin-top:2px;font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
@@ -477,7 +477,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
 
 /* build: the full stack */
 .stack{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stack li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding:20px 20px 22px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.stack li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding:20px 20px 22px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
 .stack b{display:block;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
 .stack p{margin-top:4px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
 
