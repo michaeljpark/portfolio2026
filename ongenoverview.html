@@ -1247,8 +1247,6 @@ html{scroll-behavior:smooth}
 .cs-meta span:first-child{color:var(--ink)}
 .cs-meta i{font-style:normal;margin:0 9px;color:var(--dim)}
 /* the chapter tag carries the radio's red needle */
-.cs-tag{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
-.cs-tag::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(232,50,43,.55)}
 
 /* ---------- top bar: name and mark, the chapters in the centre, theme and demo on the right ---------- */
 .cs-top .p-wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
@@ -1294,7 +1292,6 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
 /* ---------- chapters: tag, statement, lede; then numbered blocks ---------- */
 .cs-sec{padding-top:clamp(112px,12vw,168px)}
 .cs-head{display:grid;grid-template-columns:var(--cs-label) minmax(0,1fr);column-gap:var(--cs-col);row-gap:24px;margin-bottom:clamp(64px,7vw,100px)}
-.cs-head .cs-tag{grid-column:1;grid-row:1;align-self:start;padding-top:clamp(10px,1.1vw,16px)}
 .cs-head .cs-h2{grid-column:2;grid-row:1}
 .cs-head .cs-lede{grid-column:2;max-width:62ch}
 /* a photo from the field, under the chapter’s words and on their column */
@@ -1407,9 +1404,7 @@ html[data-theme="light"] .cs-chapters::before{background:repeating-linear-gradie
   .cs-hero-grid{grid-template-columns:minmax(0,1fr)}
   .cs-hero .cs-lede{max-width:56ch}
   .cs-head{grid-template-columns:minmax(0,1fr)}
-  .cs-head .cs-tag{padding-top:0}
   .cs-head .cs-h2,.cs-head .cs-lede,.cs-head .cs-photo{grid-column:1}
-  .cs-head .cs-h2{grid-row:2}
   .cs-block{grid-template-columns:minmax(0,1fr)}
   .cs-sub{grid-column:1;position:static;margin-bottom:26px}
   .cs-sub .ic{margin-bottom:8px}
@@ -1752,7 +1747,6 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   <section class="cs-band" id="glance" aria-labelledby="glanceTitle">
     <div class="cs-wrap">
       <div class="cs-head">
-        <div class="cs-tag">At a glance</div>
         <h2 class="cs-h2" id="glanceTitle">Radio reaches you without being asked. <span class="soft">AI still waits for a question.</span></h2>
         <p class="cs-lede">AI assistants know a lot about your inbox, calendar and city, but they only answer questions. OnGen plays like radio and uses what AI knows about your day.</p>
         <figure class="cs-photo"><img src="assets/images/ongen-phone-hand.webp" width="2172" height="724" loading="lazy" decoding="async" alt="A hand holds up an iPhone playing OnGen: the red Commute Briefing card at the top, the Now Playing corners in the middle, and the App Connector and a connected Google Home Mini below"></figure>
@@ -1777,7 +1771,6 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   <section class="cs-sec" id="overview" data-chapter="Overview" aria-labelledby="ovTitle">
     <div class="cs-wrap">
       <div class="cs-head">
-        <div class="cs-tag">Overview</div>
         <h2 class="cs-h2" id="ovTitle">A radio about your own day.</h2>
         <p class="cs-lede">OnGen is an AI-curated listening app. It reads your calendar, mail, AI chats and location, and plays short shows between your plans about what you need to do, what you missed, what to remember and what's happening nearby.</p>
         <figure class="cs-photo">
@@ -1888,7 +1881,6 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   <section class="cs-sec" id="how" data-chapter="How it works" aria-labelledby="howTitle">
     <div class="cs-wrap">
       <div class="cs-head">
-        <div class="cs-tag">How it works</div>
         <h2 class="cs-h2" id="howTitle">A Context Adaptive Model. <span class="soft">Every show is shaped by the user’s context.</span></h2>
         <p class="cs-lede">OnGen reads the user’s context, their calendar, mail, AI chats and where they are, and adapts each show to it: when it airs, how long it runs and what it covers. The panel below steps through the working prototype one card at a time, and each card can be used directly.</p>
         <figure class="cs-photo r2"><img src="assets/images/ongen-phone-mockup.webp" width="1560" height="780" loading="lazy" decoding="async" alt="A phone at an angle showing OnGen’s home screen: the App Connector with Gmail, mail, Claude and ChatGPT connected, a Google Home Mini smart speaker connected, and the upcoming Commute Briefing with a red play button"></figure>
@@ -1992,7 +1984,6 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   <section class="cs-sec" id="research" data-chapter="Research" aria-labelledby="rsTitle">
     <div class="cs-wrap">
       <div class="cs-head">
-        <div class="cs-tag">Research</div>
         <h2 class="cs-h2" id="rsTitle">Seven research phases, each set up before the build.</h2>
         <p class="cs-lede">Each of the four journey steps had a hypothesis, a survey question and a target metric before anything was built. Consent was tested first, since that is where people were most likely to drop off. Each phase below lists what was found and what was decided as a result.</p>
       </div>
@@ -2080,7 +2071,6 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   <section class="cs-sec" id="review" data-chapter="Field test" aria-labelledby="rvTitle">
     <div class="cs-wrap">
       <div class="cs-head">
-        <div class="cs-tag">Field test</div>
         <h2 class="cs-h2" id="rvTitle">408 sessions at GradEX 111.</h2>
         <p class="cs-lede">OnGen ran as a working web app at GradEX 111, OCAD University's graduate exhibition, and Firebase logged every interaction. About a third of visitors went beyond browsing and generated their own podcast. In the first four days, 47.7% of users left within 30 seconds, while users who signed in stayed about 20 times longer than guests.</p>
         <figure class="cs-photo"><img src="assets/images/ongen-gradex.webp" width="1800" height="600" loading="lazy" decoding="async" alt="A group photo of the GradEX 111 cohort, three of them holding silver balloons that spell 111"><figcaption>The exhibiting cohort at GradEX 111.</figcaption></figure>
@@ -2176,7 +2166,6 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   <section class="cs-sec" id="impact" data-chapter="Impact" aria-labelledby="imTitle">
     <div class="cs-wrap">
       <div class="cs-head">
-        <div class="cs-tag">Impact</div>
         <h2 class="cs-h2" id="imTitle">Knowing what comes next, <span class="soft">without looking.</span></h2>
         <p class="cs-lede">GradEX 111 ran at OCAD University from May 6 to 10, 2026. The field test has the numbers; what numbers cannot show is what visitors said once a show had played to them.</p>
       </div>
@@ -2205,7 +2194,6 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   <section class="cs-sec" id="conclusion" data-chapter="Conclusion" aria-labelledby="ccTitle">
     <div class="cs-wrap">
       <div class="cs-head">
-        <div class="cs-tag">Conclusion</div>
         <h2 class="cs-h2" id="ccTitle">The direction was right. <span class="soft">The device was not.</span></h2>
         <p class="cs-lede">GradEX 111 confirmed that AI acting as an assistant holds value, and showed that an AR device is not an effective medium for it. The direction was right. The device was not.</p>
         <figure class="cs-photo"><img src="assets/images/ongen-gradex-ar.webp" width="1800" height="600" loading="lazy" decoding="async" alt="The AR setup at GradEX 111: a pair of smart glasses on the desk, a radio speaker set, a laptop and a monitor showing the show’s script"><figcaption>The AR setup at GradEX 111: the glasses, the radio speakers and the script on screen.</figcaption></figure>

@@ -75,8 +75,6 @@ main{overflow-x:clip}
 .k{display:block;font-size:13px;line-height:1.4;color:var(--ink-3);letter-spacing:-.005em}
 .src{font-size:12.5px;color:var(--ink-3);letter-spacing:0}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-.035em}
-.tag{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink-2);letter-spacing:-.005em}
-.tag::before{content:"";flex:none;width:8px;height:8px;border-radius:2.5px;background:var(--brand)}
 
 /* ---------- motion: elements sharpen into place, as the widgets do ---------- */
 .reveal{opacity:0;filter:blur(8px);transform:translateY(10px);transition:opacity .8s var(--ease),filter .8s var(--ease),transform .8s var(--ease)}
@@ -162,7 +160,6 @@ main{overflow-x:clip}
 .sec{padding-top:clamp(96px,9.5vw,136px)}
 .band{background:var(--stage);margin-top:clamp(96px,10vw,136px);padding:clamp(80px,9vw,120px) 0;box-shadow:inset 0 .5px 0 var(--line),inset 0 -.5px 0 var(--line)}
 .sec-head{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:var(--col);row-gap:24px;margin-bottom:clamp(52px,5.5vw,80px)}
-.sec-head .tag{grid-column:1;grid-row:1;align-self:start;padding-top:clamp(10px,1.1vw,16px)}
 .sec-head .h2{grid-column:2;grid-row:1;max-width:19ch}
 .sec-head .lede{grid-column:2;max-width:62ch}
 .glance-shot{grid-column:2;margin:16px 0 0}
@@ -602,9 +599,7 @@ main{overflow-x:clip}
   .hero .lede{max-width:56ch}
   .hero .film .fs{--ar:4/3}
   .sec-head{grid-template-columns:minmax(0,1fr)}
-  .sec-head .tag{grid-column:1;grid-row:1;padding-top:0}
   .sec-head .h2,.sec-head .lede,.glance-shot{grid-column:1}
-  .sec-head .h2{grid-row:2}
   .block{grid-template-columns:minmax(0,1fr)}
   .block>.subhead{grid-column:1;grid-row:auto;position:static;margin-bottom:26px}
   .block>*:not(.subhead){grid-column:1}
@@ -939,7 +934,6 @@ main{overflow-x:clip}
 <section class="band" id="glance" aria-labelledby="glanceTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">At a glance</div>
       <h2 class="h2" id="glanceTitle">The number is already there. <span class="soft">The interface is what makes it unreadable.</span></h2>
       <p class="lede">Early-career adults can't read their own spending. Bank apps already collect every transaction, then keep it behind a login, where it never becomes self-understanding. finboard moves the reading onto the surfaces this group already glances at.</p>
       <figure class="glance-shot"><img src="assets/images/finboard-glance.webp" width="1461" height="487" loading="lazy" decoding="async" alt="A young man in a black beanie and hoodie, a backpack on one shoulder, reads his phone against a lime backdrop"></figure>
@@ -964,7 +958,6 @@ main{overflow-x:clip}
 <section class="sec" id="overview" data-chapter="Overview" aria-labelledby="ovTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Overview</div>
       <h2 class="h2" id="ovTitle">A widget-&#8288;first banking dashboard for financial cognition.</h2>
       <div class="lede"><p>As payments go cashless, the felt sense of spending money fades, and budgeting apps that are good at collecting data rarely turn it into self-understanding. finboard reframes spending as something to explore rather than track.</p><p>I treated native widgets as new interaction points and designed them to optimise financial cognition, so a person can understand their money without opening an app or logging in.</p></div>
     </div>
@@ -992,7 +985,6 @@ main{overflow-x:clip}
 <section class="sec" id="problem" data-chapter="Problem" aria-labelledby="pbTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Problem definition</div>
       <h2 class="h2" id="pbTitle">Your receipt is not visible.</h2>
       <p class="lede">Canadian bank apps already ship personal-finance tools, but they sit deep inside the app and go unused, and no major bank surfaces spending across institutions. I framed the problem around access rather than features: how do you put a person's own financial picture in front of them, at the moment and place they would actually glance at it?</p>
       <figure class="glance-shot"><img src="assets/images/finboard-before.webp" width="2016" height="672" loading="lazy" decoding="async" alt="An iPhone shows a bank app’s Investing widget: a $48,213.57 balance and the day’s chart, the kind of number a bank puts in front of people today"></figure>
@@ -1046,7 +1038,6 @@ main{overflow-x:clip}
 <section class="sec" id="discovery" data-chapter="Discovery" aria-labelledby="dcTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Discovery</div>
       <h2 class="h2" id="dcTitle">Information beats features.</h2>
       <div class="lede"><p>I opened the research by fixing the target and the bet: an iOS-native widget dashboard for students and early-career adults in the Canadian banking context, on the hypothesis that surfacing bank data as a widget, outside the login, would improve how people see their own spending.</p><p>Then I mapped the pain across three fronts at once. The weak link is not the tools themselves but their adoption, and the users who struggle most gain the most from low-effort, always-visible cues.</p></div>
     </div>
@@ -1133,7 +1124,6 @@ main{overflow-x:clip}
 <section class="sec" id="widgets" data-chapter="Widgets" aria-labelledby="wgTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">The widgets</div>
       <h2 class="h2" id="wgTitle">Banking data, before the apps.</h2>
       <p class="lede">The motion at the top runs on the same components as the widgets below. Each one is live HTML: tap, swipe and press it the way you would on the Home Screen.</p>
     </div>
@@ -1234,7 +1224,6 @@ main{overflow-x:clip}
 <section class="sec" id="prototype" data-chapter="Prototype" aria-labelledby="ptTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Prototyping</div>
       <h2 class="h2" id="ptTitle">Settle the structure, then make it feel native.</h2>
       <p class="lede">I prototyped in two passes. The first projected the app onto surfaces iOS already provides, built out of native components rather than an invented shell, so the structure could be argued about before any visual style existed. The second made it feel like a real iOS product.</p>
     </div>
@@ -1294,7 +1283,6 @@ main{overflow-x:clip}
 <section class="sec" id="audit" data-chapter="Audit" aria-labelledby="auTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Design audit</div>
       <h2 class="h2" id="auTitle">Contrast measured, not judged by eye.</h2>
       <div class="lede"><p>I took the finished screens back into Figma and measured every layer against WCAG 2.2 AA. It turns "is this grey readable" into a number I either meet or I don't, and it is the standard the work would be held to in practice anyway.</p><p>In Ontario that is a legal floor rather than a preference. The AODA sets WCAG AA as the bar for public-facing digital services, and I held the screens to 2.2, the current version of it.</p></div>
     </div>
@@ -1412,7 +1400,6 @@ main{overflow-x:clip}
 <section class="sec" id="impact" data-chapter="Impact" aria-labelledby="imTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Impact</div>
       <h2 class="h2" id="imTitle">Banks are watching the idea. <span class="soft">Security is what holds it back.</span></h2>
       <p class="lede">finboard is a concept, so the test of its impact is whether the people who build banking take the problem seriously. In November 2026 I put it to someone who had worked on exactly that side of a bank.</p>
     </div>
@@ -1441,7 +1428,6 @@ main{overflow-x:clip}
 <section class="sec reflect" id="reflection" data-chapter="Reflection" aria-labelledby="rfTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Reflection</div>
       <h2 class="h2" id="rfTitle">Human-&#8288;centred design, <span class="soft">better access to the data.</span></h2>
       <div class="lede"><p>For now, how far this can go is limited. Security, iOS’s rules for widgets and Live Activities, and each bank’s own policies all restrict which spending data can leave the bank app and where it can appear.</p><p>Even so, the research showed that access to that data can be improved: the reading moves onto the surfaces people already look at, and an added check, Face ID, keeps it private until it is you looking. The roadmap goes two ways from here.</p></div>
     </div>

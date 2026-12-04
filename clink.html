@@ -90,8 +90,6 @@ main{overflow-x:clip}
 .k{display:block;font-size:13px;line-height:1.4;color:var(--ink-3)}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 /* the chapter label: a little yellow card, outlined in the marker */
-.tag{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
-.tag::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--yellow);box-shadow:inset 0 0 0 1.5px var(--marker)}
 
 /* ---------- motion: blocks rise into place once, as on the product page ---------- */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--out),transform .9s var(--out)}
@@ -176,7 +174,6 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .sec{padding-top:clamp(112px,12vw,168px)}
 .band{margin-top:clamp(96px,10vw,136px);padding:clamp(80px,9vw,120px) 0;background:var(--s2)}
 .sec-head{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:var(--col);row-gap:24px;margin-bottom:clamp(64px,7vw,100px)}
-.sec-head .tag{grid-column:1;grid-row:1;align-self:start;padding-top:clamp(10px,1.1vw,16px)}
 .sec-head .h2{grid-column:2;grid-row:1;max-width:19ch}
 .sec-head .lede{grid-column:2;max-width:62ch}
 .glance-shot{grid-column:2;margin:clamp(16px,2vw,24px) 0 0}
@@ -387,9 +384,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .hero-r{padding-bottom:0}
   .hero .lede{max-width:56ch}
   .sec-head{grid-template-columns:minmax(0,1fr)}
-  .sec-head .tag{grid-column:1;grid-row:1;padding-top:0}
   .sec-head .h2,.sec-head .lede,.glance-shot{grid-column:1}
-  .sec-head .h2{grid-row:2}
   .block{grid-template-columns:minmax(0,1fr)}
   .block>.subhead{grid-column:1;grid-row:auto;position:static;margin-bottom:26px}
   .block>*:not(.subhead){grid-column:1}
@@ -636,7 +631,6 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
 <section class="band" id="glance" aria-labelledby="glanceTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">At a glance</div>
       <h2 class="h2" id="glanceTitle">A canvas can hold everything. <span class="soft">Finding your way in it is the hard part.</span></h2>
       <p class="lede">Canvas workspaces put a team's whole project on one surface, and then the surface gets in the way: it is hard to start with, the conversation about the work is hard to follow, and once the project grows nobody can find where anything is. Clink is built around finding the way.</p>
       <figure class="glance-shot"><img src="assets/images/clink-mockup.webp" srcset="assets/images/clink-mockup-1440.webp 1440w, assets/images/clink-mockup.webp 2400w" sizes="(max-width:1080px) calc(100vw - 40px), 900px" width="2400" height="1200" loading="lazy" decoding="async" alt="Two people in silhouette stand inside a phone's screen, gesturing at a Clink board of notes, tables and docks, against a yellow backdrop"></figure>
@@ -660,7 +654,6 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
 <section class="sec" id="overview" data-chapter="Overview" aria-labelledby="ovTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Overview</div>
       <h2 class="h2" id="ovTitle">It started as a small part of something else.</h2>
       <p class="lede">Clink &amp; Afterwork is two products that grew out of one project. Afterwork is a social network where students and junior professionals find their way into work they drive together. Clink is the dashboard for organising those projects, and it was never planned as a product at all.</p>
     </div>
@@ -688,7 +681,6 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
 <section class="sec" id="problem" data-chapter="Problem" aria-labelledby="pbTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Problem definition</div>
       <h2 class="h2" id="pbTitle">Canvas workspaces hold the work, and lose the people in it.</h2>
       <p class="lede">I led the problem definition. Looking at the canvas workspaces teams already use, the same three problems kept coming up, and none of them was about storing things. They were about finding your way.</p>
     </div>
@@ -723,7 +715,6 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
 <section class="sec" id="discovery" data-chapter="Discovery" aria-labelledby="dcTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Discovery</div>
       <h2 class="h2" id="dcTitle">Why an internal tool was worth expanding.</h2>
       <p class="lede">Turning an internal tool into a product is a strategic call, not a design one. Two things made the case, and the strategy that followed was to expand it independently: keep it as our internal workflow tool, and grow it from there into something other teams can pick up.</p>
     </div>
@@ -748,7 +739,6 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
 <section class="sec" id="product" data-chapter="Product" aria-labelledby="pdTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Product</div>
       <h2 class="h2" id="pdTitle">Three answers to one question.</h2>
       <p class="lede">Clink is an infinite canvas where a block can be a document, a poll, an availability grid, a reference card or a conversation, all on one surface. Each of its three ideas answers one of the problems: blocks that join make the canvas easy to start, organizing keeps a growing board readable, and wayfinding keeps the talk and the way next to the work.</p>
     </div>
@@ -831,7 +821,6 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
 <section class="sec" id="build" data-chapter="Build" aria-labelledby="bdTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Build</div>
       <h2 class="h2" id="bdTitle">Build it, put it in front of people, review, redesign.</h2>
       <p class="lede">I took the full stack: the first prototype, then a real service with a closed beta. Every round ran the same loop. What I built went to real users, their feedback came back through a structure we ran ourselves, and a teammate's review of it set up the next round of interaction design.</p>
     </div>
@@ -901,7 +890,6 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
 <section class="sec" id="story" data-chapter="Story" aria-labelledby="stTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Story</div>
       <h2 class="h2" id="stTitle">Explaining it in the product's own hand.</h2>
       <p class="lede">A board is easier to show than to describe, so Clink is explained in two films and a set of drawings, all made from the product's own pieces and drawn in one marker ink.</p>
     </div>
@@ -927,7 +915,6 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
 <section class="sec" id="impact" data-chapter="Impact" aria-labelledby="imTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Impact</div>
       <h2 class="h2" id="imTitle">Testers asked for more, not less.</h2>
       <p class="lede">The closed beta opened on tester sign-in in November 2026, with 20+ active users on real boards and 30+ pieces of feedback sent from inside the product. The clearest sign of value was not praise. It was testers asking for the next thing, and people outside a student team naming the very problem Clink is built around.</p>
     </div>
@@ -957,7 +944,6 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
 <section class="sec" id="conclusion" data-chapter="Conclusion" aria-labelledby="cnTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="tag">Conclusion</div>
       <h2 class="h2" id="cnTitle">We did not set out to make this one.</h2>
       <p class="lede">Clink &amp; Afterwork is a work in progress, incubating through 2026 and 2027. The lesson I would carry forward is about where products come from: this one came out of building something else carefully enough to notice what we kept needing, and the sub-component turned out to be the part with a future of its own.</p>
     </div>
