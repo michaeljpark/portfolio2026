@@ -106,6 +106,7 @@ function layout() {
   const W = stage.clientWidth, pad = padPx(), gap = gapPx();
   const h = Math.round(Math.max(220, Math.min(460, (W - pad * 2 - gap) / (4 / 3 + 16 / 9))));
   stage.style.setProperty('--h', h + 'px');
+  if ($('play')) $('play').style.setProperty('--h', h + 'px');
   cw = Math.round(h * 4 / 3);
   if (cur > -1) setOffset(works[cur].offsetLeft - pad, false);
   else setOffset(Math.min(offset, maxOffset()), false);

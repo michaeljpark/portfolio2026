@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .tag{opacity:0;transform:translateY(6px);transition:opacity .3s,transform .45s var(--ease)}
   .tag:nth-child(2){transition-delay:.04s}
   .tag:nth-child(3){transition-delay:.08s}
-  .work:hover .tag,.work:focus-visible .tag,.work.is-active .tag,.ph:hover .tag{opacity:1;transform:none}
+  .work:hover .tag,.work:focus-visible .tag,.work.is-active .tag,.ph:hover .tag,.pcard:hover .tag{opacity:1;transform:none}
 }
 .meta{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding-top:10px}
 .meta b{font-weight:500}
@@ -215,6 +215,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .w-dots button.on{cursor:default}
 .w-dots button.on::before{width:18px;opacity:1}
 .m-lead,.m-steps{display:none}
+
+/* ---------- playground: the strip's cards in a row of their own, at the strip's height ---------- */
+.stage + .sec-head{padding-top:clamp(80px,10vw,140px)}
+.play{--h:360px;--cw:calc(var(--h) * 4 / 3);display:flex;gap:var(--gap);padding:0 var(--m)}
+.pcard{flex:none;width:var(--cw)}
+.play + .block{padding-top:clamp(80px,10vw,140px)}
 
 /* ---------- info sections ---------- */
 .block{padding:clamp(56px,6.5vw,96px) var(--m) 0}
@@ -379,7 +385,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .frame{transition:opacity .15s,background-color .35s}
 
   .block{padding-top:52px}
-  .stage + .block{padding-top:72px}
+  .stage + .block,.stage + .sec-head,.play + .block{padding-top:72px}
+  .play{flex-direction:column}
+  .pcard{width:100%;padding-bottom:28px}
   .block{row-gap:0}
   .block > .label{margin-bottom:12px}
   .block h2.statement{font-size:26px;line-height:1.15}
