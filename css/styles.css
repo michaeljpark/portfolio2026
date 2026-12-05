@@ -219,7 +219,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ---------- playground: the strip's cards in a row of their own, at the strip's height ---------- */
 .stage + .sec-head{padding-top:clamp(80px,10vw,140px)}
 .play{--h:360px;--cw:calc(var(--h) * 4 / 3);display:flex;gap:var(--gap);padding:0 var(--m)}
-.pcard{flex:none;width:var(--cw)}
+.pcard{flex:none;width:var(--cw);display:block;text-decoration:none}
+@media (hover:hover){.pcard:hover .meta b{text-decoration:underline;text-underline-offset:3px}}
 .play + .block{padding-top:clamp(80px,10vw,140px)}
 
 /* ---------- info sections ---------- */
@@ -381,7 +382,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .hero .side{margin-top:20px;gap:12px}
 
   .sec-head{padding-top:10px;padding-bottom:18px}
-  .work:active .frame{opacity:.88}
+  .work:active .frame,.pcard:active .frame{opacity:.88}
   .frame{transition:opacity .15s,background-color .35s}
 
   .block{padding-top:52px}
