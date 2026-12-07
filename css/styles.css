@@ -69,11 +69,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero h1 .ln{display:block;white-space:nowrap}
 .hero .side{grid-column:10 / span 3;align-self:end;display:grid;gap:14px}
 .hero .side p{margin:0;max-width:32ch}
-/* the portfolio PDF, a download icon after the date; the hit area is larger than the icon */
-.hero .dl{display:inline-grid;place-items:center;width:28px;height:28px;margin:-6px -8px -6px 2px;vertical-align:middle;border-radius:6px;color:var(--ink);transition:background-color .2s}
-.hero .dl svg{width:12px;height:12px}
-@media (hover:hover){.hero .dl:hover{background:var(--hover)}}
-@media (pointer:coarse){.hero .dl{width:44px;height:44px;margin:-14px -16px -14px -8px}}
+/* the five-page portfolio PDF: an underlined TL;DR with a download icon, after the date */
+.hero .dl{display:inline-flex;align-items:center;gap:5px;margin-left:12px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.hero .dl svg{flex:none;width:11px;height:11px;transition:transform .25s var(--ease)}
+@media (hover:hover){.hero .dl:hover svg{transform:translateY(2px)}}
+@media (pointer:coarse){.hero .dl{padding:12px 12px 12px 0;margin:-12px -12px -12px 12px}}
 
 /* ---------- section head ---------- */
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 var(--m) 14px}
