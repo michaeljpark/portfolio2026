@@ -1,16 +1,16 @@
 /* Clink, the problem, drawn: a canvas workspace as a team leaves it, and the same board in Clink. On a gray canvas sticky
-   notes, loose lines of text, big hand-set headings and comment bubbles pile up one by one, overlapping. Then the canvas
-   turns Clink's yellow and each piece finds its place: a heading becomes a section's name, a sticky note a text box in
-   that section (the other notes about it folding in under it), a loose line that text box's line, and the comment
-   bubbles land in the chat as its messages. The run
-   plays forward and then back (a boomerang), so on the way back to the mess the messages are pulled out of the chat.
+   notes, loose text, big hand-set headings and comment pins (an initial in a blue ring) pile up one by one, overlapping.
+   Then the canvas turns Clink's yellow and each piece finds its place: a heading becomes a section's name, a sticky note
+   a text box in that section (the other notes about it folding in under it), a loose line that text box's text, and
+   each pin flies into the chat, opening into its message on the way. The run plays forward and then back (a
+   boomerang), so on the way back to the mess the messages are pulled out of the chat.
    The board is drawn at 1260×420 and scaled to its frame. Clink's pieces (section, text box, chat, avatars) are its own,
    as the showcase film draws them (plak/clink-ui-showcase: showcase.css, film.js, faces.js). render(t) shows second t
    of the forward run; it runs only while in view, and reduced motion shows the board tidy. */
 (() => {
   const fig = document.querySelector('.tidy');
   if (!fig) return;
-  const W = 1260, T = 8.6, GRAY = '#E7E6E2', YELLOW = '#F2D34C';
+  const W = 1260, T = 8.6, GRAY = '#E7E6E2', YELLOW = '#F2D34C', BLUE = '#0D99FF', PIN = 44;
 
   /* ---------- the board: three sections of two text boxes, each box once a sticky note and a loose line ---------- */
   // stk: [colour, x, y, turn] of the sticky note · ln: [x, y, size, turn] of the loose line · at: [x, y, size, turn] of the heading
@@ -23,16 +23,16 @@
       { h: 'Moodboard', p: 'Pick one direction', who: 'leo', tm: '5m', stk: ['#C8DBFF', 318, 36, 6], ln: [402, 186, 13, 0] }] },
     { name: 'Launch', at: [330, 300, 64, -2], boxes: [
       { h: 'Launch plan', p: 'Beta ships Friday.', who: 'jane', tm: 'Just now', stk: ['#E2D0FF', 508, 210, -3], ln: [40, 336, 34, -2] },
-      { h: 'Press kit', p: 'Shots and a one-pager', who: 'mark', tm: '3m', stk: ['#FFD6A6', 868, 222, 5], ln: [1000, 366, 18, 3] }] },
+      { h: 'Press kit', p: 'Product shots, the logo and a short one-pager', who: 'mark', tm: '3m', stk: ['#FFD6A6', 868, 222, 5], ln: [930, 340, 19, 2] }] },
   ];
   // more sticky notes, each about one of the boxes, which fold into it: [box, text, colour, x, y, turn]
   const EXTRA = [[0, 'Ask about onboarding', '#C8DBFF', 24, 24, -7], [1, 'Pricing pages', '#FFE07A', 478, 22, 4], [2, 'Too many steps', '#FFC2B4', 760, 236, -4],
-    [3, 'Warmer colours', '#FFD6A6', 214, 190, 7], [4, 'Friday??', '#BFE8C6', 1110, 262, 8], [5, 'Logo files', '#E2D0FF', 900, 40, -6]];
-  // the comment bubbles, which become the chat's messages: at: [x, y, turn] on the canvas
+    [3, 'Warmer colours', '#FFD6A6', 214, 190, 7], [4, 'Friday??', '#BFE8C6', 1118, 290, 8], [5, 'Logo files', '#E2D0FF', 900, 40, -6]];
+  // the comments, pinned on the canvas as a blue pin with the person's initial, which become the chat's messages: at: [x, y]
   const MSGS = [
-    { who: 'mina', tm: '2:14 PM', p: 'Friday or Monday?', at: [596, 150, -3] },
-    { who: 'leo', tm: '2:16 PM', p: 'Poster v3 is on the board.', at: [188, 262, 2] },
-    { who: 'jane', tm: '2:21 PM', p: 'Interview notes are up.', at: [640, 360, -2] },
+    { who: 'mina', tm: '2:14 PM', p: 'Friday or Monday?', at: [800, 170] },
+    { who: 'leo', tm: '2:16 PM', p: 'Poster v3 is on the board.', at: [296, 248] },
+    { who: 'jane', tm: '2:21 PM', p: 'Interview notes are up.', at: [640, 352] },
   ];
   // the order the pieces land on the canvas: k sticky, x the stickies that fold in, l line, h heading, c comment (by index)
   const ORDER = ['k1', 'x3', 'h1', 'l4', 'k3', 'c1', 'x0', 'l1', 'k4', 'h0', 'x2', 'k0', 'l3', 'c0', 'x5', 'k5', 'l0', 'k2', 'x1', 'h2', 'l2', 'c2', 'x4', 'l5'];
@@ -66,7 +66,8 @@
   const PATH = { chev: '<path d="m6 9 6 6 6-6"/>', folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
     msg: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>', x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', plus: '<path d="M5 12h14"/><path d="M12 5v14"/>', up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>' };
   const I = (n, s, w = 1.6) => `<svg class="td-i" width="${s}" height="${s}" viewBox="0 0 24 24" stroke-width="${w}" aria-hidden="true">${PATH[n]}</svg>`;
-  const msgRow = M => `<div class="td-msg">${AV(M.who)}<div><div class="td-mh"><b>${NAME[M.who]}</b><time>${M.tm}</time></div><p>${M.p}</p></div></div>`;
+  // a chat message: the avatar, then who, when and what (the pin carries its own avatar, so its first cell is left empty)
+  const msgRow = (M, av = AV(M.who)) => `<div class="td-msg">${av}<div class="td-mt"><div class="td-mh"><b>${NAME[M.who]}</b><time>${M.tm}</time></div><p>${M.p}</p></div></div>`;
 
   /* ---------- build: everything absolute on one 1260×420 stage ---------- */
   const st = document.createElement('div');
@@ -81,20 +82,22 @@
     return { el, x, fn: el.querySelector('.td-fn') };
   });
   const chat = add('td-chat', `<div class="td-ci"><div class="td-chh"><span class="td-seg"><span class="on">Chat</span><span>History</span></span><span class="td-cmt">${I('msg', 15)}Comments<i class="td-sw"></i></span><span class="td-x">${I('x', 17, 2)}</span></div>
-    <div class="td-feed">${MSGS.map(msgRow).join('')}</div>
+    <div class="td-feed">${MSGS.map(M => msgRow(M)).join('')}</div>
     <div class="td-comp"><span class="td-ph">Message, or @ to mention people and items</span><span class="td-ab" style="left:12px">${I('plus', 16, 2)}</span><span class="td-ab" style="left:52px">${I('msg', 16)}</span><span class="td-send">${I('up', 16, 2.2)}</span></div></div>`);
   const ci = chat.firstElementChild;
   const boxes = [], extras = [], lines = [], heads = [], cms = [];
   EXTRA.forEach(([b, tx, c, x, y, r]) => extras.push({ el: add('td-bx td-xs', `<div class="td-stk">${tx}</div>`), b, D: [c, x, y, r] }));
   SECS.forEach((S, s) => S.boxes.forEach((B, j) => {
-    const el = add('td-bx', `<div class="td-stk">${B.h}</div><div class="td-face"><div class="td-h">${B.h}</div><div class="td-p"></div><div class="td-by">${AV(B.who)}<span>${NAME[B.who]}</span><time>${B.tm}</time></div></div>`);
+    const el = add('td-bx', `<div class="td-stk">${B.h}</div><div class="td-face"><div class="td-h">${B.h}</div><div class="td-p">${B.p}</div><div class="td-by">${AV(B.who)}<span>${NAME[B.who]}</span><time>${B.tm}</time></div></div>`);
     boxes.push({ el, s, j, D: B.stk, stk: el.firstElementChild, face: el.lastElementChild });
   }));
   boxes.forEach((b, i) => lines.push({ el: add('td-ln', SECS[b.s].boxes[b.j].p), b, D: SECS[b.s].boxes[b.j].ln }));
   SECS.forEach((S, s) => heads.push({ el: add('td-hd', S.name), s, D: S.at }));
+  // a comment: the pin is the person's avatar in a blue ring, and it opens into the message, its text in the same place as the row's
   MSGS.forEach(M => {
-    const el = add('td-cm', `<div class="td-cmb">${AV(M.who)}<div><b>${NAME[M.who]}</b><span>${M.p}</span></div></div>${msgRow(M)}`);
-    cms.push({ el, D: M.at, cmb: el.firstElementChild, row: el.lastElementChild });
+    const el = add('td-pin', `<span class="td-pa"><b>${NAME[M.who][0]}</b>${FACE[M.who]}</span>${msgRow(M, '<i></i>')}`);
+    const pa = el.firstElementChild;
+    cms.push({ el, D: M.at, pa, ini: pa.firstElementChild, face: pa.lastElementChild, mt: el.querySelector('.td-mt') });
   });
   const pieces = { k: boxes, x: extras, l: lines, h: heads, c: cms };
   ORDER.forEach((id, i) => { pieces[id[0]][+id.slice(1)].tAdd = .4 + i * .14; });
@@ -104,14 +107,15 @@
   const off = (el, anc) => { let x = 0, y = 0, e = el; while (e && e !== anc) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
   function measure() {
     Object.assign(chat.style, { left: CX + 'px', top: Y0 + 'px', width: CW + 'px', height: SH + 'px' });
-    boxes.forEach(b => {
+    const top = secs.map(() => Y0 + 52);   // each section's boxes stack down from under its header
+    boxes.forEach((b, i) => {
       const bh = b.face.offsetHeight, p = off(b.face.querySelector('.td-p'), b.el);
-      Object.assign(b, { x1: secs[b.s].x + 12, y1: Y0 + 52 + b.j * (bh + 12), h1: bh });
-      Object.assign(lines[boxes.indexOf(b)], { x1: b.x1 + p.x, y1: b.y1 + p.y });
+      Object.assign(b, { x1: secs[b.s].x + 12, y1: top[b.s], h1: bh }); top[b.s] += bh + 12;
+      Object.assign(lines[i], { x1: b.x1 + p.x, y1: b.y1 + p.y });
     });
     heads.forEach(h => { const o = off(secs[h.s].fn, st); Object.assign(h, { x1: o.x, y1: o.y }); });
     const rows = [...chat.querySelectorAll('.td-feed .td-msg')];
-    cms.forEach((c, m) => { const o = off(rows[m], st); Object.assign(c, { x1: o.x, y1: o.y, w1: o.w, h1: o.h, w0: c.cmb.offsetWidth, h0: c.cmb.offsetHeight }); });
+    cms.forEach((c, m) => { const o = off(rows[m], st), a = off(rows[m].firstElementChild, st); Object.assign(c, { x1: o.x, y1: o.y, w1: o.w, h1: o.h, ax: a.x - o.x, ay: a.y - o.y }); });
   }
 
   /* ---------- render(t): second t of the forward run ---------- */
@@ -158,14 +162,19 @@
     };
     lines.forEach((L, i) => text(L, i, T0 + .25, '#1D1D1B', '#686865'));
     heads.forEach((L, i) => text(L, i * 2, T0 + .1, '#1A1A19', '#1A1A19'));
-    // comment bubbles fly into the chat one after another and become its messages (and are pulled back out on the way back)
+    // comment pins fly into the chat one after another; on the way each opens into its message, the blue ring going white,
+    // the initial turning into the face and the text coming out of it (and on the way back they are pulled out again)
     cms.forEach((c, m) => {
-      const a = P(t, c.tAdd, .4), e = io(P(t, T0 + .95 + m * .2, .85)), D = c.D, w = lerp(c.w0, c.w1, e), h = lerp(c.h0, c.h1, e), r = lerp(18, 0, e);
+      const a = P(t, c.tAdd, .4), e = io(P(t, T0 + .95 + m * .2, .9)), w = lerp(PIN, c.w1, e), h = lerp(PIN, c.h1, e), r = lerp(PIN / 2, 14, e);
       sty(c.el, 'opacity', n3(clamp(a * 4))); sty(c.el, 'width', n2(w) + 'px'); sty(c.el, 'height', n2(h) + 'px');
-      place(c.el, lerp(D[0], c.x1, e), lerp(D[1], c.y1, e) - Math.sin(Math.PI * e) * 36, w, h, lerp(D[2], 0, e), pop(a));
-      sty(c.el, 'borderRadius', `${n2(r)}px ${n2(r)}px ${n2(r)}px ${n2(lerp(4, 0, e))}px`);
-      sty(c.el, 'boxShadow', `0 2px 4px rgba(20,20,18,${n3(.06 * (1 - e))}),0 10px 24px -10px rgba(20,20,18,${n3(.3 * (1 - e))}),0 0 0 1px rgba(20,20,18,${n3(.06 * (1 - e))})`);
-      sty(c.cmb, 'opacity', n3(1 - clamp(e * 2.5))); sty(c.row, 'opacity', n3(clamp(e * 2.2 - 1)));
+      place(c.el, lerp(c.D[0], c.x1, e), lerp(c.D[1], c.y1, e) - Math.sin(Math.PI * e) * 36, w, h, 0, pop(a));
+      sty(c.el, 'borderRadius', `${n2(r)}px ${n2(r)}px ${n2(r)}px ${n2(lerp(4, 14, e))}px`);
+      sty(c.el, 'boxShadow', `inset 0 0 0 2.5px ${mix(BLUE, '#FFFFFF', clamp(e * 1.6))},0 6px 16px -6px rgba(20,20,18,${n3(.35 * (1 - e))})`);
+      const s = lerp(PIN - 10, 36, e);
+      sty(c.pa, 'transform', `translate(${n2(lerp(5, c.ax, e))}px,${n2(lerp(5, c.ay, e))}px)`); sty(c.pa, 'width', n2(s) + 'px'); sty(c.pa, 'height', n2(s) + 'px');
+      const kf = clamp((e - .42) / .16);   // the initial gives way to the face, quickly, so the disc never sits halfway between blue and yellow
+      sty(c.pa, 'backgroundColor', mix(BLUE, YELLOW, kf)); sty(c.ini, 'opacity', n3(1 - kf)); sty(c.face, 'opacity', n3(kf));
+      sty(c.mt, 'opacity', n3(clamp(e * 2.4 - .8)));
     });
   }
 
