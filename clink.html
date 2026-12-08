@@ -252,6 +252,62 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .scatter b{display:inline-flex;align-items:center;height:44px;padding:0 21px;border-radius:999px;background:var(--ink);color:var(--page);font-size:15px;font-weight:600;box-shadow:var(--sh-2)}
 .scatter-cap{margin-top:22px;text-align:center;font-size:14.5px;color:var(--ink-2);max-width:46ch}
 
+/* the problem, drawn (js/tidy.js): a canvas as a team leaves it, then the same board in Clink, a 1260×420 stage scaled to
+   its 3:1 frame. Clink's section, text box, chat and avatars as the showcase film draws them (plak, showcase.css) */
+.tidy{grid-column:2;position:relative;margin:clamp(16px,2vw,24px) 0 0;aspect-ratio:3/1;border-radius:var(--r-panel);overflow:hidden;background:radial-gradient(circle,rgba(21,21,20,.1) 1px,transparent 1.3px) 9px 9px/18px 18px #E7E6E2}
+.td{position:absolute;left:0;top:0;width:1260px;height:420px;transform-origin:0 0;visibility:hidden;font-family:var(--font);font-size:14px;line-height:normal;color:#1A1A19;user-select:none;pointer-events:none}
+.td.on{visibility:visible}
+.td>*{position:absolute;left:0;top:0;transform-origin:0 0}
+.td-i{display:block;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.td-av{display:block;flex:none;width:20px;height:20px;border-radius:50%;overflow:hidden;background:#F2D34C;box-shadow:inset 0 0 0 1px rgba(20,20,18,.1)}
+.td-av svg{width:100%;height:100%}
+.td-sec{border-radius:28px;background:rgba(255,255,255,.5);box-shadow:0 0 0 1px rgba(20,20,18,.08);transform-origin:50% 50%}
+.td-fh{display:flex;align-items:center;gap:6px;height:52px;padding:0 18px 0 10px;white-space:nowrap}
+.td-tg{width:30px;height:30px;flex:none;display:grid;place-items:center;color:#686865}
+.td-ic{display:grid;color:#9C9C98}
+.td-fn,.td-hd{font-size:15px;font-weight:600;letter-spacing:-.01em;padding:2px 4px;white-space:nowrap}
+.td-fn{visibility:hidden}
+.td-fc{margin-left:auto;font-size:12.5px;color:#9C9C98}
+.td-bx,.td-cm{overflow:hidden}
+.td-cm{background:#fff}
+.td-stk{position:absolute;left:14px;top:13px;width:112px;font-size:17px;font-weight:500;line-height:1.28;color:#1D1D1B}
+.td-xs{border-radius:2px;box-shadow:0 1px 2px rgba(20,20,18,.1),0 6px 14px -6px rgba(20,20,18,.22)}
+.td-xs .td-stk{left:13px;top:12px;width:100px;font-size:15.5px}
+.td-face{position:absolute;left:0;top:0;width:254px;padding:22px}
+.td-h{font-size:21px;font-weight:600;letter-spacing:-.022em;line-height:1.18;margin-bottom:8px;white-space:nowrap}
+.td-p{min-height:1.55em;font-size:15px;line-height:1.55;margin-bottom:3px}
+.td-by{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:12px;color:#9C9C98;white-space:nowrap}
+.td-by time{margin-left:auto;font-size:11.5px}
+.td-ln{font-size:15px;line-height:1.55;white-space:nowrap}
+.td-chat{overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(20,20,18,.06),0 28px 56px -18px rgba(20,20,18,.28),0 0 0 1px rgba(20,20,18,.08)}
+.td-ci{position:absolute;right:0;top:0;width:342px;height:372px}
+.td-chh{display:flex;align-items:center;gap:10px;height:58px;padding:0 12px;border-bottom:1px solid rgba(20,20,18,.08)}
+.td-seg{display:inline-flex;gap:2px;padding:3px;border-radius:14px;background:#F2F2F0;font-size:13.5px;font-weight:500;color:#9C9C98}
+.td-seg span{display:inline-flex;align-items:center;height:30px;padding:0 15px;border-radius:11px;white-space:nowrap}
+.td-seg .on{background:#fff;color:#1A1A19;box-shadow:0 1px 2px rgba(20,20,18,.04),0 0 0 1px rgba(20,20,18,.08)}
+.td-cmt{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:12.5px;font-weight:500;color:#686865;white-space:nowrap}
+.td-sw{position:relative;width:28px;height:17px;border-radius:9px;background:#1FB863}
+.td-sw::after{content:"";position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.td-x{display:grid;place-items:center;width:28px;height:28px;color:#686865}
+.td-feed{padding-top:6px}
+.td-feed .td-msg{visibility:hidden}
+.td-msg{display:grid;grid-template-columns:36px 1fr;gap:11px;width:342px;padding:9px 16px}
+.td-msg .td-av{width:36px;height:36px}
+.td-mh{display:flex;align-items:baseline;gap:8px}
+.td-mh b{font-size:14px;font-weight:600}
+.td-mh time{margin-left:auto;font-size:11.5px;color:#9C9C98}
+.td-msg p{margin-top:2px;font-size:14px;line-height:1.5;white-space:nowrap}
+.td-cm>.td-msg{position:absolute;left:0;top:0}
+.td-comp{position:absolute;left:12px;right:12px;bottom:12px;height:98px;padding:14px 14px 0;border-radius:20px;box-shadow:0 0 0 1px rgba(20,20,18,.12);font-size:14px;line-height:22px;white-space:nowrap;overflow:hidden}
+.td-ph{color:#9C9C98;font-style:italic}
+.td-ab,.td-send{position:absolute;bottom:10px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.td-ab{box-shadow:0 0 0 1px rgba(20,20,18,.12);color:#686865}
+.td-send{right:10px;background:#E8E8E5;color:#9C9C98}
+.td-cmb{position:absolute;left:0;top:0;display:flex;align-items:center;gap:9px;padding:7px 16px 7px 7px;white-space:nowrap}
+.td-cmb .td-av{width:30px;height:30px}
+.td-cmb b{display:block;font-size:12.5px;font-weight:600;line-height:1.3}
+.td-cmb span{display:block;font-size:13.5px;line-height:1.35;color:#3A3A38}
+
 /* discovery: before and after */
 .shift{list-style:none;display:grid;gap:12px}
 .shift li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px;align-items:start;padding:22px;border-radius:12px;background:var(--canvas)}
@@ -393,7 +449,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .hero-r{padding-bottom:0}
   .hero .lede{max-width:56ch}
   .sec-head{grid-template-columns:minmax(0,1fr)}
-  .sec-head .h2,.sec-head .lede,.glance-shot{grid-column:1}
+  .sec-head .h2,.sec-head .lede,.glance-shot,.tidy{grid-column:1}
   .block{grid-template-columns:minmax(0,1fr)}
   .block>.subhead{grid-column:1;grid-row:auto;position:static;margin-bottom:26px}
   .block>*:not(.subhead){grid-column:1}
@@ -425,7 +481,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .sec-head{margin-bottom:48px;row-gap:18px}
   .block+.block{margin-top:64px}
   .actions .btn-ink{flex:1 1 100%}
-  .stage,.glance-shot img,.im-ph img{border-radius:12px}
+  .stage,.glance-shot img,.im-ph img,.tidy{border-radius:12px}
   .stage-in{padding:8px 8px 6px}
   .stage video{border-radius:4px}
   /* on a phone the rail keeps all seven moments in one row as plain segments; the moment's name sits below it */
@@ -708,6 +764,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
     <div class="sec-head reveal">
       <h2 class="h2" id="pbTitle">Canvas workspaces hold the work, and lose the people in it.</h2>
       <p class="lede">I led the problem definition. Looking at the canvas workspaces teams already use, the same three problems kept coming up, and none of them was about storing things. They were about finding your way.</p>
+      <figure class="tidy" role="img" aria-label="On a gray canvas, sticky notes, loose text, headings and comment bubbles pile up and overlap. Then the canvas turns yellow and they tidy into Clink: the headings become sections, the notes and lines become text boxes, and the comments land in the chat."></figure>
     </div>
     <div class="block reveal">
       <div class="subhead"><h3>What I found</h3><p>Three problems with canvas workspaces</p></div>
@@ -1644,5 +1701,6 @@ const clamp01 = x => Math.min(1, Math.max(0, x));
 })();
 </script>
 <script src="js/clip.js?v=c9661b7e" defer></script>
+<script src="js/tidy.js?v=bbf5107c" defer></script>
 </body>
 </html>
