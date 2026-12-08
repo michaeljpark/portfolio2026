@@ -8,7 +8,8 @@
               capitalised, unless the first word is cased already, like iOS)
    poster   : 4:3 thumbnail image (path relative to index.html)
    art      : optional HTML used instead of a poster (see SHERWAY_ART)
-   video    : optional mp4, plays when the card is opened
+   video    : optional 16:9 mp4, a short muted loop: plays on hover, the card opening
+              from 4:3 to 16:9 while it does, and while the card is open
    problem  : Problem definition row
    kpi      : exactly three { v: value, l: label }; \n in a label starts a new line
    tldr     : TL;DR row
@@ -29,7 +30,7 @@ const PROJECTS = [
   {
     title: "Clink", pitch: "Dynamic workspace for small teams", year: "2026",
     category: "Full-stack web app, incubating",
-    video: "assets/video/clink.mp4", poster: "assets/images/clink.webp",
+    video: "assets/video/card-clink.mp4", poster: "assets/images/clink.webp",
     problem: "A small team's context is scattered across its tools, and information that can't be reached when it's needed is effectively lost.",
     kpi: [{ v: "3", l: "Team members" }, { v: "30+", l: "User feedback\n(from the feedback loop)" }, { v: "20+", l: "Active users, closed beta" }],
     tldr: "A shared canvas where a small team plans, makes and reviews its work on one board.",
@@ -38,7 +39,7 @@ const PROJECTS = [
   {
     title: "OnGen Radio", pitch: "Personalized, curated radio experience driven by AI", year: "2026",
     category: "Thesis project, AI radio",
-    video: "assets/video/ongen-radio.mp4", poster: "assets/images/ongen-radio.webp",
+    video: "assets/video/card-ongen.mp4", poster: "assets/images/ongen-radio.webp",
     problem: "What shapes a person's day is spread across many apps and feeds, and radio, the one medium that works hands-free, still plays the same broadcast to everyone.",
     kpi: [{ v: "147", l: "Field pilot users, 408 sessions" }, { v: "35.6s", l: "Median interaction time" }, { v: "73", l: "SUS score, Pilot 1 (n=17)" }],
     tldr: "An AI radio that plays short shows about a person's own day between their music.",
@@ -47,7 +48,7 @@ const PROJECTS = [
   {
     title: "Finboard", pitch: "Widget-first banking for early-career adults", year: "2026",
     category: "Case study, iOS banking app",
-    video: "assets/video/finboard.mp4", poster: "assets/images/finboard.webp",
+    video: "assets/video/card-finboard.mp4", poster: "assets/images/finboard.webp",
     problem: "Early-career adults can't read their own spending. Bank apps already collect the data, but keep it behind a login, so it never becomes self-understanding.",
     kpi: [{ v: "8", l: "Screens audited, WCAG 2.2 AA" }, { v: "224", l: "Text layers measured for contrast" }, { v: "105", l: "Below 4.5:1 before the redesign" }],
     tldr: "An iOS banking app that shows spending in widgets, readable without opening the app.",
@@ -56,7 +57,7 @@ const PROJECTS = [
   {
     title: "TokenTrust", pitch: "AI transparency and user data governance", year: "2026",
     category: "Service design, team lead",
-    video: "assets/video/tokentrust.mp4", poster: "assets/images/tokentrust.webp",
+    video: "assets/video/card-tokentrust.mp4", poster: "assets/images/tokentrust.webp",
     problem: "People have no way to see what their data is worth, where it goes, or who profits from it, and no law requires that its value be returned to them.",
     kpi: [{ v: "81%", l: "Saw a pricing problem in AI (n=28)" }, { v: "86%", l: "Idea acceptance, via Google Form" }, { v: "6", l: "Audit axes across 3 AI services" }],
     tldr: "A platform that puts a value on the data people give AI and pays it back in tokens.",

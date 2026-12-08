@@ -44,10 +44,12 @@ const works = [...track.querySelectorAll('.work')];
 const padPx = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
 const gapPx = () => parseFloat(getComputedStyle(track).columnGap) || 12;
 const wait = ms => new Promise(r => setTimeout(r, reduce.matches ? 0 : ms));
+/* A card's place in the row, worked out from the 4:3 width rather than measured,
+   so a card opened to 16:9 on hover (or still closing) never shifts the steps. */
+const left = j => j * (cw + gapPx());
 
 function maxOffset() {
-  const last = works[works.length - 1];
-  return Math.max(0, last.offsetLeft + last.offsetWidth + padPx() - strip.clientWidth);
+  return Math.max(0, left(works.length - 1) + cw + padPx() * 2 - strip.clientWidth);
 }
 function setOffset(x, animate = true) {
   offset = x;
@@ -74,7 +76,7 @@ function goTo(j) {
   if (cur > -1) { if (j !== cur) openCard(j); return; }
   if (mq.matches) return;
   aim = j;
-  setOffset(Math.min(maxOffset(), Math.max(0, works[j].offsetLeft - padPx())));
+  setOffset(Math.min(maxOffset(), Math.max(0, left(j))));
 }
 const stepBtns = [['prev', -1], ['next', 1], ['gPrev', -1], ['gNext', 1]].map(([id, d]) => {
   const b = $(id);
@@ -85,7 +87,7 @@ function updateChev() {
   const open = cur > -1;
   stepBtns.forEach(([b, d]) => { b.disabled = !open && (d < 0 ? offset <= 1 : offset >= maxOffset() - 1); });
   const pad = padPx();
-  const inView = j => { const l = works[j].offsetLeft - offset; return l >= pad - 1 && l + works[j].offsetWidth <= strip.clientWidth - pad + 1; };
+  const inView = j => { const l = pad + left(j) - offset; return l >= pad - 1 && l + cw <= strip.clientWidth - pad + 1; };
   const first = Math.min(PROJECTS.length - 1, Math.max(0, Math.ceil((offset - 1) / (cw + gapPx()))));
   const at = open ? cur : aim > -1 && inView(aim) ? aim : first;
   dots.forEach((d, j) => {
@@ -102,13 +104,14 @@ function placePanel() {
 }
 function layout() {
   placePanel();
+  clips.forEach(syncClip);
   if (mq.matches) { offset = 0; push(-1); return; }
   const W = stage.clientWidth, pad = padPx(), gap = gapPx();
   const h = Math.round(Math.max(220, Math.min(460, (W - pad * 2 - gap) / (4 / 3 + 16 / 9))));
   stage.style.setProperty('--h', h + 'px');
   if ($('play')) $('play').style.setProperty('--h', h + 'px');
-  cw = Math.round(h * 4 / 3);
-  if (cur > -1) setOffset(works[cur].offsetLeft - pad, false);
+  cw = h * 4 / 3;
+  if (cur > -1) setOffset(left(cur), false);
   else setOffset(Math.min(offset, maxOffset()), false);
   push(cur);
 }
@@ -143,11 +146,12 @@ function fill(i) {
   $('mYear').textContent = p.year;
   $('mPitch').textContent = p.pitch;
 }
-/* Card video. Nothing is fetched until the first hover or open. A mouse
-   hover previews the clip; leaving pauses it and fades back to the poster,
-   and the next hover resumes from the same frame. While the card is open the
-   clip keeps playing (or starts, if it was paused). Off screen or in a
-   hidden tab it pauses, and picks up again when it is back. */
+/* Card video, a short 16:9 loop, muted. Nothing is fetched until the first
+   hover or open. On a mouse hover the clip replaces the poster the moment its
+   frames move, and the card opens from 4:3 to 16:9 while it plays. Leaving
+   pauses it and closes the card, and only once the card is back at 4:3 does
+   the poster return, the clip rewound so the next hover starts it over. An
+   open card plays its clip at 4:3. Off screen or in a hidden tab it pauses. */
 const hoverMQ = matchMedia('(hover: hover) and (pointer: fine)');
 const saveData = !!(navigator.connection && navigator.connection.saveData);
 const clips = [];
@@ -157,26 +161,42 @@ function clipWants(c) {
   return c.active || (c.hover && hoverMQ.matches && !saveData && !reduce.matches);
 }
 function syncClip(c) {
-  const v = c.v;
-  if (clipWants(c)) {
+  const { w, v } = c, want = clipWants(c);
+  if (want) {
+    clearTimeout(c.t);
+    c.t = 0;
     if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; }
     /* A pause() before this resolves rejects it with AbortError, which is expected. */
     if (v.paused) v.play().catch(() => {});
-  } else {
-    c.w.classList.remove('is-playing');
-    if (!v.paused) v.pause();
-  }
+  } else if (!v.paused) v.pause();
+  const showing = w.classList.contains('is-playing');
+  const wasWide = w.classList.contains('is-wide');
+  /* only a hovered card in the closed strip opens, and only while its clip shows */
+  w.classList.toggle('is-wide', want && showing && c.hover && !c.active && cur < 0 && !mq.matches);
+  if (want || !showing || c.t) return;
+  const poster = () => {
+    c.t = 0;
+    if (clipWants(c)) return;
+    w.classList.remove('is-playing');
+    if (v.currentTime) v.currentTime = 0;
+  };
+  if (wasWide) c.t = setTimeout(poster, reduce.matches ? 0 : DUR);
+  else poster();
 }
 works.forEach(w => {
   const v = w.querySelector('video');
   if (!v) return;
-  const c = { w, v, hover: false, active: false, inView: true };
+  const c = { w, v, hover: false, active: false, inView: true, t: 0 };
   w._clip = c;
   clips.push(c);
   w.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { c.hover = true; syncClip(c); } });
   w.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { c.hover = false; syncClip(c); } });
   /* Show the video only once frames are actually moving, so a slow first load keeps the poster. */
-  v.addEventListener('playing', () => { if (clipWants(c)) w.classList.add('is-playing'); else v.pause(); });
+  v.addEventListener('playing', () => {
+    if (!clipWants(c)) { v.pause(); return; }
+    w.classList.add('is-playing');
+    syncClip(c);
+  });
 });
 if (clips.length) {
   if ('IntersectionObserver' in window) {
@@ -223,7 +243,7 @@ async function openCard(i) {
   busy = true;
   if (mq.matches) { await openMobile(i); busy = false; return; }
   const wasOpen = cur > -1;
-  const target = works[i].offsetLeft - padPx();
+  const target = left(i);
   cur = i;
   mark();
   updateChev();

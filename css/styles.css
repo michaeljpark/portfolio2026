@@ -94,22 +94,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   display:flex;gap:var(--gap);padding-left:var(--m);width:max-content;
   transition:transform var(--dur) var(--ease);will-change:transform;
 }
-.work{flex:none;width:var(--cw);text-align:left;display:block;transition:transform var(--dur) var(--ease)}
+.work{flex:none;width:var(--cw);text-align:left;display:block;transition:transform var(--dur) var(--ease),width var(--dur) var(--ease)}
 .work.is-pushed{transform:translateX(calc(var(--pw) + var(--gap) + var(--m)))}
 .work.is-pulled{transform:translateX(calc(-1 * var(--m) - var(--gap)))}
-.frame{position:relative;width:var(--cw);height:var(--h);background:var(--frame);overflow:hidden;transition:background-color .35s}
+/* while its clip plays on hover, a card opens from 4:3 to the clip's 16:9 at the same height:
+   the crop grows, the picture does not scale. A row is one 4:3 and one 16:9 wide, so either
+   card in full view opens without leaving the column. */
+.work.is-wide{width:var(--pw)}
+.frame{position:relative;width:100%;height:var(--h);background:var(--frame);overflow:hidden;transition:background-color .35s}
 .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;color:#fff;container-type:inline-size}
 .frame .art-mark{position:static;inset:auto;width:30cqw;height:auto;object-fit:contain;display:block}
 .art-title{font-family:"Figtree","Proxima Nova",var(--sans);font-size:max(11px,2.6cqw);font-weight:400;letter-spacing:0;line-height:1}
-.frame video{opacity:0;transition:opacity .4s}
-/* Mobile Safari snaps a video layer to whole device pixels, so on a frame with a
+/* The clip replaces the poster outright, with no fade, the moment its frames move,
+   and the poster returns only once the frame is back at 4:3 (js/main.js).
+   Mobile Safari snaps a video layer to whole device pixels, so on a frame with a
    fractional height (339 x 254.25 on a 375px phone) a hairline of the poster showed
-   along the right and bottom edges. The clip now runs 1px past every edge, clipped
-   by the frame, and once it has faded in the poster is taken out from under it.
-   The poster comes back at once when the clip stops, before the clip fades out. */
-.frame video{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
-.work.is-playing .frame img{visibility:hidden;transition:visibility 0s .4s}
+   along the right and bottom edges. The clip runs 1px past every edge, clipped by
+   the frame, and the poster is taken out from under it while the clip shows. */
+.frame video{opacity:0;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
+.work.is-playing .frame img{visibility:hidden}
 .tags{position:absolute;right:10px;bottom:10px;left:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;pointer-events:none}
 .tag{
   padding:6px 11px 6px;border-radius:999px;
@@ -424,7 +428,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     flex-direction:column;width:auto;gap:0;
     padding:0 var(--m);transform:none!important;transition:none;
   }
-  .work{width:100%;padding-bottom:28px}
+  .work,.work.is-wide{width:100%;padding-bottom:28px}
   .work.is-pushed,.work.is-pulled{transform:none}
   .frame{width:100%;height:auto;aspect-ratio:4 / 3}
   .work.is-active{padding-bottom:0}
