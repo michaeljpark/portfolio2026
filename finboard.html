@@ -164,12 +164,6 @@ main{overflow-x:clip}
 .sec-head .lede{grid-column:2;max-width:62ch}
 .glance-shot{grid-column:2;margin:16px 0 0}
 .glance-shot img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:var(--r-panel);background:var(--surface)}
-/* the receipt shot: its still is the clip's first frame, so the clip takes over in place and the
-   bank widget turns into finboard; the still is hidden under it, so no edge of it shows through */
-.morph{position:relative}
-.morph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:var(--r-panel);visibility:hidden}
-.morph.is-playing video{visibility:visible}
-.morph.is-playing img{visibility:hidden}
 .block{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:var(--col)}
 .block+.block{margin-top:clamp(64px,6.5vw,92px)}
 .block>.subhead{grid-column:1;grid-row:1/span 12;align-self:start;position:sticky;top:96px}
@@ -652,7 +646,7 @@ main{overflow-x:clip}
   .panel{border-radius:12px;padding:20px}
   .demo{padding:8px}
   .demo .fs,.demo .mini,.tour-stage{border-radius:4px}
-  .im-ph i,.im-ph img,.glance-shot img,.morph video{border-radius:12px}
+  .im-ph i,.im-ph img,.glance-shot img{border-radius:12px}
   /* on a phone the rail keeps all seven moments in one row as plain segments; the moment's name sits below it */
   .rail{gap:4px;padding:2px 12px 0}
   .rail button{align-items:center;padding:14px 0 13px;font-size:0;line-height:1}
@@ -1013,7 +1007,7 @@ main{overflow-x:clip}
     <div class="sec-head reveal">
       <h2 class="h2" id="pbTitle">Your receipt is not visible.</h2>
       <p class="lede">Canadian bank apps already ship personal-finance tools, but they sit deep inside the app and go unused, and no major bank surfaces spending across institutions. I framed the problem around access rather than features: how do you put a person's own financial picture in front of them, at the moment and place they would actually glance at it?</p>
-      <figure class="glance-shot morph"><img src="assets/images/finboard-before.webp" width="2016" height="672" loading="lazy" decoding="async" alt="An iPhone shows a bank app’s Investing widget: a $48,213.57 balance and the day’s chart, the kind of number a bank puts in front of people today. It then turns into finboard on lime: You spent $57 today and stayed $43 under your daily…"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-src="assets/video/finboard-morph.mp4"></video></figure>
+      <figure class="glance-shot"><img src="assets/images/finboard-before.webp" width="2016" height="672" loading="lazy" decoding="async" alt="An iPhone shows a bank app’s Investing widget: a $48,213.57 balance and the day’s chart, the kind of number a bank puts in front of people today"></figure>
     </div>
     <div class="block">
       <div class="subhead reveal"><h3>Reach the number</h3><p>Today's routine, and the one that replaces it</p></div>
@@ -3124,32 +3118,6 @@ document.querySelectorAll('.pg-tour').forEach(root => {
   document.querySelectorAll('.stagger').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-})();
-
-/* The receipt shot. Once it has sat well in view for a moment, the clip plays once from the
-   still and rests on finboard; scrolled fully away it rewinds to the still for the next pass.
-   Nothing is fetched before that, and reduced motion or Save-Data keep the still. */
-(() => {
-  const fig = document.querySelector('.morph'), v = fig && fig.querySelector('video');
-  if (!v || REDUCED || !('IntersectionObserver' in window) || (navigator.connection && navigator.connection.saveData)) return;
-  let near = false, dwell = 0;
-  const go = () => {
-    if (!near || document.hidden || v.ended) return;
-    if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; }
-    if (v.paused) v.play().catch(() => {});
-  };
-  v.addEventListener('playing', () => fig.classList.add('is-playing'));
-  new IntersectionObserver(([e]) => {
-    clearTimeout(dwell);
-    near = e.intersectionRatio >= .6;
-    if (near) dwell = setTimeout(go, 500);
-    else if (!e.isIntersecting) {
-      v.pause();
-      fig.classList.remove('is-playing');
-      if (v.currentTime) v.currentTime = 0;
-    }
-  }, { threshold: [0, .6] }).observe(fig);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) v.pause(); else go(); });
 })();
 
 /* start the stages once the fonts are in, so the read-out measures true */
