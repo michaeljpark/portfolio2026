@@ -452,6 +452,11 @@ main{overflow-x:clip}
 /* on a phone the frame narrows to 2:1 and holds on the screen at the right of the hall */
 .im-ph i,.im-ph img{display:block;width:100%;height:calc((100cqw - var(--gap)) / 3);border-radius:var(--r-panel);background:var(--brand);object-fit:cover;object-position:75% 50%}
 @media (max-width:640px){.im-ph i,.im-ph img{height:auto;aspect-ratio:2/1}}
+/* a clip on an image (js/clip.js): it replaces the image outright while it plays, and the frame opens to the clip's 16:9 */
+.clip{position:relative;overflow:hidden;transition:height .7s cubic-bezier(.7,0,.2,1)}
+.clip>video{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;visibility:hidden}
+.clip.is-playing>video{visibility:visible}
+.clip.is-playing>img{visibility:hidden}
 /* what people said sits on the page itself, in the page's own ink */
 .im-q{margin:clamp(32px,3.4vw,48px) 0 0}
 .im-q p{font-size:clamp(19px,1.6vw,22px);line-height:1.38;font-weight:500;letter-spacing:-.018em;max-width:40ch}
@@ -1007,7 +1012,7 @@ main{overflow-x:clip}
     <div class="sec-head reveal">
       <h2 class="h2" id="pbTitle">Your receipt is not visible.</h2>
       <p class="lede">Canadian bank apps already ship personal-finance tools, but they sit deep inside the app and go unused, and no major bank surfaces spending across institutions. I framed the problem around access rather than features: how do you put a person's own financial picture in front of them, at the moment and place they would actually glance at it?</p>
-      <figure class="glance-shot"><img src="assets/images/finboard-before.webp" width="2016" height="672" loading="lazy" decoding="async" alt="An iPhone shows a bank app’s Investing widget: a $48,213.57 balance and the day’s chart, the kind of number a bank puts in front of people today"></figure>
+      <figure class="glance-shot"><img src="assets/images/finboard-before.webp" data-clip="assets/video/finboard-before.mp4" width="2016" height="672" loading="lazy" decoding="async" alt="An iPhone shows a bank app’s Investing widget: a $48,213.57 balance and the day’s chart, the kind of number a bank puts in front of people today"></figure>
     </div>
     <div class="block">
       <div class="subhead reveal"><h3>Reach the number</h3><p>Today's routine, and the one that replaces it</p></div>
@@ -1426,7 +1431,7 @@ main{overflow-x:clip}
     <div class="block reveal">
       <div class="subhead"><h3>From inside a bank</h3><p>An interview, November 17, 2026</p></div>
       <div>
-        <figure class="im-ph"><img src="assets/images/finboard-hall.webp" width="1800" height="600" loading="lazy" decoding="async" alt="A finboard title slide, “Your banking, before the app”, fills a large screen above a stage in a dark auditorium"></figure>
+        <figure class="im-ph"><img src="assets/images/finboard-hall.webp" data-clip="assets/video/finboard-hall.mp4" width="1800" height="600" loading="lazy" decoding="async" alt="A finboard title slide, “Your banking, before the app”, fills a large screen above a stage in a dark auditorium"></figure>
         <figure class="im-q">
           <blockquote><p>Concepts like this, around access to account information, are on banks’ radar. For security reasons, none of them is in development yet.</p></blockquote>
           <figcaption>Former TD engineer, security department · Interview, November 17, 2026</figcaption>
@@ -3236,5 +3241,6 @@ document.querySelectorAll('.pg-tour').forEach(root => {
   });
 })();
 </script>
+<script src="js/clip.js?v=c9661b7e" defer></script>
 </body>
 </html>

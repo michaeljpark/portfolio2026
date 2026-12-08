@@ -220,6 +220,11 @@ main{overflow-x:clip}
 .im-ph{container-type:inline-size;margin:0}
 .im-ph i,.im-ph img{display:block;width:100%;height:calc((100cqw - var(--gap)) / 3);border-radius:var(--r-panel);background:var(--brand);object-fit:cover;object-position:50% 50%}
 @media (max-width:640px){.im-ph i,.im-ph img{height:auto;aspect-ratio:2/1}}
+/* a clip on an image (js/clip.js): it replaces the image outright while it plays, and the frame opens to the clip's 16:9 */
+.clip{position:relative;overflow:hidden;transition:height .7s cubic-bezier(.7,0,.2,1)}
+.clip>video{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;visibility:hidden}
+.clip.is-playing>video{visibility:visible}
+.clip.is-playing>img{visibility:hidden}
 /* what people said sits on the page itself, in the page's own ink */
 .im-qs{margin-top:clamp(32px,3.4vw,48px)}
 .im-q{margin:0}
@@ -1106,7 +1111,7 @@ html[data-theme="dark"] figure.diagram svg{filter:invert(1) hue-rotate(180deg)}
     <div class="sec-head nofig reveal">
       <div class="sh-text"><h2 class="h2" id="tldrTitle">Privacy law protects your data. Nothing pays you for it.</h2></div>
       <p class="lede">People give AI their thinking every day. They can't see what it's worth, where it goes, or who profits from it. TokenTrust treats that as a measurement problem, and builds the measurement that was missing.</p>
-      <figure class="glance-shot"><img src="assets/images/tokentrust-poster.webp" srcset="assets/images/tokentrust-poster-1440.webp 1440w, assets/images/tokentrust-poster.webp 2400w" sizes="(max-width:1080px) calc(100vw - 40px), 900px" width="2400" height="800" loading="lazy" decoding="async" alt="A TokenTrust poster on a stone wall above a blue bench: the wordmark beside the line “AI usage, made visible.”"></figure>
+      <figure class="glance-shot"><img src="assets/images/tokentrust-poster.webp" data-clip="assets/video/tokentrust-poster.mp4" srcset="assets/images/tokentrust-poster-1440.webp 1440w, assets/images/tokentrust-poster.webp 2400w" sizes="(max-width:1080px) calc(100vw - 40px), 900px" width="2400" height="800" loading="lazy" decoding="async" alt="A TokenTrust poster on a stone wall above a blue bench: the wordmark beside the line “AI usage, made visible.”"></figure>
     </div>
     <div class="pitch offset reveal stagger">
       <div class="card"><span class="k">Problem</span><p>People have no idea what their data is worth, can't see where it goes, and have no say in who profits from it.</p></div>
@@ -2331,5 +2336,6 @@ document.querySelectorAll('.pg-tour').forEach(function (root) {
   swSeries(it, prev, next, { move: it });
 });
 </script>
+<script src="js/clip.js?v=c9661b7e" defer></script>
 </body>
 </html>

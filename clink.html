@@ -193,6 +193,11 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .im-ph{container-type:inline-size;margin:0}
 .im-ph img{display:block;width:100%;height:calc((100cqw - 12px) / 3);border-radius:var(--r-panel);background:var(--yellow);object-fit:cover;object-position:50% 50%}
 @media (max-width:640px){.im-ph img{height:auto;aspect-ratio:2/1}}
+/* a clip on an image (js/clip.js): it replaces the image outright while it plays, and the frame opens to the clip's 16:9 */
+.clip{position:relative;overflow:hidden;transition:height .7s cubic-bezier(.7,0,.2,1)}
+.clip>video{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;visibility:hidden}
+.clip.is-playing>video{visibility:visible}
+.clip.is-playing>img{visibility:hidden}
 /* what people said sits on the page itself, in the page's own ink */
 .im-qs{margin-top:clamp(32px,3.4vw,48px);gap:28px var(--gap)}
 .im-q{margin:0}
@@ -653,7 +658,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
     <div class="sec-head reveal">
       <h2 class="h2" id="glanceTitle">A canvas can hold everything. <span class="soft">Finding your way in it is the hard part.</span></h2>
       <p class="lede">Canvas workspaces put a team's whole project on one surface, and then the surface gets in the way: it is hard to start with, the conversation about the work is hard to follow, and once the project grows nobody can find where anything is. Clink is built around finding the way.</p>
-      <figure class="glance-shot"><img src="assets/images/clink-mockup.webp" srcset="assets/images/clink-mockup-1440.webp 1440w, assets/images/clink-mockup.webp 2400w" sizes="(max-width:1080px) calc(100vw - 40px), 900px" width="2400" height="1200" loading="lazy" decoding="async" alt="Two people in silhouette stand inside a phone's screen, gesturing at a Clink board of notes, tables and docks, against a yellow backdrop"></figure>
+      <figure class="glance-shot"><img src="assets/images/clink-mockup.webp" data-clip="assets/video/clink-mockup.mp4" srcset="assets/images/clink-mockup-1440.webp 1440w, assets/images/clink-mockup.webp 2400w" sizes="(max-width:1080px) calc(100vw - 40px), 900px" width="2400" height="1200" loading="lazy" decoding="async" alt="Two people in silhouette stand inside a phone's screen, gesturing at a Clink board of notes, tables and docks, against a yellow backdrop"></figure>
     </div>
     <div class="pitch offset reveal stagger">
       <div><span class="k">Problem</span><p>Existing canvas workspaces are not intuitive, make communication hard to track, and make it hard to find what is where.</p></div>
@@ -941,7 +946,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
     <div class="block reveal">
       <div class="subhead"><h3>What testers said</h3><p>The closed beta, November 2026</p></div>
       <div>
-        <figure class="im-ph"><img src="assets/images/clink-impact.webp" width="1800" height="600" loading="lazy" decoding="async" alt="On a yellow backdrop, three people carry oversized cards onto a giant phone showing a Clink board"></figure>
+        <figure class="im-ph"><img src="assets/images/clink-impact.webp" data-clip="assets/video/clink-impact.mp4" width="1800" height="600" loading="lazy" decoding="async" alt="On a yellow backdrop, three people carry oversized cards onto a giant phone showing a Clink board"></figure>
         <div class="grid-2 im-qs">
           <figure class="im-q"><p>No edges, and docks: the whole project fits on one board, and any part of it is one press away. That is what a tester liked most.</p><figcaption>Closed-beta tester · feedback board, November 23, 2026</figcaption></figure>
           <figure class="im-q"><p>Figuring out where everything is was the first pain an engineer outside school named, the exact problem Clink is built to solve.</p><figcaption>Engineering tester (ECE) · in conversation, December 3, 2026</figcaption></figure>
@@ -1638,5 +1643,6 @@ const clamp01 = x => Math.min(1, Math.max(0, x));
   if (r) swSeries(r, document.getElementById('ideaPrev'), document.getElementById('ideaNext'), { move: [].slice.call(r.children) });
 })();
 </script>
+<script src="js/clip.js?v=c9661b7e" defer></script>
 </body>
 </html>
