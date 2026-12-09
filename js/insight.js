@@ -5,12 +5,13 @@
    section's cards go out into it, each becoming a heading with its text. It plays forward and back, so on the way back
    the work goes home again ("Bring work in from where it lives, and send it back", as the card itself says).
    The panel, the App Connector, the section and the cards are the product's own (plak: 21-addmenu.js and board.css's
-   .ddock and .am-ghost, 29-figma.js's picker and its marks). Each is drawn at 640×400 and scaled to its panel; it runs
-   only while in view and on show in the series, and reduced motion shows its end. */
+   .ddock and .am-ghost, 29-figma.js's picker and its marks). Each is drawn at 1200×400 (3:1) and scaled to its panel;
+   in a panel under 720 wide (a phone) it is laid out again at 640×400, so Clink's type stays readable. It runs only
+   while in view and on show in the series, and reduced motion shows its end. */
 (() => {
   const figs = [...document.querySelectorAll('.ia[data-ia]')];
   if (!figs.length) return;
-  const W = 640;
+  const NARROW = 720;   // a panel narrower than this gets the 640×400 layout
 
   /* ---------- shared ---------- */
   const PATH = { box: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 9V7.5h8V9"/><path d="M12 7.5v9"/><path d="M10.25 16.5h3.5"/>',
@@ -32,8 +33,8 @@
   const sty = (el, p, v) => { const c = el._ia || (el._ia = {}); if (c[p] !== v) { c[p] = v; el.style[p] = v; } };
   const place = (el, x, y, w, h, r, s) => sty(el, 'transform', `translate(${n2(x + w / 2)}px,${n2(y + h / 2)}px) rotate(${n2(r)}deg) scale(${n3(s)}) translate(${n2(-w / 2)}px,${n2(-h / 2)}px)`);
   const off = (el, anc) => { let x = 0, y = 0, e = el; while (e && e !== anc) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
-  const stage = fig => {
-    const st = document.createElement('div'); st.className = 'ia-st'; fig.append(st);
+  const stage = (fig, wide) => {
+    const st = document.createElement('div'); st.className = 'ia-st' + (wide ? ' wide' : ''); fig.append(st);
     const add = (cls, html) => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; st.append(e); return e; };
     return { st, add };
   };
@@ -41,11 +42,13 @@
   const CARD = a => `0 1px 2px rgba(20,20,18,.04),0 0 0 1px rgba(20,20,18,.08),0 2px 6px rgba(20,20,18,${n3(.06 * a)}),0 28px 56px -18px rgba(20,20,18,${n3(.28 * a)})`;
 
   /* ---------- drag: five text boxes, three dragged out of the panel and two added with a press ---------- */
-  function drag(fig) {
-    const { st, add } = stage(fig);
-    const BW = 164, STEP = 1.45, T = 10.6, TL = 52;   // a box 164 wide; an add every 1.45 s; each add is a fifth of the track
-    const ADDS = [['d', 'Brief', 'Due Friday', 36, 110], ['b', 'References', 'Three links', 238, 110], ['d', 'Interviews', 'Notes from Tuesday', 440, 110],
-      ['b', 'Sketches', 'Round two', 137, 202], ['d', 'Feedback', 'From the tutor', 339, 202]];
+  function drag(fig, wide) {
+    const { st, add } = stage(fig, wide);
+    // wide: one row of five boxes 200 wide across the board; narrow: three and two. Each add is a fifth of the track.
+    const W = wide ? 1200 : 640, BW = wide ? 200 : 164, STEP = 1.45, T = 10.6, TL = wide ? 72 : 52;
+    const AT = wide ? [[40, 176], [270, 176], [500, 176], [730, 176], [960, 176]] : [[36, 110], [238, 110], [440, 110], [137, 202], [339, 202]];
+    const ADDS = [['d', 'Brief', 'Due Friday'], ['b', 'References', 'Three links'], ['d', 'Interviews', 'Notes from Tuesday'], ['b', 'Sketches', 'Round two'], ['d', 'Feedback', 'From the tutor']]
+      .map((a, i) => [...a, ...AT[i]]);
     const tally = add('ia-tally', [['Drag and drop', '60%'], ['Button', '40%']].map(([n, v]) => `<div class="ia-row"><span>${n}</span><span class="ia-tr"><i></i></span><span class="ia-pc">${v}</span></div>`).join(''));
     const fills = [...tally.querySelectorAll('.ia-tr i')], pcs = [...tally.querySelectorAll('.ia-pc')];
     const dock = add('ia-dk', [['box', 'Text box'], ['doc', 'Doc Editor'], ['goal', 'Dock'], ['folder', 'Section']].map(([ic, n]) => `<span class="ia-qa">${I(ic, 17)}<span>${n}</span></span>`).join('')
@@ -93,7 +96,7 @@
       sty(fills[0], 'width', n2(nd * TL * out) + 'px'); sty(fills[1], 'width', n2(nb * TL * out) + 'px');
       pcs.forEach(p => sty(p, 'opacity', n3(P(t, 7.35, .35) * out)));
     }
-    return { st, measure, render, T, still: 8.6, loop: u => u % T };
+    return { st, W, measure, render, T, still: 8.6, loop: u => u % T };
   }
 
   /* ---------- link: four apps send their work into a section, then the section goes out as one page ---------- */
@@ -106,16 +109,21 @@
   const APPS = [['notion', 'Notion', 'Project brief', 'A page in Notion'], ['discord', 'Discord', 'Shared files', 'Files in Discord'],
     ['figma', 'Figma', 'Poster v3', 'A frame in Figma'], ['asana', 'Asana', 'Launch tasks', 'A project in Asana']];
 
-  function link(fig) {
-    const { st, add } = stage(fig);
-    const T = 8.2, AX = 28, AY = 26, AW = 272, AH = 348, SX = 320, SW = 292;   // the App Connector, then the section
-    const PX = 40, PW = 248;                                                     // the page it turns into
+  function link(fig, wide) {
+    const { st, add } = stage(fig, wide);
+    // wide: the App Connector, the section and the page side by side, the work moving left to right and back;
+    // narrow: the App Connector itself turns into the page once its work is in
+    const W = wide ? 1200 : 640, T = wide ? 7.8 : 8.2, AY = 26, AW = 272, AH = 348, SW = 292;
+    const AX = wide ? 60 : 28, SX = wide ? 454 : 320, PX = wide ? 868 : 40, PW = wide ? 272 : 248;
     const CW = SW - 24, CH = 58, PR = 62;                                        // a card in the section; a row on the page
+    const TX = wide ? 4.75 : 5.25;                                               // the work starts going out
+    const PAGE = `<div class="ia-pg"><div class="ia-pgh">${I('file', 18)}<span>Project</span></div></div>`;
     const ac = add('ia-ac', `<div class="ia-acc"><div class="ia-aph"><span class="ia-lg">${I('plug', 18)}</span><div class="ia-at"><b>App Connector</b><span>Pick an app</span></div></div>
       <div class="ia-ph"><b>Connect an app</b><span>Bring work in from where it lives, and send it back.</span></div>
-      <div class="ia-grid">${APPS.map(([k, n]) => `<div class="ia-app"><span class="ia-atop"><span class="ia-al">${LOGO[k]}</span><span class="ia-go">${I('go', 13, 2.4)}</span></span><span class="ia-an">${n}</span></div>`).join('')}</div></div>
-      <div class="ia-pg"><div class="ia-pgh">${I('file', 18)}<span>Project</span></div></div>`);
-    const acc = ac.firstElementChild, pg = ac.lastElementChild;
+      <div class="ia-grid">${APPS.map(([k, n]) => `<div class="ia-app"><span class="ia-atop"><span class="ia-al">${LOGO[k]}</span><span class="ia-go">${I('go', 13, 2.4)}</span></span><span class="ia-an">${n}</span></div>`).join('')}</div></div>${wide ? '' : PAGE}`);
+    const acc = ac.firstElementChild, pg = wide ? null : ac.lastElementChild;
+    const pc = wide ? add('ia-ac', PAGE) : null;
+    if (pc) Object.assign(pc.style, { width: PW + 'px', borderRadius: '14px' }), (pc.firstElementChild.style.opacity = '1');
     const tiles = [...ac.querySelectorAll('.ia-app')].map(el => ({ el, al: el.querySelector('.ia-al'), go: el.querySelector('.ia-go') }));
     const sec = add('ia-sec', `<div class="ia-fh"><span class="ia-tg">${I('chev', 16, 2)}</span><span class="ia-ic">${I('folder', 15)}</span><span class="ia-fn">Project</span><span class="ia-fc"></span></div>`);
     const fc = sec.querySelector('.ia-fc');
@@ -148,16 +156,25 @@
         if (e > .97) n++;
       });
       sty(fc, 'opacity', n ? '1' : '0'); if (n) fc.textContent = n + (n > 1 ? ' items' : ' item');
-      // the App Connector turns into a page
-      const kf = P(t, 4.4, .3), kg = io(P(t, 4.5, .6)), kp = P(t, 4.95, .3);
-      sty(acc, 'opacity', n3(1 - kf)); sty(pg, 'opacity', n3(kp));
-      const aw = lerp(AW, PW, kg);
-      sty(ac, 'width', n2(aw) + 'px'); sty(ac, 'height', AH + 'px'); sty(ac, 'borderRadius', n2(lerp(24, 14, kg)) + 'px');
-      sty(ac, 'transform', `translate(${n2(lerp(AX, PX, kg))}px,${AY}px)`);
-      sty(ac, 'boxShadow', `0 1px 2px rgba(20,20,18,.04),0 0 0 1px rgba(20,20,18,.08),0 24px 48px -24px rgba(20,20,18,${n3(.3 * kg)})`);
+      sty(ac, 'height', AH + 'px');
+      if (wide) {
+        // the page comes up on the right, empty, ready for the work
+        const kp = io(P(t, 4.2, .5));
+        sty(pc, 'height', AH + 'px'); sty(pc, 'opacity', n3(kp));
+        sty(pc, 'transform', `translate(${PX}px,${n2(AY + 14 * (1 - kp))}px)`);
+        sty(pc, 'boxShadow', `0 1px 2px rgba(20,20,18,.04),0 0 0 1px rgba(20,20,18,.08),0 24px 48px -24px rgba(20,20,18,${n3(.3 * kp)})`);
+        sty(ac, 'transform', `translate(${AX}px,${AY}px)`); sty(ac, 'boxShadow', '0 1px 2px rgba(20,20,18,.04),0 0 0 1px rgba(20,20,18,.08)');
+      } else {
+        // the App Connector turns into the page
+        const kf = P(t, 4.4, .3), kg = io(P(t, 4.5, .6)), kp = P(t, 4.95, .3);
+        sty(acc, 'opacity', n3(1 - kf)); sty(pg, 'opacity', n3(kp));
+        sty(ac, 'width', n2(lerp(AW, PW, kg)) + 'px'); sty(ac, 'borderRadius', n2(lerp(24, 14, kg)) + 'px');
+        sty(ac, 'transform', `translate(${n2(lerp(AX, PX, kg))}px,${AY}px)`);
+        sty(ac, 'boxShadow', `0 1px 2px rgba(20,20,18,.04),0 0 0 1px rgba(20,20,18,.08),0 24px 48px -24px rgba(20,20,18,${n3(.3 * kg)})`);
+      }
       // out of the section: each card goes over as itself and becomes a heading on the page, its text written under it
       outs.forEach((o, j) => {
-        const tj = 5.25 + j * .3, e = io(P(t, tj, .75)), s = slot(j), r = row(j);
+        const tj = TX + j * .3, e = io(P(t, tj, .75)), s = slot(j), r = row(j);
         const w = lerp(CW, PW - 26, e);
         sty(o.el, 'opacity', t >= tj ? '1' : '0');
         sty(o.el, 'width', n2(w) + 'px'); sty(o.el, 'height', CH + 'px');
@@ -167,44 +184,49 @@
         sty(o.cl, 'transform', 'translate(14px,14px)'); sty(o.cl, 'opacity', n3(1 - clamp(e * 1.6))); sty(o.ct, 'transform', `translateX(${n2(lerp(0, -42, e))}px)`); sty(o.sp, 'opacity', n3(1 - clamp(e * 2)));
       });
       bars.forEach(([b1, b2, j]) => {
-        const k = P(t, 5.25 + j * .3 + .6, .3), r = row(j);
+        const k = P(t, TX + j * .3 + .6, .3), r = row(j);
         [[b1, 24, BARW[j][0]], [b2, 36, BARW[j][1]]].forEach(([b, dy, bw], q) => {
           const kq = io(clamp(k * 1.4 - q * .4));
           sty(b, 'opacity', n3(kq)); sty(b, 'width', n2(bw * lerp(.4, 1, kq)) + 'px'); sty(b, 'transform', `translate(${r.x}px,${r.y + dy}px)`);
         });
       });
     }
-    return { st, measure, render, T, still: T, loop: u => { const v = u % (2 * T); return v < T ? v : 2 * T - v; } };
+    return { st, W, measure, render, T, still: T, loop: u => { const v = u % (2 * T); return v < T ? v : 2 * T - v; } };
   }
 
-  /* ---------- run each, only while in view and on show in the series ---------- */
+  /* ---------- run each, only while in view and on show in the series; laid out again when its panel crosses 720 ---------- */
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SCENES = { drag, link };
-  const runs = figs.map(fig => {
-    const sc = SCENES[fig.dataset.ia] && SCENES[fig.dataset.ia](fig);
-    if (!sc) return null;
-    new ResizeObserver(() => { sc.st.style.transform = `scale(${fig.clientWidth / W})`; }).observe(fig);
-    const r = { fig, sc, vis: false, el: 0, shown: false };
+  let ready = false, raf = 0, last = 0;
+  const build = r => {
+    const wide = r.fig.clientWidth >= NARROW;
+    if (r.sc && r.wide === wide) return;
+    if (r.sc) r.sc.st.remove();
+    r.wide = wide; r.sc = SCENES[r.kind](r.fig, wide);
+    r.sc.measure(); r.sc.render(still ? r.sc.still : r.sc.loop(r.el)); r.sc.st.classList.add('on');
+  };
+  const fit = r => { if (!ready) return; build(r); r.sc.st.style.transform = `scale(${r.fig.clientWidth / r.sc.W})`; };
+  const runs = figs.filter(fig => SCENES[fig.dataset.ia]).map(fig => {
+    const r = { fig, kind: fig.dataset.ia, sc: null, wide: null, vis: false, el: 0 };
+    new ResizeObserver(() => fit(r)).observe(fig);
     new IntersectionObserver(es => { r.vis = es[0].isIntersecting; go(); }, { rootMargin: '60px' }).observe(fig);
     return r;
-  }).filter(Boolean);
-  let ready = false, raf = 0, last = 0;
+  });
   const tick = now => {
     raf = 0;
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    let any = false;
     runs.forEach(r => {
-      const on = r.fig.classList.contains('on');
-      if (!on) { if (r.el) { r.el = 0; r.sc.render(0); } return; }   // off in the series: back to its start, to begin there when it comes back
+      if (!r.sc) return;
+      if (!r.fig.classList.contains('on')) { if (r.el) { r.el = 0; r.sc.render(0); } return; }   // off in the series: back to its start, to begin there when it comes back
       if (!r.vis) return;
-      any = true; r.el += dt; r.sc.render(r.sc.loop(r.el));
+      r.el += dt; r.sc.render(r.sc.loop(r.el));
     });
-    if (any || runs.some(r => r.vis)) raf = requestAnimationFrame(tick);
+    if (runs.some(r => r.vis)) raf = requestAnimationFrame(tick);
   };
   const go = () => { if (ready && !still && !raf && runs.some(r => r.vis)) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   document.fonts.ready.then(() => {
-    runs.forEach(r => { r.sc.measure(); r.sc.render(still ? r.sc.still : 0); r.sc.st.classList.add('on'); });
     ready = true;
+    runs.forEach(fit);
     go();
   });
 })();

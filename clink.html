@@ -307,11 +307,20 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .td-ab{box-shadow:0 0 0 1px rgba(20,20,18,.12);color:#686865}
 .td-send{right:10px;background:#E8E8E5;color:#9C9C98}
 
-/* insights, drawn (js/insight.js): Clink's own pieces on the drawings' yellow, a 640×400 stage scaled to the panel */
-.ins .art{padding:0;overflow:hidden;grid-template-columns:minmax(0,1fr)}
-.ia{position:relative;aspect-ratio:16/10}
+/* insights, drawn (js/insight.js): Clink's own pieces on the drawings' yellow, a 1200×400 stage (3:1) scaled to the
+   panel; a panel under 720 wide gets the 640×400 layout (16:10), so the type stays readable on a phone. Under it, the
+   insight's text and its steps, numbered */
+.ins .art{padding:0;overflow:hidden;grid-template-columns:minmax(0,1fr);container-type:inline-size}
+.ia{position:relative;aspect-ratio:3/1}
+@container (max-width:719.98px){.ia{aspect-ratio:16/10}}
+.ins .tour-text{margin-top:clamp(28px,3vw,40px);align-items:start}
+.nsteps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px var(--gap);margin-top:28px;counter-reset:n}
+.nsteps li{display:grid;grid-template-columns:26px minmax(0,1fr);font-size:15px;line-height:1.55;color:var(--ink-2)}
+.nsteps li::before{counter-increment:n;content:counter(n);font-size:15.5px;font-weight:600;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums}
+.nsteps b{display:block;margin-bottom:3px;font-size:15.5px;font-weight:600;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
 .ia-st{position:absolute;left:0;top:0;width:640px;height:400px;transform-origin:0 0;visibility:hidden;font-family:var(--font);font-size:14px;line-height:normal;color:#1A1A19;user-select:none;pointer-events:none}
 .ia-st.on{visibility:visible}
+.ia-st.wide{width:1200px}
 .ia-st>*{position:absolute;left:0;top:0}
 .ia-i{display:block;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .ia-tally{left:36px;top:30px;display:grid;gap:8px}
@@ -320,6 +329,8 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .ia-tr i{display:block;width:0;height:100%;border-radius:999px;background:#151514}
 .ia-row+.ia-row .ia-tr i{background:rgba(21,21,20,.4)}
 .ia-pc{font-variant-numeric:tabular-nums;opacity:0}
+.ia-st.wide .ia-tally{left:48px;top:36px}
+.ia-st.wide .ia-row{grid-template-columns:130px 360px 50px}
 .ia-dk{display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(20,20,18,.06),0 28px 56px -18px rgba(20,20,18,.28),0 0 0 1px rgba(20,20,18,.08)}
 .ia-qa{height:40px;display:flex;align-items:center;gap:7px;padding:0 14px 0 12px;border-radius:999px;font-size:13.5px;font-weight:500;white-space:nowrap}
 .ia-qa .ia-i{color:#686865}
@@ -335,6 +346,9 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .ia-bf{position:absolute;left:0;top:0;width:164px;padding:14px 16px 15px;white-space:nowrap}
 .ia-bh{font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
 .ia-bp{margin-top:3px;font-size:12.5px;line-height:1.45;color:#686865}
+.ia-st.wide .ia-bf{width:200px;padding:18px 20px 19px}
+.ia-st.wide .ia-bh{font-size:17px}
+.ia-st.wide .ia-bp{font-size:13.5px}
 .ia-ac{width:272px;height:348px;border-radius:24px;background:#fff;overflow:hidden}
 .ia-acc{position:absolute;left:14px;top:14px;width:244px}
 .ia-aph{display:flex;align-items:center;gap:10px;height:36px}
@@ -542,6 +556,7 @@ html[data-theme="dark"] .dd .ik{fill:#F2F1EE}
   .block+.block{margin-top:64px}
   .actions .btn-ink{flex:1 1 100%}
   .stage,.glance-shot img,.im-ph img,.tidy{border-radius:12px}
+  .nsteps{grid-template-columns:minmax(0,1fr)}
   .stage-in{padding:8px 8px 6px}
   .stage video{border-radius:4px}
   /* on a phone the rail keeps all seven moments in one row as plain segments; the moment's name sits below it */
@@ -1096,30 +1111,30 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
           <div class="tl" aria-hidden="true"><h3>Coming back</h3><p>Retention in the closed beta</p></div>
         </div>
       </div>
-      <div class="idea tour ins" id="ins" role="region" aria-roledescription="carousel" aria-label="Two insights">
-        <div class="tour-text">
-          <div class="tl on" role="group" aria-roledescription="slide" aria-label="Drag, or press">
-            <p class="body-text">Adding a block is the move everything else on a board starts from, so I tested how it should work before building more on it. My bet was drag and drop: picking a block up and putting it where it belongs should feel more natural than pressing a button, and draw people further in.</p>
-            <ul class="how">
-              <li><svg class="fi" aria-hidden="true"><use href="#cl-sparkles"/></svg><span><b>Hypothesis</b>Dragging a block onto the board is more intuitive than pressing to add one, and raises engagement.</span></li>
-              <li><svg class="fi" aria-hidden="true"><use href="#cl-combine"/></svg><span><b>Test</b>Two ways to add the same block: a button that adds it (A) and drag and drop (B). Both worked at once, so each person chose.</span></li>
-              <li><svg class="fi" aria-hidden="true"><use href="#cl-trending-up"/></svg><span><b>Result</b>Over two weeks 22 people added blocks, and in the PostHog logs about 60% of adds were dragged, a modest lead over the button.</span></li>
-              <li><svg class="fi" aria-hidden="true"><use href="#cl-circle-check"/></svg><span><b>Decision</b>The bet held, so drag and drop stays at the centre of how Clink adds things, and a press still adds for anyone who prefers it.</span></li>
-            </ul>
-          </div>
-          <div class="tl" role="group" aria-roledescription="slide" aria-label="Coming back">
-            <p class="body-text">Clink is in closed beta, and retention is still low, as it tends to be for a dashboard app until it becomes part of a team’s routine. I have two hypotheses for why, and the next round of work answers each.</p>
-            <ul class="how">
-              <li><svg class="fi" aria-hidden="true"><use href="#cl-puzzle"/></svg><span><b>Cut off from other apps</b>First hypothesis: Clink doesn’t yet connect to the apps teams already use, so it sits apart from how they already work together.</span></li>
-              <li><svg class="fi" aria-hidden="true"><use href="#cl-package"/></svg><span><b>Little to take away</b>Second hypothesis: getting a productive output out of a board may be hard, from where a user sits.</span></li>
-              <li><svg class="fi" aria-hidden="true"><use href="#cl-plug"/></svg><span><b>One-click import</b>App connectors made easier, so work comes in from those apps in one click.</span></li>
-              <li><svg class="fi" aria-hidden="true"><use href="#cl-list-checks"/></svg><span><b>Export, asked first</b>A survey on which outputs people need from a board, and export formats built from the answers.</span></li>
-            </ul>
-          </div>
-        </div>
+      <div class="tour ins" id="ins" role="region" aria-roledescription="carousel" aria-label="Two insights">
         <div class="art tour-art">
           <figure class="ia tl on" data-ia="drag" role="img" aria-label="Clink's bottom panel adds five text boxes to a board: three are dragged out of it onto the board, two are added with a press, and a tally fills to drag and drop 60%, button 40%"></figure>
           <figure class="ia tl" data-ia="link" role="img" aria-hidden="true" aria-label="Clink's App Connector sends work from Notion, Discord, Figma and Asana into a section, one card each; then the connector turns into a page and the section's cards go out into it as headings with their text, and back again"></figure>
+        </div>
+        <div class="tour-text">
+          <div class="tl on" role="group" aria-roledescription="slide" aria-label="Drag, or press">
+            <p class="lede">Adding a block is the move everything else on a board starts from, so I tested how it should work before building more on it. My bet was drag and drop: picking a block up and putting it where it belongs should feel more natural than pressing a button, and draw people further in.</p>
+            <ol class="nsteps">
+              <li><span><b>Hypothesis</b>Dragging a block onto the board is more intuitive than pressing to add one, and raises engagement.</span></li>
+              <li><span><b>Test</b>Two ways to add the same block: a button that adds it (A) and drag and drop (B). Both worked at once, so each person chose.</span></li>
+              <li><span><b>Result</b>Over two weeks 22 people added blocks, and in the PostHog logs about 60% of adds were dragged, a modest lead over the button.</span></li>
+              <li><span><b>Decision</b>The bet held, so drag and drop stays at the centre of how Clink adds things, and a press still adds for anyone who prefers it.</span></li>
+            </ol>
+          </div>
+          <div class="tl" role="group" aria-roledescription="slide" aria-label="Coming back">
+            <p class="lede">Clink is in closed beta, and retention is still low, as it tends to be for a dashboard app until it becomes part of a team’s routine. I have two hypotheses for why, and the next round of work answers each.</p>
+            <ol class="nsteps">
+              <li><span><b>Cut off from other apps</b>First hypothesis: Clink doesn’t yet connect to the apps teams already use, so it sits apart from how they already work together.</span></li>
+              <li><span><b>Little to take away</b>Second hypothesis: getting a productive output out of a board may be hard, from where a user sits.</span></li>
+              <li><span><b>One-click import</b>App connectors made easier, so work comes in from those apps in one click.</span></li>
+              <li><span><b>Export, asked first</b>A survey on which outputs people need from a board, and export formats built from the answers.</span></li>
+            </ol>
+          </div>
         </div>
       </div>
       <div class="tour-nav" role="group" aria-label="Two insights"><button type="button" id="insPrev" aria-label="Previous insight"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1L1 6l5 5"/></svg></button><span class="tour-dots" id="insDots"></span><button type="button" id="insNext" aria-label="Next insight"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg></button></div>
@@ -1810,6 +1825,6 @@ const clamp01 = x => Math.min(1, Math.max(0, x));
 </script>
 <script src="js/clip.js?v=c9661b7e" defer></script>
 <script src="js/tidy.js?v=4a8098da" defer></script>
-<script src="js/insight.js?v=571c043d" defer></script>
+<script src="js/insight.js?v=54e2e185" defer></script>
 </body>
 </html>
