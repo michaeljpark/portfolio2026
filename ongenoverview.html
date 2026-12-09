@@ -4366,7 +4366,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   var host = document.getElementById('ogWidgets');
   if (!host || !host.attachShadow) return;
   var root = host.attachShadow({ mode:'open' });
-  root.innerHTML = '<style>' + ":host{display:block;position:relative;overflow:hidden;background:var(--body);font-family:var(--font);-webkit-font-smoothing:antialiased;color:var(--ink);font-variant-numeric:tabular-nums;line-height:normal;letter-spacing:normal;text-align:left;\n  --page:#0A0A0A; --body:#141414; --key:#232323; --tile:#1A1A1A; --screen:#0B0B0B;\n  --ink:#F0F0ED; --soft:#BDBDBA; --grey:#8B8B88; --dim:#5C5C5A; --off:#2A2A29;\n  --red:#E8322B; --dimple:#E9E9E6;\n  --font:\"Geist\",-apple-system,\"Helvetica Neue\",Arial,sans-serif;\n  --sys:-apple-system,\"SF Pro Display\",\"SF Pro Text\",BlinkMacSystemFont,\"Geist\",\"Helvetica Neue\",Arial,sans-serif;\n}\n*{box-sizing:border-box;margin:0;padding:0}\n.stage{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--body);overflow:hidden}\n/* every widget sits at a fixed position on a fixed grid, so nothing reflows */\n.w{position:absolute;border-radius:40px;overflow:hidden}\n.wi{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;padding:24px}\n.bare{background:transparent}\n.bare .wi{padding:0}\n.btn{border-radius:50%;display:grid;place-items:center}\n.scr{background:var(--screen);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}\n.key{background:var(--key)}\n.live{background:var(--red);color:#0B0B0B}\n.k{font-size:16px;color:var(--grey);letter-spacing:-.005em;white-space:nowrap}\n.live .k{color:rgba(11,11,11,.55)}\n.t{letter-spacing:-.025em;line-height:1.15}\n.big{font-weight:300;letter-spacing:-.045em;line-height:.9;white-space:nowrap}\n.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.row{display:flex;align-items:center;min-width:0}\n.col{display:flex;flex-direction:column;min-width:0;min-height:0}\n.sp{flex:1;min-width:0;min-height:0}\n.ic{display:block;flex-shrink:0}\n.cvw{position:relative;min-height:0;flex-shrink:0}\n.cvw canvas{position:absolute;left:0;top:0;display:block}\n.tile{width:56px;height:56px;border-radius:6.35px;background:var(--tile);display:grid;place-items:center;color:var(--ink);flex-shrink:0}\n.logo{height:auto;fill:currentColor;display:block;flex-shrink:0}\n.play{width:56px;height:56px;border-radius:16px;background:var(--red);color:#232323;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(232,50,43,.55),0 0 42px rgba(232,50,43,.22)}\n.dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0}\n.live .dot{background:#0B0B0B}\n.lamp{width:8px;height:8px;border-radius:50%;background:#3A3A39;flex-shrink:0}\n.lamp.on{background:#F4F4F1;box-shadow:0 0 8px rgba(255,255,255,.55)}\n.ledbar{display:flex;gap:2px;height:12px;overflow:hidden}\n.ledbar i{flex:0 0 5px;border-radius:2px;background:var(--off)}\n.ledbar i.on{background:var(--ink)}\n.lead{flex:1;height:2px;margin:0 12px;min-width:12px;background:radial-gradient(circle,#3C3C3A 1px,transparent 1.2px) 0 0/6px 2px repeat-x}\n.hatch{background:repeating-linear-gradient(135deg,#262625 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px #262625}\n.hatch.lit{background:repeating-linear-gradient(135deg,#3C3C3B 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px #3C3C3B}\n.fade{-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}\n.dialfade{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.75) 30%,#000 44%,#000 56%,rgba(0,0,0,.75) 70%,rgba(0,0,0,.25) 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.75) 30%,#000 44%,#000 56%,rgba(0,0,0,.75) 70%,rgba(0,0,0,.25) 88%,transparent 100%)}\n.fadex{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent)}\nsvg.rl{position:absolute;overflow:visible;display:block}\n.nowline{position:absolute;height:2px;background:var(--red)}\n.nowline::before{content:\"\";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}\n.needle{position:absolute;width:2px;background:var(--red);border-radius:1px}\n.pgbar{display:flex;gap:6px;height:48px;flex-shrink:0}\n.pgbar b{border-radius:14px;background:#8E8E8C}\n.pgbar b.d{background:#4A4A49}\n.pgbar b.a{background:var(--ink);box-shadow:0 0 22px rgba(255,255,255,.18)}\n.lgd{position:relative;flex-shrink:0}\n.lgd > div{position:absolute;top:0;white-space:nowrap}\n.lgd .n{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--grey)}\n.lgd .m{font-size:21px;color:var(--soft);margin-top:4px;letter-spacing:-.02em}\n.lgd .a .n{color:var(--ink)}\n.lgd .a .m{color:var(--ink);font-weight:500}\n.lgd .n i{width:6px;height:6px;border-radius:50%;background:#6A6A68;flex-shrink:0}\n.lgd .a .n i{background:var(--ink);box-shadow:0 0 6px rgba(255,255,255,.6)}\n.lb{position:absolute;top:0;transform:translateX(-50%);color:#5C5C5A;letter-spacing:-.02em;white-space:nowrap}\n.lb.a{color:var(--ink)}\n.tx span{transition:color .35s ease}\n.tx .f{color:rgba(240,240,237,.3)}\n.live .tx .f{color:rgba(11,11,11,.4)}\n.isl{position:absolute;background:#000;color:#F2F2EF;display:flex;align-items:center}\n.cc{position:absolute;border-radius:40px;background:var(--key);display:flex;flex-direction:column;padding:24px;overflow:hidden}\n.cc.round{border-radius:50%;padding:0;display:grid;place-items:center}\n.sys{font-family:var(--sys);color:#F2F2EF}" + '</style><div class="stage" aria-hidden="true"></div>';
+  root.innerHTML = '<style>' + ":host{display:block;position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;background:var(--body);font-family:var(--font);-webkit-font-smoothing:antialiased;color:var(--ink);font-variant-numeric:tabular-nums;line-height:normal;letter-spacing:normal;text-align:left;\n  --page:#0A0A0A; --body:#141414; --key:#232323; --tile:#1A1A1A; --screen:#0B0B0B;\n  --ink:#F0F0ED; --soft:#BDBDBA; --grey:#8B8B88; --dim:#5C5C5A; --off:#2A2A29;\n  --red:#E8322B; --dimple:#E9E9E6;\n  --font:\"Geist\",-apple-system,\"Helvetica Neue\",Arial,sans-serif;\n  --sys:-apple-system,\"SF Pro Display\",\"SF Pro Text\",BlinkMacSystemFont,\"Geist\",\"Helvetica Neue\",Arial,sans-serif;\n}\n*{box-sizing:border-box;margin:0;padding:0}\n.stage{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--body);overflow:hidden}\n/* every widget sits at a fixed position on a fixed grid, so nothing reflows */\n.w{position:absolute;border-radius:40px;overflow:hidden}\n.wi{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;padding:24px}\n.bare{background:transparent}\n.bare .wi{padding:0}\n.btn{border-radius:50%;display:grid;place-items:center}\n.scr{background:var(--screen);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}\n.key{background:var(--key)}\n.live{background:var(--red);color:#0B0B0B}\n.k{font-size:16px;color:var(--grey);letter-spacing:-.005em;white-space:nowrap}\n.live .k{color:rgba(11,11,11,.55)}\n.t{letter-spacing:-.025em;line-height:1.15}\n.big{font-weight:300;letter-spacing:-.045em;line-height:.9;white-space:nowrap}\n.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.row{display:flex;align-items:center;min-width:0}\n.col{display:flex;flex-direction:column;min-width:0;min-height:0}\n.sp{flex:1;min-width:0;min-height:0}\n.ic{display:block;flex-shrink:0}\n.cvw{position:relative;min-height:0;flex-shrink:0}\n.cvw canvas{position:absolute;left:0;top:0;display:block}\n.tile{width:56px;height:56px;border-radius:6.35px;background:var(--tile);display:grid;place-items:center;color:var(--ink);flex-shrink:0}\n.logo{height:auto;fill:currentColor;display:block;flex-shrink:0}\n.play{width:56px;height:56px;border-radius:16px;background:var(--red);color:#232323;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(232,50,43,.55),0 0 42px rgba(232,50,43,.22)}\n.dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0}\n.live .dot{background:#0B0B0B}\n.lamp{width:8px;height:8px;border-radius:50%;background:#3A3A39;flex-shrink:0}\n.lamp.on{background:#F4F4F1;box-shadow:0 0 8px rgba(255,255,255,.55)}\n.ledbar{display:flex;gap:2px;height:12px;overflow:hidden}\n.ledbar i{flex:0 0 5px;border-radius:2px;background:var(--off)}\n.ledbar i.on{background:var(--ink)}\n.lead{flex:1;height:2px;margin:0 12px;min-width:12px;background:radial-gradient(circle,#3C3C3A 1px,transparent 1.2px) 0 0/6px 2px repeat-x}\n.hatch{background:repeating-linear-gradient(135deg,#262625 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px #262625}\n.hatch.lit{background:repeating-linear-gradient(135deg,#3C3C3B 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px #3C3C3B}\n.fade{-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}\n.dialfade{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.75) 30%,#000 44%,#000 56%,rgba(0,0,0,.75) 70%,rgba(0,0,0,.25) 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.75) 30%,#000 44%,#000 56%,rgba(0,0,0,.75) 70%,rgba(0,0,0,.25) 88%,transparent 100%)}\n.fadex{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent)}\nsvg.rl{position:absolute;overflow:visible;display:block}\n.nowline{position:absolute;height:2px;background:var(--red)}\n.nowline::before{content:\"\";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}\n.needle{position:absolute;width:2px;background:var(--red);border-radius:1px}\n.pgbar{display:flex;gap:6px;height:48px;flex-shrink:0}\n.pgbar b{border-radius:14px;background:#8E8E8C}\n.pgbar b.d{background:#4A4A49}\n.pgbar b.a{background:var(--ink);box-shadow:0 0 22px rgba(255,255,255,.18)}\n.lgd{position:relative;flex-shrink:0}\n.lgd > div{position:absolute;top:0;white-space:nowrap}\n.lgd .n{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--grey)}\n.lgd .m{font-size:21px;color:var(--soft);margin-top:4px;letter-spacing:-.02em}\n.lgd .a .n{color:var(--ink)}\n.lgd .a .m{color:var(--ink);font-weight:500}\n.lgd .n i{width:6px;height:6px;border-radius:50%;background:#6A6A68;flex-shrink:0}\n.lgd .a .n i{background:var(--ink);box-shadow:0 0 6px rgba(255,255,255,.6)}\n.lb{position:absolute;top:0;transform:translateX(-50%);color:#5C5C5A;letter-spacing:-.02em;white-space:nowrap}\n.lb.a{color:var(--ink)}\n.tx span{transition:color .35s ease}\n.tx .f{color:rgba(240,240,237,.3)}\n.live .tx .f{color:rgba(11,11,11,.4)}\n.isl{position:absolute;background:#000;color:#F2F2EF;display:flex;align-items:center}\n.cc{position:absolute;border-radius:40px;background:var(--key);display:flex;flex-direction:column;padding:24px;overflow:hidden}\n.cc.round{border-radius:50%;padding:0;display:grid;place-items:center}\n.sys{font-family:var(--sys);color:#F2F2EF}" + '</style><div class="stage" aria-hidden="true"></div>';
   var stage = root.querySelector('.stage');
   /* coming in, and under a mouse: the pieces rise in once, in a wave from the top left; with a pointer, a widget lightens a
      touch, its buttons and tiles give under a press and the Radio scale turns under the needle. None of it sticks: the
@@ -4381,7 +4381,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
       '.w:not(.bare):hover::after{opacity:.035}' +
       '.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.94)}' +
       '.tile.ib:hover{background:#242423}.tile.ib.on:hover{background:#30302F}.tile.ib:active{transform:scale(.94)}' +
-      '.w[data-w="mode-s"]{cursor:grab}.w[data-w="mode-s"].drag{cursor:grabbing}' +
+      '.w[data-w="mode-s"],.w[data-w^="dial-"]{cursor:grab}.w[data-w="mode-s"].drag,.w[data-w^="dial-"].drag{cursor:grabbing}' +
     '}';
   root.insertBefore(fx, stage);
 
@@ -4426,8 +4426,10 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   function transcript(o){ return '<div class="tx" data-tx=\'' + JSON.stringify(o) + '\'></div>'; }
   function mins(t){ var p = t.split(':'); return +p[0] * 60 + +p[1]; }
   function nowFrac(rows, cur){ var a = mins(rows[cur][0]), b = rows[cur + 1] ? mins(rows[cur + 1][0]) : a + 30; return Math.max(.36, Math.min(.88, (NOWM - a) / (b - a))); }
+  /* the lineup: the whole day is drawn in a layer that slides under the fixed now line, with the authored rows in view
+     (from, n); dragged, it scrolls through the day, a row at a time */
   function dialBody(o){
-    var rows = o.rows, n = rows.length, H = o.h, gap = H / n, h = '';
+    var rows = o.rows, n = o.n || rows.length, N = rows.length, from = o.from || 0, H = o.h, gap = H / n, h = '';
     rows.forEach(function(s, i){
       var y = gap * (i + .5), a = s[2] === 'a', m = s[2] === 'm';
       var nc = a ? 'var(--ink)' : m ? 'var(--dim)' : 'var(--grey)', fw = a ? ';font-weight:500' : '';
@@ -4435,9 +4437,10 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
       else h += '<div class="row" style="position:absolute;left:' + o.x + 'px;right:0;top:' + (y - o.ns * .65) + 'px;height:' + (o.ns * 1.3) + 'px"><span style="font-size:' + o.ts + 'px;color:' + (a ? 'var(--ink)' : 'var(--dim)') + '">' + s[0] + '</span><span class="lead" style="margin:0 ' + o.lm + 'px"></span><span class="one" style="font-size:' + o.ns + 'px;letter-spacing:-.015em;color:' + nc + fw + '">' + s[1] + '</span></div>';
     });
     var cur = 0; rows.forEach(function(s, i){ if (s[2] === 'a') cur = i; });
-    return '<div class="fade" style="position:relative;flex:1">' +
-      ruler({dir:'v', len:H - gap / 3, n:n * 3, maj:3, off:1, long:o.tl, short:o.tl / 2, css:'left:0;top:' + (gap / 6) + 'px'}) + h +
-      '<div class="nowline" style="top:' + (gap * (cur + .5 + nowFrac(rows, cur)) - 1) + 'px;left:' + o.nl + 'px;right:' + o.nr + 'px"></div></div>';
+    return '<div class="fade" style="position:relative;flex:1;overflow:hidden">' +
+      '<div data-dl=\'' + JSON.stringify({ gap:gap, from:from, max:N - n }) + '\' style="position:absolute;left:0;right:0;top:0;height:' + (N * gap) + 'px;transform:translateY(' + (-from * gap) + 'px)">' +
+      ruler({dir:'v', len:N * gap - gap / 3, n:N * 3, maj:3, off:1, long:o.tl, short:o.tl / 2, css:'left:0;top:' + (gap / 6) + 'px'}) + h + '</div>' +
+      '<div class="nowline" style="top:' + (gap * (cur - from + .5 + nowFrac(rows, cur)) - 1) + 'px;left:' + o.nl + 'px;right:' + o.nr + 'px"></div></div>';
   }
 
   /* ================= Home Screen widgets (as in the template) ================= */
@@ -4466,8 +4469,8 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     },
     dial: function(sz){
       var d = dims(sz), H = d[1] - 48;
-      if (sz === 's') return ['scr', dialBody({rows:SHOWS.slice(2, 4), h:H, stack:1, x:28, ts:15, ns:16, tl:14, nl:0, nr:-24})];
-      if (sz === 'm') return ['scr', dialBody({rows:SHOWS.slice(1, 4), h:H, x:36, ts:15, ns:17, lm:12, tl:16, nl:0, nr:-24})];
+      if (sz === 's') return ['scr', dialBody({rows:SHOWS, from:2, n:2, h:H, stack:1, x:28, ts:15, ns:16, tl:14, nl:0, nr:-24})];
+      if (sz === 'm') return ['scr', dialBody({rows:SHOWS, from:1, n:3, h:H, x:36, ts:15, ns:17, lm:12, tl:16, nl:0, nr:-24})];
       return ['scr', dialBody({rows:SHOWS, h:H, x:36, ts:15, ns:17, lm:12, tl:16, nl:0, nr:-24})];
     },
     prog: function(sz){
@@ -4627,6 +4630,24 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     var w = stage.querySelector('[data-w="mode-s"]');
     dial = w ? { w:w, s:w.querySelector('[data-dial-s]'), l:w.querySelector('[data-dial-l]'), x:0, to:0, raf:0, drag:null, D:(dims('s')[0] - 48) / 22 * 8 } : null;
     tiles = [].slice.call(stage.querySelectorAll('.tile.ib'));
+    lines = [].slice.call(stage.querySelectorAll('[data-dl]')).map(function(el){
+      var o = JSON.parse(el.dataset.dl), y = -o.from * o.gap;
+      return { el:el, w:el.closest('.w'), gap:o.gap, home:y, lo:-o.max * o.gap, y:y, to:y, raf:0, drag:null };
+    });
+  }
+  /* the lineups: dragged up or down they scroll through the day under the fixed now line, as the app's own dial does;
+     past the first or last show they give a little, and let go they settle on the nearest row */
+  var lines = [];
+  function linePaint(L){ L.el.style.transform = 'translateY(' + L.y.toFixed(2) + 'px)'; }
+  function lineGo(L){
+    if (L.raf) return;
+    var step = function(){
+      L.raf = 0; if (L.drag) return;
+      L.y += (L.to - L.y) * .16;
+      if (Math.abs(L.to - L.y) < .05) L.y = L.to; else L.raf = requestAnimationFrame(step);
+      linePaint(L);
+    };
+    L.raf = requestAnimationFrame(step);
   }
   function dialMode(x){ return x > dial.D / 2 ? 'Daily' : x < -dial.D / 2 ? 'Weekly' : 'Hourly'; }
   function dialPaint(){ dial.s.style.transform = 'translateX(' + dial.x.toFixed(2) + 'px)'; var m = dialMode(dial.x); if (dial.l.textContent !== m) dial.l.textContent = m; }
@@ -4641,13 +4662,19 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     dial.raf = requestAnimationFrame(step);
   }
   // back as it was: the scale on Hourly, every tile let go
-  function restore(){ clearTimeout(idle); if (dial && !dial.drag) { dial.to = 0; dialGo(); } tiles.forEach(function(t){ t.classList.remove('on'); }); }
+  function restore(){ clearTimeout(idle); if (dial && !dial.drag) { dial.to = 0; dialGo(); } lines.forEach(function(L){ if (!L.drag) { L.to = L.home; lineGo(L); } }); tiles.forEach(function(t){ t.classList.remove('on'); }); }
   function nudge(){ clearTimeout(idle); idle = setTimeout(restore, 3500); }
   if (!reduce) {
     root.addEventListener('pointerdown', function(e){
       if (e.pointerType === 'touch' || e.button !== 0) return;
       var t = e.target.closest && e.target.closest('.tile.ib');
       if (t) { t.classList.toggle('on'); nudge(); return; }
+      var L = lines.filter(function(l){ return l.w.contains(e.target); })[0];
+      if (L) {
+        L.drag = { y0:e.clientY, from:L.y }; L.w.classList.add('drag'); cancelAnimationFrame(L.raf); L.raf = 0;
+        try { L.w.setPointerCapture(e.pointerId); } catch (_) {}
+        e.preventDefault(); return;
+      }
       if (dial && dial.w.contains(e.target)) {
         dial.drag = { x0:e.clientX, from:dial.x }; dial.w.classList.add('drag'); cancelAnimationFrame(dial.raf); dial.raf = 0;
         try { dial.w.setPointerCapture(e.pointerId); } catch (_) {}
@@ -4655,18 +4682,29 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
       }
     });
     root.addEventListener('pointermove', function(e){
+      lines.forEach(function(L){
+        if (!L.drag) return;
+        var y = L.drag.from + (e.clientY - L.drag.y0) / (S * K);
+        if (y > 0) y *= .25; else if (y < L.lo) y = L.lo + (y - L.lo) * .25;   // past the first or last show it gives, a little
+        L.y = y; linePaint(L); nudge();
+      });
       if (!dial || !dial.drag) return;
       var lim = dial.D * 1.2, x = dial.drag.from + (e.clientX - dial.drag.x0) / (S * K);
       if (Math.abs(x) > lim) x = (x > 0 ? 1 : -1) * (lim + (Math.abs(x) - lim) * .25);   // past the last mode it gives, a little
       dial.x = x; dialPaint(); nudge();
     });
     var let_go = function(){
+      lines.forEach(function(L){
+        if (!L.drag) return;
+        L.drag = null; L.w.classList.remove('drag');
+        L.to = Math.max(L.lo, Math.min(0, Math.round(L.y / L.gap) * L.gap)); lineGo(L); nudge();
+      });
       if (!dial || !dial.drag) return;
       dial.drag = null; dial.w.classList.remove('drag');
       dial.to = dial.x > dial.D / 2 ? dial.D : dial.x < -dial.D / 2 ? -dial.D : 0; dialGo(); nudge();
     };
     root.addEventListener('pointerup', let_go); root.addEventListener('pointercancel', let_go);
-    host.addEventListener('pointerleave', function(e){ if (e.pointerType !== 'touch' && !(dial && dial.drag)) restore(); });
+    host.addEventListener('pointerleave', function(e){ if (e.pointerType !== 'touch' && !(dial && dial.drag) && !lines.some(function(L){ return L.drag; })) restore(); });
   }
   function layoutLegends(){
     [].forEach.call(stage.querySelectorAll('[data-lgd]'), function(lg){
