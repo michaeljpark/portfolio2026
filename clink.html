@@ -307,6 +307,67 @@ html[data-theme="dark"] .theme svg{transform:rotate(180deg)}
 .td-ab{box-shadow:0 0 0 1px rgba(20,20,18,.12);color:#686865}
 .td-send{right:10px;background:#E8E8E5;color:#9C9C98}
 
+/* insights, drawn (js/insight.js): Clink's own pieces on the drawings' yellow, a 640×400 stage scaled to the panel */
+.ins .art{padding:0;overflow:hidden;grid-template-columns:minmax(0,1fr)}
+.ia{position:relative;aspect-ratio:16/10}
+.ia-st{position:absolute;left:0;top:0;width:640px;height:400px;transform-origin:0 0;visibility:hidden;font-family:var(--font);font-size:14px;line-height:normal;color:#1A1A19;user-select:none;pointer-events:none}
+.ia-st.on{visibility:visible}
+.ia-st>*{position:absolute;left:0;top:0}
+.ia-i{display:block;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.ia-tally{left:36px;top:30px;display:grid;gap:8px}
+.ia-row{display:grid;grid-template-columns:112px 260px 44px;align-items:center;gap:14px;height:24px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;color:#151514;white-space:nowrap}
+.ia-tr{height:10px;border-radius:999px;background:rgba(21,21,20,.1);overflow:hidden}
+.ia-tr i{display:block;width:0;height:100%;border-radius:999px;background:#151514}
+.ia-row+.ia-row .ia-tr i{background:rgba(21,21,20,.4)}
+.ia-pc{font-variant-numeric:tabular-nums;opacity:0}
+.ia-dk{display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(20,20,18,.06),0 28px 56px -18px rgba(20,20,18,.28),0 0 0 1px rgba(20,20,18,.08)}
+.ia-qa{height:40px;display:flex;align-items:center;gap:7px;padding:0 14px 0 12px;border-radius:999px;font-size:13.5px;font-weight:500;white-space:nowrap}
+.ia-qa .ia-i{color:#686865}
+.ia-qa.ic{position:relative;width:40px;padding:0;justify-content:center;margin-left:4px}
+.ia-qa.ic::before{content:"";position:absolute;left:-4px;top:10px;bottom:10px;width:1px;background:rgba(20,20,18,.08)}
+.ia-qa.ic+.ia-qa.ic{margin-left:0}
+.ia-qa.ic+.ia-qa.ic::before{display:none}
+.ia-qa.more .ia-i{color:#9C9C98}
+.ia-bx,.ia-card{overflow:hidden;background:#fff}
+.ia-gf{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 12px;font-size:13.5px;white-space:nowrap}
+.ia-gf b{font-weight:600}
+.ia-gf .ia-i{color:#686865}
+.ia-bf{position:absolute;left:0;top:0;width:164px;padding:14px 16px 15px;white-space:nowrap}
+.ia-bh{font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.ia-bp{margin-top:3px;font-size:12.5px;line-height:1.45;color:#686865}
+.ia-ac{width:272px;height:348px;border-radius:24px;background:#fff;overflow:hidden}
+.ia-acc{position:absolute;left:14px;top:14px;width:244px}
+.ia-aph{display:flex;align-items:center;gap:10px;height:36px}
+.ia-lg{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#F2F2F0}
+.ia-at{line-height:1.25;white-space:nowrap}
+.ia-at b{display:block;font-size:14.5px;font-weight:650;letter-spacing:-.01em}
+.ia-at span{display:block;font-size:11.5px;color:#9C9C98}
+.ia-ph{margin-top:14px;padding:0 2px}
+.ia-ph b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.ia-ph span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:#9C9C98}
+.ia-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ia-app{height:90px;padding:12px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,20,18,.08);display:flex;flex-direction:column;justify-content:space-between}
+.ia-atop{display:flex;align-items:flex-start;justify-content:space-between}
+.ia-al{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#F2F2F0;color:#1A1A19}
+.ia-al svg{width:21px;height:21px}
+.ia-go{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#151514;color:#fff;opacity:0}
+.ia-an{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.ia-pg{position:absolute;left:20px;top:22px;opacity:0}
+.ia-pgh{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.ia-pgh .ia-i{color:#686865}
+.ia-sec{border-radius:28px;background:#EDEDEB;box-shadow:0 0 0 1px rgba(20,20,18,.08)}
+.ia-fh{display:flex;align-items:center;gap:6px;height:52px;padding:0 18px 0 10px;white-space:nowrap}
+.ia-tg{width:30px;height:30px;flex:none;display:grid;place-items:center;color:#686865}
+.ia-ic{display:grid;color:#9C9C98}
+.ia-fn{padding:2px 4px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.ia-fc{margin-left:auto;font-size:12.5px;color:#9C9C98}
+.ia-cl{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#F2F2F0;color:#1A1A19}
+.ia-cl svg{width:16px;height:16px}
+.ia-ct{position:absolute;left:56px;top:12px;line-height:1.2;white-space:nowrap}
+.ia-ct b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.ia-ct span{display:block;margin-top:2px;font-size:12px;color:#9C9C98}
+.ia-bar{height:6px;border-radius:3px;background:#E8E8E5}
+
 /* discovery: before and after */
 .shift{list-style:none;display:grid;gap:12px}
 .shift li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px;align-items:start;padding:22px;border-radius:12px;background:var(--canvas)}
@@ -659,6 +720,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
       <button data-go="build">Build</button>
       <button data-go="story">Story</button>
       <button data-go="impact">Impact</button>
+      <button data-go="insights">Insights</button>
       <button data-go="conclusion">Conclusion</button>
       <span class="ind" aria-hidden="true"></span>
     </nav>
@@ -1016,6 +1078,51 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
     <div class="block reveal">
       <div class="subhead"><h3>Vision</h3><p>Where Clink goes</p></div>
       <div class="lede im-t"><p>Clink should be where a small team’s project lives from the first brief to the final review, so nobody has to ask where that file is. Next is bringing in the tools teams already use and letting an AI they already trust read the board, so a project can be understood by someone who was not in the room.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="sec" id="insights" data-chapter="Insights" aria-labelledby="inTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="h2" id="inTitle">What people did, not what they said.</h2>
+      <p class="lede">Feedback says what testers think; usage says what they do. Two findings from usage set my next steps: one confirmed a bet on how blocks are added, and the other is why the next round is about getting work into Clink and back out again.</p>
+    </div>
+    <div class="block reveal">
+      <div class="subhead tour-head" id="insHead">
+        <div class="tour-t">
+          <div class="tl on"><h3>Drag, or press</h3><p>A test in the demo, over two weeks</p></div>
+          <div class="tl" aria-hidden="true"><h3>Coming back</h3><p>Retention in the open beta</p></div>
+        </div>
+      </div>
+      <div class="idea tour ins" id="ins" role="region" aria-roledescription="carousel" aria-label="Two insights">
+        <div class="tour-text">
+          <div class="tl on" role="group" aria-roledescription="slide" aria-label="Drag, or press">
+            <p class="body-text">Adding a block is the move everything else on a board starts from, so I tested how it should work before building more on it. My bet was drag and drop: picking a block up and putting it where it belongs should feel more natural than pressing a button, and draw people further in.</p>
+            <ul class="how">
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-sparkles"/></svg><span><b>Hypothesis</b>Dragging a block onto the board is more intuitive than pressing to add one, and raises engagement.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-combine"/></svg><span><b>Test</b>Two ways to add the same block: a button that adds it (A) and drag and drop (B). Both worked at once, so each person chose.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-trending-up"/></svg><span><b>Result</b>Over two weeks 22 people added blocks, and in the PostHog logs about 60% of adds were dragged, a modest lead over the button.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-circle-check"/></svg><span><b>Decision</b>The bet held, so drag and drop stays at the centre of how Clink adds things, and a press still adds for anyone who prefers it.</span></li>
+            </ul>
+          </div>
+          <div class="tl" role="group" aria-roledescription="slide" aria-label="Coming back">
+            <p class="body-text">Clink is in open beta, and retention is still low, as it tends to be for a dashboard app until it becomes part of a team’s routine. I have two hypotheses for why, and the next round of work answers each.</p>
+            <ul class="how">
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-puzzle"/></svg><span><b>Cut off from other apps</b>First hypothesis: Clink doesn’t yet connect to the apps teams already use, so it sits apart from how they already work together.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-package"/></svg><span><b>Little to take away</b>Second hypothesis: getting a productive output out of a board may be hard, from where a user sits.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-plug"/></svg><span><b>One-click import</b>App connectors made easier, so work comes in from those apps in one click.</span></li>
+              <li><svg class="fi" aria-hidden="true"><use href="#cl-list-checks"/></svg><span><b>Export, asked first</b>A survey on which outputs people need from a board, and export formats built from the answers.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="art tour-art">
+          <figure class="ia tl on" data-ia="drag" role="img" aria-label="Clink's bottom panel adds five text boxes to a board: three are dragged out of it onto the board, two are added with a press, and a tally fills to drag and drop 60%, button 40%"></figure>
+          <figure class="ia tl" data-ia="link" role="img" aria-hidden="true" aria-label="Clink's App Connector sends work from Notion, Discord, Figma and Asana into a section, one card each; then the connector turns into a page and the section's cards go out into it as headings with their text, and back again"></figure>
+        </div>
+      </div>
+      <div class="tour-nav" role="group" aria-label="Two insights"><button type="button" id="insPrev" aria-label="Previous insight"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1L1 6l5 5"/></svg></button><span class="tour-dots" id="insDots"></span><button type="button" id="insNext" aria-label="Next insight"><svg viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -1416,12 +1523,12 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
   }
 })();
 
-/* product: the three ideas, one at a time; the idea's drawing starts from its first frame as it arrives, and the
-   drawings not on show hold still */
-(() => {
-  const root = document.getElementById('ideas'); if (!root) return;
-  const heads = [...document.querySelectorAll('#ideasHead .tour-t > .tl')], texts = [...root.querySelectorAll('.tour-text > .tl')], arts = [...root.querySelectorAll('.tour-art > .tl')];
-  const prev = document.getElementById('ideaPrev'), next = document.getElementById('ideaNext'), dotsEl = document.getElementById('ideaDots');
+/* product: the three ideas, one at a time, and the insights the same way; an item's drawing starts from its first frame
+   as it arrives, and the drawings not on show hold still */
+[['ideas', 'ideasHead', 'idea'], ['ins', 'insHead', 'ins']].forEach(([id, headId, k]) => {
+  const root = document.getElementById(id); if (!root) return;
+  const heads = [...document.querySelectorAll('#' + headId + ' .tour-t > .tl')], texts = [...root.querySelectorAll('.tour-text > .tl')], arts = [...root.querySelectorAll('.tour-art > .tl')];
+  const prev = document.getElementById(k + 'Prev'), next = document.getElementById(k + 'Next'), dotsEl = document.getElementById(k + 'Dots');
   const names = heads.map((h) => h.querySelector('h3').textContent);
   let cur = 0;
   const hold = () => arts.forEach((a, i) => { if (a._pen) { if (i === cur && a._pen.hold) a._pen.t0 = performance.now(); a._pen.hold = i !== cur; } });
@@ -1448,7 +1555,7 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
   prev.parentElement.addEventListener('keydown', (e) => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; show(cur + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault(); });
   texts.forEach((x, i) => { if ('inert' in x) x.inert = i !== cur; });
   hold(); sync();
-})();
+});
 </script>
 <script>
 /* ==========================================================================
@@ -1695,11 +1802,14 @@ const clamp01 = x => Math.min(1, Math.max(0, x));
   };
 })();
 (function () {
-  var r = document.getElementById('ideas');
-  if (r) swSeries(r, document.getElementById('ideaPrev'), document.getElementById('ideaNext'), { move: [].slice.call(r.children) });
+  [['ideas', 'idea'], ['ins', 'ins']].forEach(function (a) {
+    var r = document.getElementById(a[0]);
+    if (r) swSeries(r, document.getElementById(a[1] + 'Prev'), document.getElementById(a[1] + 'Next'), { move: [].slice.call(r.children) });
+  });
 })();
 </script>
 <script src="js/clip.js?v=c9661b7e" defer></script>
 <script src="js/tidy.js?v=4a8098da" defer></script>
+<script src="js/insight.js?v=571c043d" defer></script>
 </body>
 </html>
