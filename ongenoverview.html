@@ -4368,6 +4368,22 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   var root = host.attachShadow({ mode:'open' });
   root.innerHTML = '<style>' + ":host{display:block;position:relative;overflow:hidden;background:var(--body);font-family:var(--font);-webkit-font-smoothing:antialiased;color:var(--ink);font-variant-numeric:tabular-nums;line-height:normal;letter-spacing:normal;text-align:left;\n  --page:#0A0A0A; --body:#141414; --key:#232323; --tile:#1A1A1A; --screen:#0B0B0B;\n  --ink:#F0F0ED; --soft:#BDBDBA; --grey:#8B8B88; --dim:#5C5C5A; --off:#2A2A29;\n  --red:#E8322B; --dimple:#E9E9E6;\n  --font:\"Geist\",-apple-system,\"Helvetica Neue\",Arial,sans-serif;\n  --sys:-apple-system,\"SF Pro Display\",\"SF Pro Text\",BlinkMacSystemFont,\"Geist\",\"Helvetica Neue\",Arial,sans-serif;\n}\n*{box-sizing:border-box;margin:0;padding:0}\n.stage{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--body);overflow:hidden}\n/* every widget sits at a fixed position on a fixed grid, so nothing reflows */\n.w{position:absolute;border-radius:40px;overflow:hidden}\n.wi{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;padding:24px}\n.bare{background:transparent}\n.bare .wi{padding:0}\n.btn{border-radius:50%;display:grid;place-items:center}\n.scr{background:var(--screen);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}\n.key{background:var(--key)}\n.live{background:var(--red);color:#0B0B0B}\n.k{font-size:16px;color:var(--grey);letter-spacing:-.005em;white-space:nowrap}\n.live .k{color:rgba(11,11,11,.55)}\n.t{letter-spacing:-.025em;line-height:1.15}\n.big{font-weight:300;letter-spacing:-.045em;line-height:.9;white-space:nowrap}\n.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.row{display:flex;align-items:center;min-width:0}\n.col{display:flex;flex-direction:column;min-width:0;min-height:0}\n.sp{flex:1;min-width:0;min-height:0}\n.ic{display:block;flex-shrink:0}\n.cvw{position:relative;min-height:0;flex-shrink:0}\n.cvw canvas{position:absolute;left:0;top:0;display:block}\n.tile{width:56px;height:56px;border-radius:6.35px;background:var(--tile);display:grid;place-items:center;color:var(--ink);flex-shrink:0}\n.logo{height:auto;fill:currentColor;display:block;flex-shrink:0}\n.play{width:56px;height:56px;border-radius:16px;background:var(--red);color:#232323;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(232,50,43,.55),0 0 42px rgba(232,50,43,.22)}\n.dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0}\n.live .dot{background:#0B0B0B}\n.lamp{width:8px;height:8px;border-radius:50%;background:#3A3A39;flex-shrink:0}\n.lamp.on{background:#F4F4F1;box-shadow:0 0 8px rgba(255,255,255,.55)}\n.ledbar{display:flex;gap:2px;height:12px;overflow:hidden}\n.ledbar i{flex:0 0 5px;border-radius:2px;background:var(--off)}\n.ledbar i.on{background:var(--ink)}\n.lead{flex:1;height:2px;margin:0 12px;min-width:12px;background:radial-gradient(circle,#3C3C3A 1px,transparent 1.2px) 0 0/6px 2px repeat-x}\n.hatch{background:repeating-linear-gradient(135deg,#262625 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px #262625}\n.hatch.lit{background:repeating-linear-gradient(135deg,#3C3C3B 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px #3C3C3B}\n.fade{-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}\n.dialfade{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.75) 30%,#000 44%,#000 56%,rgba(0,0,0,.75) 70%,rgba(0,0,0,.25) 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 12%,rgba(0,0,0,.75) 30%,#000 44%,#000 56%,rgba(0,0,0,.75) 70%,rgba(0,0,0,.25) 88%,transparent 100%)}\n.fadex{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent)}\nsvg.rl{position:absolute;overflow:visible;display:block}\n.nowline{position:absolute;height:2px;background:var(--red)}\n.nowline::before{content:\"\";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}\n.needle{position:absolute;width:2px;background:var(--red);border-radius:1px}\n.pgbar{display:flex;gap:6px;height:48px;flex-shrink:0}\n.pgbar b{border-radius:14px;background:#8E8E8C}\n.pgbar b.d{background:#4A4A49}\n.pgbar b.a{background:var(--ink);box-shadow:0 0 22px rgba(255,255,255,.18)}\n.lgd{position:relative;flex-shrink:0}\n.lgd > div{position:absolute;top:0;white-space:nowrap}\n.lgd .n{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--grey)}\n.lgd .m{font-size:21px;color:var(--soft);margin-top:4px;letter-spacing:-.02em}\n.lgd .a .n{color:var(--ink)}\n.lgd .a .m{color:var(--ink);font-weight:500}\n.lgd .n i{width:6px;height:6px;border-radius:50%;background:#6A6A68;flex-shrink:0}\n.lgd .a .n i{background:var(--ink);box-shadow:0 0 6px rgba(255,255,255,.6)}\n.lb{position:absolute;top:0;transform:translateX(-50%);color:#5C5C5A;letter-spacing:-.02em;white-space:nowrap}\n.lb.a{color:var(--ink)}\n.tx span{transition:color .35s ease}\n.tx .f{color:rgba(240,240,237,.3)}\n.live .tx .f{color:rgba(11,11,11,.4)}\n.isl{position:absolute;background:#000;color:#F2F2EF;display:flex;align-items:center}\n.cc{position:absolute;border-radius:40px;background:var(--key);display:flex;flex-direction:column;padding:24px;overflow:hidden}\n.cc.round{border-radius:50%;padding:0;display:grid;place-items:center}\n.sys{font-family:var(--sys);color:#F2F2EF}" + '</style><div class="stage" aria-hidden="true"></div>';
   var stage = root.querySelector('.stage');
+  /* coming in, and under a mouse: the pieces rise in once, in a wave from the top left; with a pointer, a widget lightens a
+     touch, its buttons and tiles give under a press and the Radio scale turns under the needle. None of it sticks: the
+     pointer leaving the board, or a few idle seconds, puts everything back as it was at 9:41 */
+  var fx = document.createElement('style');
+  fx.textContent = '.pc{transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.16,1,.3,1) var(--d,0s)}' +
+    '.stage.pre .pc{opacity:0;transform:translateY(36px) scale(.985)}' +
+    '.tile.ib,.btn{transition:background-color .25s ease,box-shadow .25s ease,transform .2s ease,filter .25s ease}' +
+    '.tile.ib.on{background:#2C2C2B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}' +
+    '@media (hover:hover) and (pointer:fine){' +
+      '.w:not(.bare)::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0;transition:opacity .3s ease;pointer-events:none}' +
+      '.w:not(.bare):hover::after{opacity:.035}' +
+      '.btn:hover{filter:brightness(1.12)}.btn:active{transform:scale(.94)}' +
+      '.tile.ib:hover{background:#242423}.tile.ib.on:hover{background:#30302F}.tile.ib:active{transform:scale(.94)}' +
+      '.w[data-w="mode-s"]{cursor:grab}.w[data-w="mode-s"].drag{cursor:grabbing}' +
+    '}';
+  root.insertBefore(fx, stage);
 
   /* ================= data ================= */
   var LOGO = '<path d="M84.5 0C112.993 0 138.191 14.1027 153.497 35.708C144.147 42.3237 138.034 53.2109 138.001 65.5283C138.013 65.5623 138.027 65.5959 138.039 65.6299H166.884C167.583 68.6933 168.115 71.8199 168.471 75H86.627C81.3804 75.0002 77.127 79.2534 77.127 84.5C77.127 89.7466 81.3804 93.9998 86.627 94H168.471C168.115 97.1801 167.583 100.307 166.884 103.37H138.039C138.027 103.404 138.013 103.437 138.001 103.471C138.034 115.788 144.147 126.675 153.497 133.291C138.191 154.897 112.993 169 84.5 169C37.8319 169 0 131.168 0 84.5C0 37.8319 37.8319 0 84.5 0ZM85.6699 29C54.9243 29.0001 30 53.8483 30 84.5C30 115.152 54.9243 140 85.6699 140C109.732 140 130.227 124.78 138.001 103.471L138 103.37H85.0557C74.6341 103.37 66.1855 94.9216 66.1855 84.5C66.1855 74.0784 74.6341 65.6299 85.0557 65.6299H138C138 65.596 138.001 65.5622 138.001 65.5283C130.227 44.2193 109.732 29 85.6699 29ZM246 140H174.63C166.759 140 159.468 137.516 153.497 133.291C159.776 124.428 164.39 114.303 166.884 103.37H246V140ZM310 29C340.376 29 365 53.6243 365 84V140H326V87.5C326 78.3873 318.613 71 309.5 71C300.387 71 293 78.3873 293 87.5V140H255V84C255 53.6243 279.624 29 310 29ZM246 94H168.471C168.82 90.8814 169 87.7117 169 84.5C169 81.2883 168.82 78.1186 168.471 75H246V94ZM246 65.6299H166.884C164.39 54.6968 159.776 44.5712 153.497 35.708C159.468 31.4832 166.759 29 174.63 29H246V65.6299Z" fill="currentColor"/>';
@@ -4470,17 +4486,17 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     },
     src: function(sz){
       if (sz === 's') return ['key',
-        '<div style="display:grid;grid-template-columns:repeat(2,52px);gap:10px">' + SRC.slice(0, 4).map(function(s){ return '<span class="tile" style="width:52px;height:52px">' + ic(s[0], 22) + '</span>'; }).join('') + '</div><div class="sp"></div>' +
+        '<div style="display:grid;grid-template-columns:repeat(2,52px);gap:10px">' + SRC.slice(0, 4).map(function(s){ return '<span class="tile ib" style="width:52px;height:52px">' + ic(s[0], 22) + '</span>'; }).join('') + '</div><div class="sp"></div>' +
         '<div class="row" style="gap:8px"><span class="lamp on"></span><span class="k">5 connected</span></div>'];
       if (sz === 'm') return ['key',
         '<div class="row" style="flex:1;align-items:stretch;gap:28px">' +
-          '<div class="col" style="flex:1.5"><div class="row" style="gap:8px;align-items:flex-start">' + SRC.slice(0, 4).map(function(s){ return '<div class="col" style="width:50px;align-items:center;gap:8px"><span class="tile" style="width:50px;height:50px">' + ic(s[0], 22) + '</span><span class="k" style="font-size:11px;white-space:nowrap">' + s[1] + '</span></div>'; }).join('') + '</div><div class="sp"></div>' +
+          '<div class="col" style="flex:1.5"><div class="row" style="gap:8px;align-items:flex-start">' + SRC.slice(0, 4).map(function(s){ return '<div class="col" style="width:50px;align-items:center;gap:8px"><span class="tile ib" style="width:50px;height:50px">' + ic(s[0], 22) + '</span><span class="k" style="font-size:11px;white-space:nowrap">' + s[1] + '</span></div>'; }).join('') + '</div><div class="sp"></div>' +
             '<div class="row"><span class="k" style="font-size:14px">App Connector</span><div class="sp"></div><span style="font-size:14px">Connected</span></div></div>' +
-          '<div class="col" style="flex:1"><div class="row" style="gap:12px"><span class="tile" style="width:50px;height:50px">' + ic('spk', 22) + '</span><div class="col"><span class="one" style="font-size:15px">Home Mini</span><span class="k" style="font-size:12px;margin-top:2px">6313DDAZMK</span></div></div><div class="sp"></div>' +
+          '<div class="col" style="flex:1"><div class="row" style="gap:12px"><span class="tile ib" style="width:50px;height:50px">' + ic('spk', 22) + '</span><div class="col"><span class="one" style="font-size:15px">Home Mini</span><span class="k" style="font-size:12px;margin-top:2px">6313DDAZMK</span></div></div><div class="sp"></div>' +
             '<div class="row"><span class="k" style="font-size:14px">Speaker</span><div class="sp"></div><span style="font-size:14px">Connected</span></div></div></div>'];
       var rows = '';
       SRC.forEach(function(s){
-        rows += '<div class="row" style="gap:14px;height:62px"><span class="tile" style="width:48px;height:48px;color:' + (s[2] ? 'var(--ink)' : 'var(--dim)') + '">' + ic(s[0], 21) + '</span>' +
+        rows += '<div class="row" style="gap:14px;height:62px"><span class="tile ib" style="width:48px;height:48px;color:' + (s[2] ? 'var(--ink)' : 'var(--dim)') + '">' + ic(s[0], 21) + '</span>' +
           '<span style="font-size:19px;color:' + (s[2] ? 'var(--ink)' : 'var(--dim)') + '">' + s[1] + '</span><div class="sp"></div><span class="lamp' + (s[2] ? ' on' : '') + '"></span></div>';
       });
       return ['key', '<div class="col" style="flex:1;justify-content:space-between">' + rows + '</div>'];
@@ -4488,10 +4504,11 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     mode: function(sz){
       var d = dims(sz), L = d[0] - 48, h = '';
       if (sz === 's') {
+        // the scale runs a width past either side (hidden under the fade), so it can be turned under the needle
         return ['scr', '<span class="k">Radio</span><div class="sp"></div>' +
-          '<div style="text-align:center;font-size:30px;letter-spacing:-.03em">Hourly</div>' +
+          '<div data-dial-l style="text-align:center;font-size:30px;letter-spacing:-.03em">Hourly</div>' +
           '<div style="position:relative;height:22px;margin-top:14px">' +
-            '<div class="dialfade" style="position:absolute;inset:0">' + ruler({dir:'h', len:L, n:23, maj:4, off:3, long:22, short:11, c:'#55554F'}) + '</div>' +
+            '<div class="dialfade" style="position:absolute;inset:0;overflow:hidden"><div data-dial-s style="position:absolute;left:0;top:0;height:22px">' + ruler({dir:'h', len:L * 3, n:67, maj:4, off:1, long:22, short:11, c:'#55554F', css:'left:' + (-L) + 'px;top:0'}) + '</div></div>' +
             '<span class="needle" style="left:' + (L / 2 - 1) + 'px;top:-6px;height:30px"></span></div>' +
           '<div class="row" style="margin-top:10px"><span class="k" style="font-size:13px">Daily</span><div class="sp"></div><span class="k" style="font-size:13px">Weekly</span></div>'];
       }
@@ -4592,6 +4609,64 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     canv = [].slice.call(stage.querySelectorAll('canvas')).map(function(c){ return { el:c, o:JSON.parse(c.dataset.o) }; });
     txs = [].slice.call(stage.querySelectorAll('[data-tx]')).map(function(el){ return { el:el, o:JSON.parse(el.dataset.tx) }; });
     txs.forEach(function(x){ setLine(x, 0); if (reduce) [].forEach.call(x.spans, function(s){ s.className = ''; }); });
+    // each piece rises in after the one up and to its left, a wave across the board, once
+    [].forEach.call(stage.children, function(el){
+      var x = parseFloat(el.style.left) || 0, y = parseFloat(el.style.top) || 0;
+      el.classList.add('pc'); el.style.setProperty('--d', (.05 + (x * .55 + y * .45) / (board.w * .55 + board.h * .45) * .5).toFixed(3) + 's');
+    });
+    stage.classList.toggle('pre', !entered && !reduce);
+    wire();
+  }
+  var entered = false;
+  function enter(){ if (entered) return; entered = true; void stage.offsetWidth; stage.classList.remove('pre'); }
+
+  /* the Radio scale: dragged sideways it turns under the needle, and the mode under it reads Daily, Hourly or Weekly as it
+     passes (Daily to the left, as the scale's own ends say); let go, it settles on the nearest */
+  var dial = null, tiles = [], idle = 0;
+  function wire(){
+    var w = stage.querySelector('[data-w="mode-s"]');
+    dial = w ? { w:w, s:w.querySelector('[data-dial-s]'), l:w.querySelector('[data-dial-l]'), x:0, to:0, raf:0, drag:null, D:(dims('s')[0] - 48) / 22 * 8 } : null;
+    tiles = [].slice.call(stage.querySelectorAll('.tile.ib'));
+  }
+  function dialMode(x){ return x > dial.D / 2 ? 'Daily' : x < -dial.D / 2 ? 'Weekly' : 'Hourly'; }
+  function dialPaint(){ dial.s.style.transform = 'translateX(' + dial.x.toFixed(2) + 'px)'; var m = dialMode(dial.x); if (dial.l.textContent !== m) dial.l.textContent = m; }
+  function dialGo(){
+    if (!dial || dial.raf) return;
+    var step = function(){
+      dial.raf = 0; if (dial.drag) return;
+      dial.x += (dial.to - dial.x) * .16;
+      if (Math.abs(dial.to - dial.x) < .05) dial.x = dial.to; else dial.raf = requestAnimationFrame(step);
+      dialPaint();
+    };
+    dial.raf = requestAnimationFrame(step);
+  }
+  // back as it was: the scale on Hourly, every tile let go
+  function restore(){ clearTimeout(idle); if (dial && !dial.drag) { dial.to = 0; dialGo(); } tiles.forEach(function(t){ t.classList.remove('on'); }); }
+  function nudge(){ clearTimeout(idle); idle = setTimeout(restore, 3500); }
+  if (!reduce) {
+    root.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      var t = e.target.closest && e.target.closest('.tile.ib');
+      if (t) { t.classList.toggle('on'); nudge(); return; }
+      if (dial && dial.w.contains(e.target)) {
+        dial.drag = { x0:e.clientX, from:dial.x }; dial.w.classList.add('drag'); cancelAnimationFrame(dial.raf); dial.raf = 0;
+        try { dial.w.setPointerCapture(e.pointerId); } catch (_) {}
+        e.preventDefault();
+      }
+    });
+    root.addEventListener('pointermove', function(e){
+      if (!dial || !dial.drag) return;
+      var lim = dial.D * 1.2, x = dial.drag.from + (e.clientX - dial.drag.x0) / (S * K);
+      if (Math.abs(x) > lim) x = (x > 0 ? 1 : -1) * (lim + (Math.abs(x) - lim) * .25);   // past the last mode it gives, a little
+      dial.x = x; dialPaint(); nudge();
+    });
+    var let_go = function(){
+      if (!dial || !dial.drag) return;
+      dial.drag = null; dial.w.classList.remove('drag');
+      dial.to = dial.x > dial.D / 2 ? dial.D : dial.x < -dial.D / 2 ? -dial.D : 0; dialGo(); nudge();
+    };
+    root.addEventListener('pointerup', let_go); root.addEventListener('pointercancel', let_go);
+    host.addEventListener('pointerleave', function(e){ if (e.pointerType !== 'touch' && !(dial && dial.drag)) restore(); });
   }
   function layoutLegends(){
     [].forEach.call(stage.querySelectorAll('[data-lgd]'), function(lg){
@@ -4689,8 +4764,12 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     tick();
   }
   function tick(){ if (!raf && seen && !document.hidden && !reduce) raf = requestAnimationFrame(frame); }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen = es[0].isIntersecting; tick(); }, { threshold:.05 }).observe(host);
-  else seen = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ seen = es[0].isIntersecting; tick(); }, { threshold:.05 }).observe(host);
+    var eio = new IntersectionObserver(function(es){ if (es[0].intersectionRatio >= .2) { enter(); eio.disconnect(); } }, { threshold:.2 });
+    eio.observe(host);
+  }
+  else { seen = true; entered = true; }
   document.addEventListener('visibilitychange', tick);
 
   var rt = 0;
