@@ -45,12 +45,12 @@ const PROJECTS = [
     href: "ongenoverview.html"
   },
   {
-    title: "Finboard", pitch: "Widget-first banking for early-career adults", year: "2026",
-    category: "Case study, iOS banking app",
+    title: "Microbank", pitch: "Widgets, points and shared boards for early-career adults", year: "2026",
+    category: "Case study, iOS app",
     video: "assets/video/finboard.mp4", poster: "assets/images/finboard.webp",
     problem: "Early-career adults can't read their own spending. Bank apps already collect the data, but keep it behind a login, so it never becomes self-understanding.",
     kpi: [{ v: "8", l: "Screens audited, WCAG 2.2 AA" }, { v: "224", l: "Text layers measured for contrast" }, { v: "105", l: "Below 4.5:1 before the redesign" }],
-    tldr: "An iOS banking app that shows spending in widgets, readable without opening the app.",
+    tldr: "An iOS app that reads spending in widgets, keeps points in view and settles shared costs with friends.",
     href: "finboard.html"
   },
   {
