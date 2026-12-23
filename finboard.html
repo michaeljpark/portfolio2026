@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Microbank — Michael Joongmin Park</title>
-<meta name="description" content="microbank: an iOS app for early-career adults, in three parts. Widgets that read spending without opening an app, points kept in view, and boards that settle shared costs with friends. Case study by Michael Joongmin Park.">
+<meta name="description" content="microbank: a co-accounting app for iOS. Friends who share costs track them on one board, settle through the bank apps they already use, and read the balance on the Home Screen. Case study by Michael Joongmin Park.">
 <meta name="theme-color" content="#0E0E10">
 <script>
   /* the page opens dark; a light choice made with the switch in the bar is remembered */
@@ -896,6 +896,35 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
 .mf-go>span{display:grid}
 .mf-d>span{display:grid}
 </style>
+<style>
+/* the product's name in the headline, in its colour: lime text on dark, a lime chip under ink on light */
+.hero .br{color:var(--brand)}
+html[data-theme="light"] .hero .br{color:var(--ink);background:var(--brand);border-radius:.2em;padding:0 .14em;margin:0 -.04em}
+/* what if: three weaknesses flow into one question and out into three answers */
+.whatif{display:grid;grid-template-columns:minmax(0,1fr) 44px auto 44px minmax(0,1fr);column-gap:12px;align-items:stretch;padding:clamp(20px,2.6vw,34px)}
+.wi-col{list-style:none;display:grid;grid-template-rows:repeat(3,1fr);gap:0}
+.wi-col li{display:grid;align-content:center;padding:14px 0;min-height:118px}
+.wi-col li+li{box-shadow:inset 0 .5px 0 var(--line)}
+.wi-col b{display:block;margin-top:5px;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.wi-col p{margin-top:5px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.wi-j{width:100%;height:100%;overflow:visible}
+.wi-j path{fill:none;stroke:var(--mute-2);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.wi-q{align-self:center;display:grid;gap:6px;justify-items:center;text-align:center;padding:18px 20px;border-radius:22px;background:var(--brand);color:#000;max-width:190px}
+.wi-q .k{color:rgba(0,0,0,.6)}
+.wi-q p{font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+@media (max-width:980px){.whatif{grid-template-columns:minmax(0,1fr);gap:8px}.wi-j{display:none}.wi-q{justify-self:start;max-width:none;margin:10px 0}.wi-col li{min-height:0}}
+/* the film's metaball layer, and the Deposits widget */
+.mf-goo{position:absolute;left:-150px;top:-150px;width:693px;height:800px;pointer-events:none}
+.mf-goo i{position:absolute;background:#1C1C1E}
+.mf-c{position:absolute;height:158px;border-radius:22px;overflow:hidden}
+.mf-who{position:absolute;left:14px;top:41px;display:flex;align-items:center;gap:6px}
+.mf-chipy{display:inline-flex;align-items:center;gap:4px;height:26px;padding:2px 9px 0 7px;border-radius:13px;background:#D4FF4F;color:#000;font-size:14px;line-height:16px;transform-origin:0 50%;white-space:nowrap}
+.mf-chipy b{font-weight:400;font-variant-numeric:tabular-nums}
+.mf-em{position:absolute;left:14px;top:80px;font-size:12px;line-height:15px;color:rgba(161,161,166,.6);letter-spacing:.1px;text-decoration:underline;text-underline-offset:2.5px;text-decoration-thickness:1px;white-space:nowrap}
+.mf-tag{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 7px 0 5px;border-radius:7px;background:#2C2C2E;font-size:11.5px;line-height:15px;white-space:nowrap;transform-origin:0 50%}
+.mf-tag>span{display:grid}
+.mf-up.c{right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#2C2C2E;place-items:center}
+</style>
 </head>
 <body>
 
@@ -943,10 +972,10 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
     <div class="hero-top">
       <div class="hero-l">
         <p class="meta"><span>Case study</span><i>/</i><span>iOS app</span><i>/</i><span>Accessibility</span><i>/</i><span>2026</span></p>
-        <h1 class="h1" id="heroTitle">Your receipt is not visible. <span class="soft">microbank puts it where you already look.</span></h1>
+        <h1 class="h1" id="heroTitle">Your receipt is not visible. <span class="soft"><span class="br">microbank</span> puts it where you already look.</span></h1>
       </div>
       <div class="hero-r">
-        <p class="lede">An iOS app for early-career adults, in three parts: widgets that read spending without opening an app, points kept in view, and boards that settle shared costs with friends. The widgets were audited against WCAG 2.2 AA.</p>
+        <p class="lede">A co-accounting app for iOS. Friends and small groups track what each person paid on a shared board, settle it through the bank apps they already use, and read where things stand on the Home Screen. It grew out of finboard, a widget-first banking concept.</p>
         <div class="actions">
           <a class="btn btn-brand" href="#widgets">Try the widgets<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
           <a class="btn btn-text" href="#audit">Read the audit</a>
@@ -954,7 +983,7 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
       </div>
     </div>
       <div class="film">
-        <div class="fs" id="filmStage" role="img" aria-label="The microbank widget motion: Balances writes who owes whom as a sentence, then the slot below it divides into the Daily Tracker and Points. The Daily Tracker swipes through the day’s transactions and the week, Points steps through three programs, the two join into Boards, and its arrow opens the app."></div>
+        <div class="fs" id="filmStage" role="img" aria-label="The microbank widget motion: Balances writes who owes whom as a sentence, arriving as a drop, then a drop leaves it and divides into the Daily Tracker and Deposits. The Daily Tracker swipes through the day’s transactions and the week, a new deposit lands in Deposits, the two flow together into Boards, and its arrow opens the app."></div>
         <div class="rail" id="rail" aria-label="Moments in the motion"></div>
         <div class="film-foot">
           <span class="long">One motion, six moments. Live HTML, not a video: tap a moment to jump to it.</span>
@@ -982,7 +1011,7 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
     <div class="pitch offset reveal stagger">
       <div><span class="k">Problem</span><p>There is no simple way to understand your spending quickly. The data exists, and the login in front of it is the barrier.</p></div>
       <div><span class="k">Insight</span><p>Adoption, not availability, is the bottleneck. The money tools already sit inside the bank app, and people never reach them.</p></div>
-      <div><span class="k">Outcome</span><p>An iOS-native app in three parts: widgets and a Live Activity, points, and shared boards. The widgets were designed and then audited against WCAG 2.2 AA (AODA).</p></div>
+      <div><span class="k">Outcome</span><p>An iOS co-accounting app: shared boards, settlement handed to Interac e-Transfer, and widgets that keep the balance in view. The widget set was audited against WCAG 2.2 AA (AODA).</p></div>
       <div><span class="k">My part</span><p>Solo: the research, the product and interaction design, the iOS components, the prototype and the accessibility audit.</p></div>
     </div>
     <div class="stats offset reveal stagger">
@@ -999,8 +1028,8 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
 <section class="sec" id="overview" data-chapter="Overview" aria-labelledby="ovTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="h2" id="ovTitle">A widget-&#8288;first money app, rebuilt around three parts.</h2>
-      <div class="lede"><p>As payments go cashless, the felt sense of spending money fades, and budgeting apps that are good at collecting data rarely turn it into self-understanding. microbank reframes spending as something to explore rather than track.</p><p>I treated native widgets as new interaction points and designed them to optimise financial cognition, so a person can understand their money without opening an app or logging in.</p><p>In December 2026 I rebuilt it as microbank. The widgets stay, and two things that also live outside any one bank app join them: reward points spread across programs, and costs shared with friends. One app, three tabs, and the same rule throughout: the number comes to you.</p></div>
+      <h2 class="h2" id="ovTitle">From a banking widget to accounting that friends share.</h2>
+      <div class="lede"><p>As payments go cashless, the felt sense of spending money fades, and budgeting apps that are good at collecting data rarely turn it into self-understanding. microbank reframes spending as something to explore rather than track.</p><p>I treated native widgets as new interaction points and designed them to optimise financial cognition, so a person can understand their money without opening an app or logging in.</p><p>In December 2026 I rebuilt it as microbank, a small-scale accounting app for people who share costs. It tracks who paid what, connects out to the finance apps they already use to move the money, and keeps the widgets as the place the balance is read.</p></div>
     </div>
     <div class="block">
       <div class="subhead reveal"><h3>From finboard to microbank</h3><p>What stayed, what changed, in order</p></div>
@@ -1008,14 +1037,14 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
         <ol class="jrny stagger">
           <li><span class="k">July 2026</span><b>finboard</b><p>A widget-first banking dashboard: spending read on the Home Screen, the Lock Screen and the Dynamic Island with no login, then audited layer by layer against WCAG 2.2 AA.</p></li>
           <li><span class="k">November 2026</span><b>The interview</b><p>A former bank engineer: concepts like this are on banks’ radar, and security keeps them out of development.</p></li>
-          <li><span class="k">December 2026</span><b>microbank</b><p>Rebuilt in three parts. The widgets stay, and points and shared boards join them, with a new name and a new mark.</p></li>
+          <li><span class="k">December 2026</span><b>microbank</b><p>Rebuilt as a co-accounting app. Shared boards become the core and the widgets stay as the place to read them, with a new name and a new mark.</p></li>
         </ol>
         <div class="panel" style="margin-top:var(--gap)">
           <div class="rules-h k"><span>finboard</span><span></span><span>microbank</span></div>
           <div class="rules stagger">
-            <div class="rule"><p>One part: widgets that read bank spending without opening the app.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>Three parts: the widgets, points across four programs, and boards for costs shared with friends.</p></div>
+            <div class="rule"><p>A reading layer: widgets that showed bank spending without opening the app.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>A co-accounting app: boards that track shared costs and settle them, with widgets for the balance.</p></div>
             <div class="rule"><p>The large widget read the day aloud and ended on one question.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>Balances writes who owes whom as one sentence, with the amount to you in lime.</p></div>
-            <div class="rule"><p>The Daily Tracker had four readings and ended on Until Payday.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>It keeps three, the card, the transactions and the week, and Points takes the slot beside it.</p></div>
+            <div class="rule"><p>The Daily Tracker had four readings and ended on Until Payday.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>It keeps three, the card, the transactions and the week, and Deposits takes the slot beside it.</p></div>
             <div class="rule"><p>The app behind the widgets held an AI forecast, Bills, Cards and Settings.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>Three tabs, Home, Accounting and Settings, where receipts are scanned and boards are settled through Interac e-Transfer.</p></div>
             <div class="rule"><p>An F drawn in two strokes, black on lime.</p><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><p>A mark of two quarter rings on the same lime, centred in the app icon.</p></div>
           </div>
@@ -1023,11 +1052,29 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
       </div>
     </div>
     <div class="block">
-      <div class="subhead reveal"><h3>Three parts</h3><p>What the rebuild put in one app</p></div>
+      <div class="subhead reveal"><h3>What if</h3><p>Three weaknesses in finboard, and the question they led to</p></div>
+      <div class="panel whatif reveal" role="group" aria-label="Three weaknesses found in finboard lead to one question, what if the accounting was shared, and microbank answers each of them">
+        <ol class="wi-col stagger">
+          <li><span class="k">Weakness 1</span><b>No core of its own</b><p>finboard only showed numbers the bank already held. Nothing happened in it that could not happen in the bank’s app.</p></li>
+          <li><span class="k">Weakness 2</span><b>Nothing to do</b><p>A glance has no next step. After reading the number there was no reason to stay, or to come back.</p></li>
+          <li><span class="k">Weakness 3</span><b>Little room to improve</b><p>Everything depended on banks opening their data, and the interview said security keeps that off the table.</p></li>
+        </ol>
+        <svg class="wi-j" viewBox="0 0 60 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C36 50 24 150 60 150M0 150H60M0 250C36 250 24 150 60 150"/></svg>
+        <div class="wi-q"><span class="k">What if</span><p>the accounting was shared?</p></div>
+        <svg class="wi-j" viewBox="0 0 60 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C36 150 24 50 60 50M0 150H60M0 150C36 150 24 250 60 250"/></svg>
+        <ol class="wi-col stagger">
+          <li><span class="k">microbank</span><b>A core of its own</b><p>A board totals who paid what and works out the fewest transfers that settle it.</p></li>
+          <li><span class="k">microbank</span><b>Something to do</b><p>Scan a receipt, add a cost, ask for money back, confirm that it arrived.</p></li>
+          <li><span class="k">microbank</span><b>Room to grow</b><p>It connects out to what people already use, Interac e-Transfer, texts and email, so it does not wait on banks opening their data.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="block">
+      <div class="subhead reveal"><h3>Three parts</h3><p>Track it, settle it, keep it in view</p></div>
       <div class="apps three reveal stagger">
-        <div><h4><i><svg aria-hidden="true"><use href="#fb-layout-grid"/></svg></i>Widgets</h4><p>Today’s spending, the week and the balance between friends, read on the Home Screen without opening the app.</p></div>
-        <div><h4><i><svg aria-hidden="true"><use href="#fb-gift"/></svg></i>Points</h4><p>Aeroplan, Scene+, PC Optimum and Starbucks in one place, each shown as the distance to its next reward.</p></div>
-        <div><h4><i><svg aria-hidden="true"><use href="#fb-users"/></svg></i>Boards</h4><p>A board per trip, home or project. It totals who paid what, works out the fewest transfers that settle it, and hands each one to Interac e-Transfer.</p></div>
+        <div><h4><i><svg aria-hidden="true"><use href="#fb-receipt"/></svg></i>Track</h4><p>Every cost goes on a board, typed in or scanned from a receipt. The board shows who paid what while it is still happening.</p></div>
+        <div><h4><i><svg aria-hidden="true"><use href="#fb-send"/></svg></i>Settle</h4><p>When a board closes it works out the fewest transfers and hands each one to Interac e-Transfer. microbank never holds the money.</p></div>
+        <div><h4><i><svg aria-hidden="true"><use href="#fb-layout-grid"/></svg></i>Glance</h4><p>Widgets read the balance, the day’s spending and the latest deposit on the Home Screen, without opening the app.</p></div>
       </div>
     </div>
     <div class="block">
@@ -1055,8 +1102,8 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 class="h2" id="pbTitle">Your receipt is not visible.</h2>
-      <p class="lede">Canadian bank apps already ship personal-finance tools, but they sit deep inside the app and go unused, and no major bank surfaces spending across institutions. I framed the problem around access rather than features: how do you put a person's own financial picture in front of them, at the moment and place they would actually glance at it?</p>
-      <figure class="glance-shot"><img src="assets/images/finboard-before.webp" data-clip="assets/video/finboard-before.mp4" width="2016" height="672" loading="lazy" decoding="async" alt="An iPhone shows a bank app’s Investing widget: a $48,213.57 balance and the day’s chart, the kind of number a bank puts in front of people today"></figure>
+      <p class="lede">Canadian bank apps already ship personal-finance tools, but they sit deep inside the app and go unused, and no major bank surfaces spending across institutions. Money shared with friends is further out of sight still: it sits in receipts, group chats and memory. I framed the problem around access rather than features: how do you put a person's own financial picture, and what they share with others, in front of them, at the moment and place they would actually glance at it?</p>
+      <figure class="glance-shot"><img src="assets/images/finboard-before.webp" data-clip="assets/video/finboard-before.mp4" width="2016" height="672" loading="lazy" decoding="async" alt="An iPhone on black shows a bank app’s Investing widget: a $48,213.57 balance and the day’s chart. In the clip its surface draws in, lets two drops go and opens again as microbank’s Balances widget"></figure>
     </div>
     <div class="block">
       <div class="subhead reveal"><h3>Reach the number</h3><p>Today's routine, and the one that replaces it</p></div>
@@ -1193,7 +1240,7 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
 <section class="sec" id="widgets" data-chapter="Widgets" aria-labelledby="wgTitle">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="h2" id="wgTitle">Banking data, before the apps.</h2>
+      <h2 class="h2" id="wgTitle">Shared costs, before the app.</h2>
       <p class="lede">The motion at the top runs on the same components as the widgets below, redrawn for the rebuild. Each one is live HTML: tap a card to play its moment, and use the last two the way you would on the Home Screen.</p>
     </div>
 
@@ -1202,7 +1249,7 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
         <div class="tour-t">
           <div class="tl on"><h3>Balances</h3><p>Who owes whom, as a sentence</p></div>
           <div class="tl" aria-hidden="true"><h3>Daily Tracker</h3><p>One card, three readings</p></div>
-          <div class="tl" aria-hidden="true"><h3>Points</h3><p>The distance to the next reward</p></div>
+          <div class="tl" aria-hidden="true"><h3>Deposits</h3><p>The last transfer in, and where it came from</p></div>
           <div class="tl" aria-hidden="true"><h3>Boards</h3><p>The week on the board you choose</p></div>
           <div class="tl" aria-hidden="true"><h3>Widget controls</h3><p>Set the limit without opening the app</p></div>
           <div class="tl" aria-hidden="true"><h3>Dynamic Island</h3><p>Three Live Activities, each in every size</p></div>
@@ -1253,12 +1300,12 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
             <ol class="steps"><li>The day as one number, on the card</li><li>A swipe: the same day as a list</li><li>Another swipe: the week as bars</li></ol>
             <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Play it again</button></div>
           </div>
-          <div class="demo-side tl" role="group" aria-roledescription="slide" aria-label="Points" data-a="Interactive: the Points widget steps from Aeroplan to Scene+ and PC Optimum, each with its distance to the next reward">
+          <div class="demo-side tl" role="group" aria-roledescription="slide" aria-label="Deposits" data-a="Interactive: the Deposits widget shows the latest transfer in: who sent it, how much, the masked address it came from, when, and its board">
             <div class="t">Tap the card, or use the button</div>
-            <ol class="steps"><li>A program reads as points to go</li><li>The bar shows how close the reward is</li><li>The chevron brings the next program</li></ol>
+            <ol class="steps"><li>The last deposit steps out as a new one lands</li><li>The amount counts up in lime</li><li>The address shows three letters, the rest masked</li><li>Its board is the tag at the bottom</li></ol>
             <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Play it again</button></div>
           </div>
-          <div class="demo-side tl" role="group" aria-roledescription="slide" aria-label="Boards" data-a="Interactive: the Daily Tracker and Points join into the Boards widget, which shows a board’s week and switches to the next board">
+          <div class="demo-side tl" role="group" aria-roledescription="slide" aria-label="Boards" data-a="Interactive: the Daily Tracker and Deposits join into the Boards widget, which shows a board’s week and switches to the next board">
             <div class="t">Tap the card, or use the button</div>
             <ol class="steps"><li>Two small widgets join into one</li><li>Each expense lands on its day</li><li>Lime marks what you paid</li><li>The chevron brings the next board</li></ol>
             <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Play it again</button></div>
@@ -1280,7 +1327,7 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
       <div class="tour-how">
         <div class="tl on"><ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-message-square-text"/></svg><span><b>One sentence</b><span class="pr"><span class="vh">Problem: </span>A table of balances takes a moment to work out on a widget.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Balances writes it out: “Sora, Daniel owe you $196 for Blue Mountain”.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-highlighter"/></svg><span><b>Lime is money to you</b><span class="pr"><span class="vh">Problem: </span>On a small widget every number competes for the eye.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Only money coming to you is lime. What you owe stays grey, in the same sentence.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-up-right"/></svg><span><b>Opens where the sentence points</b><span class="pr"><span class="vh">Problem: </span>A widget that opens the app’s front page makes you look for the same thing again.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>A tap opens the list of what you owe and are owed, and the arrow says so.</span></span></span></li></ul></div>
         <div class="tl" aria-hidden="true"><ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-sliders-horizontal"/></svg><span><b>Visual modes, by preference</b><span class="pr"><span class="vh">Problem: </span>People read money differently: some want one number, some a list, some a trend. One fixed layout suits only some of them.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The small widget switches between three visual modes, so each person keeps the one they read best.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-gallery-horizontal"/></svg><span><b>Switched on the Home Screen</b><span class="pr"><span class="vh">Problem: </span>Changing what an iOS widget shows means pressing and holding to edit it, or opening the app.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>A swipe on the card changes the mode in place.</span></span></span></li></ul></div>
-        <div class="tl" aria-hidden="true"><ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-gauge"/></svg><span><b>A bar, not a table</b><span class="pr"><span class="vh">Problem: </span>A list of reward tiers doesn’t show how close the next one is.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>One bar per program fills toward its next reward, with the percentage beside it.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-gallery-horizontal"/></svg><span><b>Programs, in place</b><span class="pr"><span class="vh">Problem: </span>Each loyalty program has its own app and its own widget.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The chevrons step through Aeroplan, Scene+ and PC Optimum inside one widget.</span></span></span></li></ul></div>
+        <div class="tl" aria-hidden="true"><ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-circle-check"/></svg><span><b>Proof it arrived</b><span class="pr"><span class="vh">Problem: </span>Knowing a transfer landed usually means leaving to check the bank app.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The widget shows the deposit itself: who sent it, how much and how long ago.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-user-check"/></svg><span><b>Three letters, then stars</b><span class="pr"><span class="vh">Problem: </span>A full address on a Home Screen can be read by anyone nearby.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Only the first three letters show. The rest is masked, underlined and dimmed.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-gauge"/></svg><span><b>One, not a feed</b><span class="pr"><span class="vh">Problem: </span>A list of deposits turns a glance into reading.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>It shows the single latest one, and a tap opens its board.</span></span></span></li></ul></div>
         <div class="tl" aria-hidden="true"><ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-calendar-check"/></svg><span><b>The week, not a list</b><span class="pr"><span class="vh">Problem: </span>A list of expenses hides when the spending happened.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Each expense sits on its day of the week, so a trip reads as a shape.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-circle-check"/></svg><span><b>Yours, in lime</b><span class="pr"><span class="vh">Problem: </span>On a shared board it is hard to see which costs were yours.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The expenses you paid are lime. Everyone else’s stay grey.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-up-right"/></svg><span><b>Opens at that board</b><span class="pr"><span class="vh">Problem: </span>A widget that opens the app’s front page makes you find the board again.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>A tap opens the app on the board the widget is showing.</span></span></span></li></ul></div>
         <div class="tl" aria-hidden="true"></div>
         <div class="tl" aria-hidden="true"><ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-maximize-2"/></svg><span><b>Every size, designed</b><span class="pr"><span class="vh">Problem: </span>iOS decides how much room the island gets, from a small circle to a full card, so a message written for one size breaks in the others.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Each activity is drawn at every size: Minimal keeps the mark, the ring or the sound bars, Compact adds the number, and Expanded adds the detail and the one action, Set $40. Tap the island to step through them.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-smartphone"/></svg><span><b>Lock Screen</b><span class="pr"><span class="vh">Problem: </span>Unlocking the phone just to check a number is a step people skip.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Each activity also has a Lock Screen version that reads before the phone unlocks, and today’s summary can set tonight’s cap from there.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-accessibility"/></svg><span><b>Reduce Motion</b><span class="pr"><span class="vh">Problem: </span>Moving sound bars can be uncomfortable for people who are sensitive to motion.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>With Reduce Motion on, the read-aloud’s sound bars and waveform hold still.</span></span></span></li></ul></div>
@@ -1332,11 +1379,11 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
           </div>
           <div class="tl">
           <div class="reveal">
-            <p class="small" style="max-width:66ch;margin-bottom:34px">Because the widget is the product, cutting complexity out of the app came first rather than last. Deciding which elements and which words earned a place on each screen changed the feature priority. After the rebuild, what survived is three tabs and a points sheet, each covering something a glance can’t finish.</p>
+            <p class="small" style="max-width:66ch;margin-bottom:34px">Because the widget is the product, cutting complexity out of the app came first rather than last. Deciding which elements and which words earned a place on each screen changed the feature priority. After the rebuild, what survived is three tabs, each covering something a glance can’t finish.</p>
             <div class="apps stagger">
               <div><h4><i><svg aria-hidden="true"><use href="#fb-home"/></svg></i>Home</h4><p>One number for what you’ll get or need to pay across every board, the next move as a suggestion, and the receipts captured most recently.</p></div>
               <div><h4><i><svg aria-hidden="true"><use href="#fb-users"/></svg></i>Accounting</h4><p>Boards for trips, homes and projects: who is in, who paid what, and the transfers that settle it through Interac e-Transfer.</p></div>
-              <div><h4><i><svg aria-hidden="true"><use href="#fb-gift"/></svg></i>Points</h4><p>Four loyalty programs, each with its balance, its next reward and how far away that is.</p></div>
+              <div><h4><i><svg aria-hidden="true"><use href="#fb-scan"/></svg></i>Receipts</h4><p>A scan reads the shop, the date and the total. The receipt can wait in Recent until it has a board.</p></div>
               <div><h4><i><svg aria-hidden="true"><use href="#fb-settings"/></svg></i>Settings</h4><p>Where friends pay you, by email or mobile, with Autodeposit or a security question. Reminders, light and dark, and which board the widget shows.</p></div>
             </div>
           </div>
@@ -1354,7 +1401,7 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 class="h2" id="apTitle">Three tabs for what a glance can’t finish.</h2>
-      <div class="lede"><p>The rebuild kept the widgets and added the two things they kept pointing at: points that sit unused across loyalty programs, and money friends owe each other after a shared weekend.</p><p>The app is three tabs, Home, Accounting and Settings. The phone below is the prototype itself, live in HTML: every tap works, and the buttons beside it jump to the moments worth seeing.</p></div>
+      <div class="lede"><p>The rebuild made shared accounting the core: what friends owe each other after a weekend away, a month of bills or one dinner.</p><p>The app is three tabs, Home, Accounting and Settings. The phone below is the prototype itself, live in HTML: every tap works, and the buttons beside it jump to the moments worth seeing.</p></div>
     </div>
 
     <div class="block">
@@ -1366,11 +1413,10 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
           <div class="tl" aria-hidden="true"><h3>Confirm a transfer</h3><p>Checked off by the people in it</p></div>
           <div class="tl" aria-hidden="true"><h3>Receipts</h3><p>Captured first, placed after</p></div>
           <div class="tl" aria-hidden="true"><h3>Leave a board</h3><p>With everyone told</p></div>
-          <div class="tl" aria-hidden="true"><h3>Points</h3><p>How far to the next reward</p></div>
-          <div class="tl" aria-hidden="true"><h3>Back on the Home Screen</h3><p>All three parts, as widgets</p></div>
+          <div class="tl" aria-hidden="true"><h3>Back on the Home Screen</h3><p>The same boards, as widgets</p></div>
         </div>
       </div>
-      <div class="panel demo tour reveal" id="appTour" role="region" aria-roledescription="carousel" aria-label="Eight moments in the app">
+      <div class="panel demo tour reveal" id="appTour" role="region" aria-roledescription="carousel" aria-label="Seven moments in the app">
         <div class="tour-stage app-stage"><iframe src="microbank.html?embed&amp;theme=dark" title="The microbank prototype, live" loading="lazy" style="color-scheme:light"></iframe></div>
         <div class="tour-sides">
           <div class="demo-side tl on" role="group" aria-roledescription="slide" aria-label="Home" data-scene="home">
@@ -1403,14 +1449,9 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
             <ol class="steps"><li class="on">Edit a board you belong to</li><li class="on">Leave the board sits at the bottom, in red</li><li class="on">A question names what is still open before you go</li></ol>
             <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Leave Zine fair</button></div>
           </div>
-          <div class="demo-side tl" role="group" aria-roledescription="slide" aria-label="Points" data-scene="points">
-            <div class="t">Scroll the sheet on the phone</div>
-            <ol class="steps"><li class="on">Each program shows its balance and what it buys</li><li class="on">The bar measures the distance to the next reward</li><li class="on">Rewards already reached are one tap from being used</li></ol>
-            <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Open Aeroplan</button></div>
-          </div>
           <div class="demo-side tl" role="group" aria-roledescription="slide" aria-label="Back on the Home Screen" data-scene="ios">
             <div class="t">Tap an arrow, or swipe a widget</div>
-            <ol class="steps"><li class="on">Balances reads who owes whom as a sentence</li><li class="on">The Daily Tracker and Points sit side by side</li><li class="on">Boards shows the week on the board you choose</li></ol>
+            <ol class="steps"><li class="on">Balances reads who owes whom as a sentence</li><li class="on">The Daily Tracker and Deposits sit side by side</li><li class="on">Boards shows the week on the board you choose</li></ol>
             <div class="demo-act"><button class="btn btn-brand" type="button" data-act>Go to the Home Screen</button></div>
           </div>
         </div>
@@ -1424,7 +1465,6 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
         <div class="tl" aria-hidden="true"><ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-circle-check"/></svg><span><b>Asked before it counts</b><span class="pr"><span class="vh">Problem: </span>A transfer ticked by mistake hides a debt that is still open.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Ticking it asks first, “Did you get $167.73 from Sora?”, and points to the email or text that proves it. The answer is Yes or No.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-user-check"/></svg><span><b>Only the two people in it</b><span class="pr"><span class="vh">Problem: </span>If anyone on the board can tick anyone’s transfer, the record stops meaning anything.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The checkbox appears only on transfers you sent or are receiving. Everyone else’s are read-only.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-undo"/></svg><span><b>Taken back in a tap</b><span class="pr"><span class="vh">Problem: </span>A wrong Yes shouldn’t need a new expense to correct it.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Confirmed transfers stay listed under the open ones, and tapping one reopens it.</span></span></span></li></ul></div>
         <div class="tl" aria-hidden="true"><ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-scan"/></svg><span><b>Read off the photo</b><span class="pr"><span class="vh">Problem: </span>Typing a receipt in at the till is the step people skip.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The scan marks the shop, the date and the total on the photo and fills them in.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-receipt"/></svg><span><b>Capture now, place later</b><span class="pr"><span class="vh">Problem: </span>At the till you don’t always know which board a cost belongs to.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>A receipt can wait in Recent with an “Add to board” tag until it has a home.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-plus-square"/></svg><span><b>A board from a receipt</b><span class="pr"><span class="vh">Problem: </span>The first cost of a new plan arrives before the plan has a board.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>New board sits at the end of the list, and creating it adds the receipt in the same step.</span></span></span></li></ul></div>
         <div class="tl" aria-hidden="true"><ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-log-out"/></svg><span><b>Not a quiet exit</b><span class="pr"><span class="vh">Problem: </span>Someone slipping out of a shared board leaves the others with numbers that no longer add up.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Leaving asks first and says it plainly: members will be notified, and you still owe $52.88.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-bell-off"/></svg><span><b>No notice once it’s settled</b><span class="pr"><span class="vh">Problem: </span>A warning on a board with nothing left to pay is noise.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>When every transfer is confirmed, leaving needs no question and no notice.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-pencil"/></svg><span><b>Only on a board you’re in</b><span class="pr"><span class="vh">Problem: </span>A way out makes no sense on a board that doesn’t exist yet.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>The link appears when you edit an existing board, never while you create one.</span></span></span></li></ul></div>
-        <div class="tl" aria-hidden="true"><ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-gift"/></svg><span><b>Distance, not balance</b><span class="pr"><span class="vh">Problem: </span>A points balance means nothing until you know what it buys.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Each program reads as a distance: 4,100 to go until “Fly to Europe”.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-library"/></svg><span><b>Four programs, one place</b><span class="pr"><span class="vh">Problem: </span>Points sit in four separate apps, each with its own way of counting.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Aeroplan, Scene+, PC Optimum and Starbucks sit side by side, each with its next reward.</span></span></span></li></ul></div>
         <div class="tl" aria-hidden="true"><ul class="how"><li><svg class="fi" aria-hidden="true"><use href="#fb-message-square-text"/></svg><span><b>One sentence</b><span class="pr"><span class="vh">Problem: </span>A table of balances takes a moment to work out on a widget.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Balances writes it out, “Sora, Daniel owe you $196 for Blue Mountain”, with people in grey chips and the amount in lime.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-up-right"/></svg><span><b>Two controls, everywhere</b><span class="pr"><span class="vh">Problem: </span>Widgets that each behave differently have to be learned one by one.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>A tap opens the app at that exact place, and the arrow marks it. The chevrons, or a swipe, switch what the widget shows.</span></span></span></li><li><svg class="fi" aria-hidden="true"><use href="#fb-contrast"/></svg><span><b>Light and dark</b><span class="pr"><span class="vh">Problem: </span>A lime that reads on black washes out on white.</span><span class="so"><svg aria-hidden="true"><use href="#fb-to"/></svg><span><span class="vh">What it does: </span>Every screen is drawn in both. Lime is #D4FF4F in dark and a deeper #BFEA35 in light, always under black text.</span></span></span></li></ul></div>
       </div>
     </div>
@@ -1498,11 +1538,11 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
     </div>
 
     <div class="block">
-      <div class="subhead reveal"><h3>The final set</h3><p>Every widget and view, measured the same way</p></div>
+      <div class="subhead reveal"><h3>The final set</h3><p>Boards and each view of the card, measured the same way</p></div>
       <div class="reveal">
             <div class="panel aud" id="audF">
               <div class="aud-bar">
-                <div class="seg" role="tablist" aria-label="Small widget view" id="audFseg"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-i="0">Daily tracker</button><button role="tab" aria-selected="false" data-i="1">Transactions</button><button role="tab" aria-selected="false" data-i="2">Weekly trend</button><button role="tab" aria-selected="false" data-i="3">Points</button></div>
+                <div class="seg" role="tablist" aria-label="Small widget view" id="audFseg"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-i="0">Daily tracker</button><button role="tab" aria-selected="false" data-i="1">Transactions</button><button role="tab" aria-selected="false" data-i="2">Weekly trend</button></div>
                 <div class="aud-layers" role="group" aria-label="Marks on the widgets"><button type="button" aria-pressed="true" data-l="c"><i class="d" aria-hidden="true"></i>Contrast</button><button type="button" aria-pressed="true" data-l="t"><i class="q" aria-hidden="true"></i>Touch targets</button></div>
               </div>
               <div class="aud-part">
@@ -1521,12 +1561,12 @@ html[data-theme="dark"] .th-btn svg{transform:rotate(180deg)}
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 class="h2" id="imTitle">Banks are watching the idea. <span class="soft">Security is what holds it back.</span></h2>
-      <p class="lede">microbank is a concept, so the test of its impact is whether the people who build banking take the problem seriously. In November 2026 I put it to someone who had worked on exactly that side of a bank.</p>
+      <p class="lede">finboard was a concept, so the test of its impact was whether the people who build banking took the problem seriously. In November 2026 I put it to someone who had worked on exactly that side of a bank. The answer shaped the rebuild.</p>
     </div>
     <div class="block reveal">
       <div class="subhead"><h3>From inside a bank</h3><p>An interview, November 17, 2026</p></div>
       <div>
-        <figure class="im-ph"><img src="assets/images/finboard-hall.webp" data-clip="assets/video/finboard-hall.mp4" width="1800" height="600" loading="lazy" decoding="async" alt="A microbank title slide, “Your banking, before the app”, fills a large screen above a stage in a dark auditorium"></figure>
+        <figure class="im-ph"><img src="assets/images/finboard-hall.webp" data-clip="assets/video/finboard-hall.mp4" width="1800" height="600" loading="lazy" decoding="async" alt="A microbank title slide, “Co-accounting, at a glance”, fills a large screen above a stage in a dark auditorium"></figure>
         <figure class="im-q">
           <blockquote><p>Concepts like this, around access to account information, are on banks’ radar. For security reasons, none of them is in development yet.</p></blockquote>
           <figcaption>Former TD engineer, security department · Interview, November 17, 2026</figcaption>
@@ -1641,10 +1681,10 @@ function watch(el, ctl) {
    one control does, the two join into Boards, and its arrow opens the app. Positions are iOS points. */
 const MB = (() => {
   const FACE = {"sora": "data:image/webp;base64,UklGRtwCAABXRUJQVlA4INACAAAQDwCdASpCAEIAPpVCm0mlo6KhKPksALASiWUA0sEL1u75fw26nZ2UmTxSXCLpFenvYLOK5INq9BP5Is7zcO2dKjy2+V7utV2Mct6kJd9G5bXZf9BNlRey3Lz0eVGEUJNWDqVbaXR9Q6HELMvTtADSj2Yt1i8k4vRUc7Q1SVzbOAAA/vinb6vqiigBEjhW/eJUn39Ftnu9XXf6U/m7i8ruYEWJQ2GGOgkrb8VGM0aayXM01xR74iXewjT+fyRMORPdCuyKub09uNz1XVdgECbvG4BY2+9jZzFUR+gxNAIocv/20PppSVCEBa16meKtLOEvmhlgNit/TBcv76+Z2pbl3eNrqmCRdFnYcIP/Rm8oEumHEPPRfJwABhIn56qTgwjIo7DFYU9OTw9Fu55c9s61sQiNxZOLg8/88WAL0P1KoSLLYyOEWQM2Z4KsBo41yKgIAQ4Wzxq2JWWQ+orBDuTL7c2dBkbcu4a1ZvrMk8YfuV/hWM/WCr2d0Nz46SRlegT/i7G0hvHD8qkj/AzRk00Kr+DUpAgkFmKhnPeRGwz6BFx1aw0Jj6xVWar0uBhHAPus+B+4mOZQgZgVxsCzmRKNOzCHH/wimgUmUJdMSrjlmUfmL53hXL/nDwJsYhmc9kxphwfdtvr47KdZjdvER6NQvYMv/W72bHdOBbGcAMvQEZMvxr0icFRnEpl+mfGYFJzoK2mUK1nTSZCfPZEUh2RwuDOxRXRWzRTutV900Bf4xIT4RgldkndvfFupRf1F71izgdhupSHmkYR/YTOlEY0eO7VTNdSyhS6d6mp8Xy/eqWZQv4cWY07OHiIzV1dKWyJ13nI5+LQnzmdslw4BB/gOf8Zj/7sSSjg5xyJzUOy6dKq1AaFGKg3Tp7W8/Msjt33k0WXM9RBJ9uldiK424qfFQd+bbHOzvuMRjnCsO3eESVyGGThBO1CS/OJV8AAAAAA=", "daniel": "data:image/webp;base64,UklGRgwCAABXRUJQVlA4IAACAACwCgCdASpCAEIAPpVEnEslo6Khp7K7WLASiWUvekonl1yljQcmnyAsVF8QRWpFZZGOlaqHpQIZ7L/d+obGIooAENvX25a4pGiYWqp4YI8O2VrL6VgatlwY469VY8AAAP7CIXm/6lYz2G5n6+76uVKtwOfgg6FfXUVsfu3d+IwTFzm+vI1ozJLorLXcgwSbm+Wiuv8MwPfsgyv6o/RSJ0jTOCwDhk3FgwLGMxKzyu4kNVwM2a/SaFAwO7K7sZktZ+EWMgWFHWOZU96Q73HoPHXQnIbrp09BGkErsNj6JpEPYYKPoHIF9jV+wWYKquUT5jCI3dfreEgCjshPulQy5Ed0SeaFjGrHPwlRGy5/vD2y/eCNqsieFVRRLGa/1GbX4NjmJsopyrRnJvkT73CqxU4THFBVGr0uFHzG3fb5c7PuzUF4cCIzS1lK/2Nq50t7NCp65mRMQMvpS5rtnA1rQrq9yAMMhDMw/A6q9Is8nJal9+U6sg3r8cAhbwR9xhe2JZSHVTHDwEjYZ4hJyszKCS1Gb9BaaQDccrVlH1aAiyCT0RCv9h+USkh45gOiykebqUF18R+qSw8tAxE4E67AojZynQrwvIqU28kFslGADIJSAPWwMbOIRshwBH4fHnmxab9L4sRIooJ47JdFpd483S1cjudDd7V+OWv7Kri0RgAAAA==", "marcus": "data:image/webp;base64,UklGRngCAABXRUJQVlA4IGwCAABQDQCdASpCAEIAPpVAm0ilpCKhLhdK2LASiUAaPKpLat25bzojkK7tXvV/upaPYmymrr0CaAkN5wdFYj1FTGUF1bSBgj41pXCd0e46qXMDRwsLc4igmUXsppZlEgd2G9azQLCgJvc190X64uttvnWDJx9gAP74itbvWhYaoIKRsTd/ga6QIyXNGOVAny++Du+/iCqta2oYZf/mgr1diUKAdeJ8vktlRZq/EWCrhh8vqdCdcFRIvwB4vNZQHUkuj4t0enzRy9naqFdF1LGOmFNDJk0M/+xTwvq6N2nb+iS5ojnUwZ+P5pSr+y4CTzNGg2nKjFev69mbb2K1UKwye9wp7gUzLKio4y06Ynv/uvENuGq8kHL2IiPrmkB4yBkAQ0q4x5lvNKj5SY/Gm1SHsZjOYmVCCf0xrqPD6LIKN52UX1xT5EX6SAaWHC4ytEP7vtK5we8u7BbvXjZ0q1KLGTO60sYrtPWjdZt/rz3ZhDROOc35SVuBuyAKioAbACzK5By7zW1EwtPDM3RD3ujgfHu0v7RoNAbfO/am4j9kRatZ81pS7Bg6mS3DZLNAibiLUzyKtzNLx/tPl5RrIwXObWtcB+eQFI9u8t7jxrgMOhbHHUwJ0Q5iC6hpomDYAH4b1GvykcR3WbKGRlXP8Mdbhq9PAJ9YltiAU9HG/TEp5juLjYxslQhY8fbpjFGZMYX/uHyvnPsRRUuGpHsKHROhCRxHMcJxhnq0wZ6MnE7iQX23jszEod1g+/O0ohnxpwDbvcuO2sQ7RpdvOcGo/qDfD+cRXYWxqZYr6j1cOghu2x9igMyi7nSSjN5aQAAAAA==", "you": "data:image/webp;base64,UklGRu4CAABXRUJQVlA4IOICAAAQEACdASpCAEIAPpVCm0olo6IhqlYLSLASiUAZoAUlwoxm3D52bTh4FP0dE3GONrQZksS724UjAm9Fa/Bz/aJcK28IMx1Elvg+p3Ls9f2rM/eVS1aXrrpZNbi+ztAu/aLf5Oi7BG+qR5jsqgfbSJq/jhUguVF6C864FjHYM1mRnKCNnXFpIePkgAD++Nzv8VDA1tcaHRhM7UpUnVW/TGda15vf75S0kB+uxEfvH9s0Fr9A9645O9X2Mw+X1erseGxFOj+TDVVRForVoUT4zgduVxaAi0SbKvbdj9AAeNulib0rfcf0nk9MIwjYH/JLB/S0immC7OL4Ql0YClBvbGwhINmEEYhy1Sfp6ygoNJpQFqPiCtAoAKM/L7wC4XZvIG1+Q9BnC6Z3yCL/qfR+Y0u4p0fMiRJv1Sp4Nj/izhnIuC+rzgEQ+dGs7QWWONxJdeZqpGbp5uBY1H/oNNSOj3fGoyz7MALDGoa3RLGKE2nf5WRkgvbErHdun/g2XWDTYdqPnoE9l8OJDnc8CoY6sRg6JhSVcWiMF/miMXX4O0cczL9LUG/e6OTPW7LnhjYGCHz3ysQrIQwgP/MihqXXDMsOnBdt320B+6dmudsdrgfvuvBiecnJO/slEBjty1H5JvFY6c5Jwyvj+0npkmBFTte5/Hf1KeQ6gQ53lWcPFcUQfnGpEJwLMK+xbKUTaTGzWhotxhlvNiO6Vxjt+opGxavZRowLMnNDQkqbQHXaWK4Thmn/qy7+wUV5BEOA1VGPxpK99odjdlUYg6iTXo3RyIqZDXWf4ODvug2f7MQgn6u5uSLekvq6168/zPQhW+ddhSPz/KTb8svZTecsBYpVu3jwT6RjCSWe++StuOe65bwxPYDxRkQ99hOTh5zQapNwPt+cym+NihQLA6wo6ev0AlyGr1sySSJuApq73L8cPlIHBp2cfcrWTp9QAwdtC7KqkiIvjT+u8hbv5BddVbyAoEAAAAA=", "jay": "data:image/webp;base64,UklGRpICAABXRUJQVlA4IIYCAACQDQCdASpCAEIAPpVGnEmlpCKhJnmcALASiWcA0LFVyf6mqVaDzJzEsw7unrC4d/GeRKK49rGhoij9AEJ2rYWVFqm6ZzhgoJqWLtpbi+j/oBg1mdc8lONiO4+7gEsHwSlbou9kPEzzJ6bx298HcYy92F9MlsAA/vj3h+DZIpuR4JpsBE5IqJLOQmT8dB75IIq32pFVaXuoVxpP+hsw36GO3SGUBzDSTIhSByNJC4a721PbmKuq8kzqOFHHgUU/UTcaJYiBDpN+nEahHXTh1lSoXBcdE1Zt0o2QZz1X275x260F2ua+UMlL/XSXrJQfbkP05tXvV3qj76+/y4ViHcNFD+PAmjtek2lJqtzhaRLPbpp5Buqw/a1g8DKf91uPZgzkPIceSEVanqespV+Iteo6szbrTdW41b7S9uyITh2ZKS7QN42e49JpnTRzhQuiGB8/AwQIumvb9edv3KuyYymxYWkGrw1epICG131SDKDKaSceywJzxn/4mz6XqBjrdRpZlUN4Fcv0850KA51zz64ehCz2TUEDD312le2DsMnqq1SGcu8zjsDw/o2t4ygeJX1uJrW+XhjXExdOqaY9wgw+JTozf+/LyuHAuB9PWG/ukbMRF5if3EjyBbbBj4gLYyOagDP4+P84RnjLb76w3b7/hg2mCxp+VOOsevzocyu28h5aGgbGVDqLkAy3+tg16MqyqEi2pv5FzKwwX45J7OMqA+A61HDQBR5PehmsMwzNYrnbt/82g5nbSZmi8i7vPdrseOsr1e96+CxWYKGkYt2eLExpl1kMCixWONPtuyjdqbR+TIDsdpYPoH9tjqKYI/fYtNMYlgj/ctKnzO7zdCeS/EK4AAAA"};
-  const DUR = 27.5, CH = [['Balances', 0], ['Split', 5.5], ['Swipe', 9.5], ['Points', 14], ['Boards', 18.5], ['Open', 24]];
+  const DUR = 27.5, CH = [['Balances', 0], ['Split', 5.5], ['Swipe', 9.5], ['Deposit', 14], ['Boards', 18.5], ['Open', 24]], GO = 150;
   const ic = (d, z = 16, sw = 1.8) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const I = {
-    up: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>', left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>',
+    up: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>', dl: '<path d="M17 7 7 17"/><path d="M17 17H7V7"/>', left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>',
     mountain: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>', book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
     bed: '<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',
     cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
@@ -1656,7 +1696,6 @@ const MB = (() => {
   const av = p => `<i class="mf-av" style="background-image:url(${FACE[p]})"></i>`;
   const tk = (h, c = '', a = '') => `<span class="mf-tk ${c}" data-k="tk" ${a}>${h}</span>`, chip = h => `<span class="mf-chip">${h}</span>`, nm = (t, c) => `<span data-c="${c}">${t}</span>`;
   const UP = ic(I.up, 16, 2), NAV = w => `<span class="mf-nav"><b data-t="Previous ${w}">${ic(I.left, 15, 2)}</b><b data-t="Next ${w}" data-c="Chevron" data-kind="ui" data-fg="#fff">${ic(I.right, 15, 2)}</b></span>`;
-  const PROG = [['Aeroplan', 4100, 'Fly to Europe', 87], ['Scene+', 6800, 'Travel, $100 off', 32], ['PC Optimum', 1600, '$10 off your shop', 84]];
   const WK = [62, 41, 88, 35, 70, 24, 57], WD = 'WTFSSMT';
   /* data-c and data-t name the layers and the tap targets the audit measures; the film does not read them */
   const week = cols => { let me1 = 0, ot1 = 0; return `<span class="mf-wk">${'MTWTFSS'.split('').map((d, i) => `<span><em ${i ? '' : 'data-c="Day label"'}>${d}</em>${(cols[i] || []).map(([n, me]) =>
@@ -1673,36 +1712,43 @@ const MB = (() => {
   const dayStill = v => `<div class="mf-in" style="left:0">${P_DAYTOP}<div class="mf-card" style="color:${v ? '#fff' : '#000'}${v ? '' : ';background:#D4FF4F'}" data-t="Card (next view)" ${v ? '' : 'data-c="Card surface" data-kind="ui" data-fg="#D4FF4F"'}>
     <span class="mf-pager">${[0, 1, 2].map(n => `<i style="width:${n === v ? 10 : 4}px;background:${DOT(n === v, v)}" ${n === v ? `data-c="Page dot, current" data-kind="ui" data-fg="${DOT(1, v)}"` : n === (v ? 0 : 1) ? `data-c="Page dot, other" data-kind="ui" data-fg="${DOT(0, v)}"` : ''}></i>`).join('')}</span>
     <div class="mf-pgs" style="width:142px"><div style="background:none">${PG[v]}</div></div></div></div>`;
-  const P_PTS = ([n, v, r, pc]) => `<span class="mf-k" data-k="pn" style="left:14px;top:17px" data-c="Program name">${n}</span><span class="mf-up" data-c="Open mark" data-kind="ui" data-fg="#fff">${UP}</span>
-      <span class="mf-big" data-c="Points to go"><span data-k="pv">${v.toLocaleString('en-US')}</span><small data-c="“to go”">to go</small></span><span class="mf-k" data-k="pr" style="left:14px;top:74px" data-c="Next reward">${r}</span>
-      <span class="mf-bar"><i data-k="pb" style="width:${pc}%" data-c="Bar, filled" data-kind="ui" data-fg="#D4FF4F"></i></span><span class="mf-k" data-k="pp" style="left:14px;bottom:14px" data-c="Per cent">${pc}%</span>${NAV('program')}`;
+  /* the latest deposit: who sent it, how much, the address it came from (masked after three letters), when, and its board */
+  const P_DEP = `<span class="mf-k" style="left:14px;top:16px" data-c="Widget label">Deposited</span><span class="mf-up c" data-c="Open mark" data-kind="ui" data-fg="#fff">${ic(I.up, 15, 2)}</span>
+      <span class="mf-who" data-k="dwho"><i class="mf-av" data-k="dav" style="width:26px;height:26px;background-image:url(${FACE.jay})"></i><span class="mf-chipy" data-k="dchip">${ic(I.dl, 13, 2)}<b data-k="damt" data-c="Amount to you, on lime">$24.15</b></span></span>
+      <span class="mf-em" data-k="dem" data-c="Address, dimmed">jay*****@gmail.com</span><span class="mf-k" data-k="dago" style="left:14px;top:103px" data-c="Time">12m ago</span>
+      <span class="mf-tag" data-k="dtag"><span data-k="dtagi">${ic(I.food, 13)}</span><span data-k="dtagt" data-c="Board tag">Ramen night</span></span>`;
   const BRD_A = board('ga', 'mountain', 'Blue Mountain', { 4: [['bed', 1], ['cart']], 5: [['ticket'], ['food']], 6: [['fuel']] }, `<span class="mf-stk">${['you', 'sora', 'jay', 'daniel'].map(av).join('')}</span><span data-c="“You’ll get”">You’ll get <b data-k="b196" data-c="Amount">$196</b></span>`);
   const HTML = `<div class="mf-w" data-k="w">
-    <div class="mf-s mf-bal" data-k="bal">${P_BAL}</div>
+    <div class="mf-goo" data-k="goo"><i data-k="gB"></i><i data-k="gL"></i><i data-k="gR"></i><i data-k="gd1"></i><i data-k="gd2"></i><i data-k="gd2b"></i><i data-k="gdrip"></i></div>
+    <div class="mf-c mf-bal" data-k="bal">${P_BAL}</div>
     <div class="mf-lab" data-k="lbal" style="left:196.5px;top:166px">Balances</div>
-    <div class="mf-s" data-k="sl"><div class="mf-in" data-k="day" style="left:0">${P_DAYTOP}
+    <div class="mf-c" data-k="sl" style="left:27.5px;top:198px;width:158px"><div class="mf-in" data-k="day" style="left:0">${P_DAYTOP}
       <div class="mf-card" data-k="card"><span class="mf-pager"><i data-k="dot"></i><i data-k="dot"></i><i data-k="dot"></i></span><div class="mf-pgs" data-k="pgs">${PG.map(p => `<div>${p}</div>`).join('')}</div></div></div></div>
-    <div class="mf-s" data-k="sr"><div class="mf-in" data-k="pts" style="right:0">${P_PTS(PROG[0])}</div></div>
+    <div class="mf-c" data-k="sr" style="left:207.5px;top:198px;width:158px"><div class="mf-in" data-k="dep" style="left:0">${P_DEP}</div></div>
     <div class="mf-brd" data-k="brd">
       ${BRD_A}
       ${board('gb', 'book', 'Zine fair', { 1: [['store']], 3: [['book', 1]] }, `<span class="mf-stk">${['you', 'marcus'].map(av).join('')}<i class="mf-av more">+2</i></span><span>You owe <b>$53</b></span>`)}
-      <span class="mf-up" data-k="bup" data-c="Open mark" data-kind="ui" data-fg="#fff">${UP}</span>${NAV('board')}</div>
-    <div class="mf-lab" data-k="lday" style="left:106.5px;top:364px">Daily tracker</div><div class="mf-lab" data-k="lpts" style="left:286.5px;top:364px">Points</div><div class="mf-lab" data-k="lbrd" style="left:196.5px;top:364px">Boards</div>
-    <div class="mf-icon" data-k="icon"><span data-k="iarrow">${UP}</span><span data-k="imark">${logo(33, '#000')}</span></div>
+      <span class="mf-up c" data-k="bup" data-c="Open mark" data-kind="ui" data-fg="#fff">${ic(I.up, 15, 2)}</span>${NAV('board')}</div>
+    <div class="mf-lab" data-k="lday" style="left:106.5px;top:364px">Daily tracker</div><div class="mf-lab" data-k="lpts" style="left:286.5px;top:364px">Deposits</div><div class="mf-lab" data-k="lbrd" style="left:196.5px;top:364px">Boards</div>
+    <div class="mf-icon" data-k="icon"><span data-k="iarrow">${ic(I.up, 15, 2)}</span><span data-k="imark">${logo(33, '#000')}</span></div>
     <div class="mf-lab" data-k="licon" style="left:196.5px;top:310px">microbank</div>
     <i class="mf-tap" data-k="tap"></i>
   </div>`;
+  let SEQ = 0;
   /* the camera: where it looks (points) and how close, held between moves */
   const CAM = [[0, 196.5, 90, 1.6], [5.6, 196.5, 90, 1.6], [6.8, 196.5, 188, 1.18], [9.5, 196.5, 188, 1.18], [10.5, 178.5, 288, 1.75], [14, 178.5, 288, 1.75], [15, 214.5, 288, 1.75],
     [18.5, 214.5, 288, 1.75], [19.6, 196.5, 290, 1.5], [24.5, 196.5, 290, 1.5], [25.4, 196.5, 282, 1.9], [DUR, 196.5, 282, 1.9]];
-  const TAPS = [[15.5, 347.5, 330], [16.9, 347.5, 330], [22.3, 347.5, 330], [24.3, 343.5, 220]], SWIPES = [11, 12.5];
+  const TAPS = [[22.3, 347.5, 330], [24.3, 343.5, 220]], SWIPES = [11, 12.5];
   const dipf = q => q <= 0 || q >= 1 ? 1 : Math.abs(1 - 2 * q);
 
   function Stage(host) {
-    host.classList.add('mf'); host.innerHTML = HTML;
+    const fid = 'mfGoo' + (++SEQ);
+    host.classList.add('mf'); host.innerHTML = HTML + `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="${fid}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></svg>`;
+    const blur = host.querySelector('feGaussianBlur');
     const q = k => host.querySelector(`[data-k="${k}"]`), qa = k => [...host.querySelectorAll(`[data-k="${k}"]`)];
-    const E = {}; ['w', 'bal', 'lbal', 'go', 'a196', 'sl', 'sr', 'day', 'pts', 'lday', 'lpts', 'lbrd', 'card', 'pgs', 'dayamt', 'pn', 'pv', 'pr', 'pb', 'pp', 'brd', 'ga', 'gb', 'b196', 'bup', 'icon', 'iarrow', 'imark', 'licon', 'tap'].forEach(k => E[k] = q(k));
+    const E = {}; ['w', 'goo', 'gB', 'gL', 'gR', 'gd1', 'gd2', 'gd2b', 'gdrip', 'bal', 'lbal', 'go', 'a196', 'sl', 'sr', 'day', 'dep', 'lday', 'lpts', 'lbrd', 'card', 'pgs', 'dayamt', 'dwho', 'dav', 'dchip', 'damt', 'dem', 'dago', 'dtag', 'dtagi', 'dtagt', 'brd', 'ga', 'gb', 'b196', 'bup', 'icon', 'iarrow', 'imark', 'licon', 'tap'].forEach(k => E[k] = q(k));
     const tks = qa('tk'), dots = qa('dot'), bars = qa('wbar'), fa = E.ga.querySelector('.mf-bf'), da = [...E.ga.querySelectorAll('.mf-d')], db = [...E.gb.querySelectorAll('.mf-d')];
+    const set = (el, x, y, w, h, r) => { const s = el.style; s.left = (x + GO).toFixed(2) + 'px'; s.top = (y + GO).toFixed(2) + 'px'; s.width = Math.max(0, w).toFixed(2) + 'px'; s.height = Math.max(0, h).toFixed(2) + 'px'; s.borderRadius = r; };
     const txt = (el, v) => { if (el._v !== v) { el._v = v; el.textContent = v; } }, op = (el, v) => { el.style.opacity = v.toFixed(3); };
     let W = 0, H = 0, last = 0;
     const measure = () => { W = host.clientWidth; H = host.clientHeight; };
@@ -1715,36 +1761,51 @@ const MB = (() => {
       op(E.w, f(0, .4) * (1 - f(DUR - .6, DUR - .1)));
       const out = 1 - f(24.5, 25), back = 1 - .7 * f(5.7, 6.5);
 
-      /* Balances: the sentence arrives a piece at a time, the amount counting up in its lime chip */
-      tks.forEach((el, n) => { const a = .5 + n * .27, o = eOut(f(a, a + .32)); op(el, o); el.style.transform = `translateY(${((1 - o) * 7).toFixed(2)}px) scale(${(.94 + .06 * o).toFixed(3)})`; });
-      txt(E.a196, '$' + Math.round(196 * eOut(f(1.04, 1.6))));
-      E.go.style.transform = `scale(${springS(f(3.2, 3.85)).toFixed(3)})`; op(E.go, f(3.2, 3.35));
-      op(E.bal, back * out); op(E.lbal, f(.3, .7) * back * out);
+      /* the surfaces are metaballs: flat shapes in one layer whose edges flow together while they are close. sig is how
+         far they reach for each other, in points; at rest it is zero and every corner is exact. */
+      const sig = 8 * Math.max(t < 2 ? 1 - f(.95, 1.25) : 0, f(5.5, 5.66) * (1 - f(7.8, 8.2)), f(18.95, 19.2) * (1 - f(19.95, 20.3)));
+      if (sig < .08) E.goo.style.filter = 'none'; else { blur.setAttribute('stdDeviation', sig.toFixed(2)); E.goo.style.filter = `url(#${fid})`; }
+      op(E.goo, out);
 
-      /* the slot below: one piece, then two, then one again */
-      const rin = eOut(f(5.9, 6.5)), g = t < 19 ? springS(f(6.7, 7.6)) : 1 - eIO(f(19.2, 19.9)), j = (1 - g) * 11, ri = (22 * clamp(g)).toFixed(2), y = (198 - (1 - rin) * 26).toFixed(2);
-      [[E.sl, 27.5, `22px ${ri}px ${ri}px 22px`], [E.sr, 207.5 - j, `${ri}px 22px 22px ${ri}px`]].forEach(([el, x, r]) => { const s = el.style; s.left = x.toFixed(2) + 'px'; s.top = y + 'px'; s.width = (158 + j).toFixed(2) + 'px'; s.borderRadius = r; op(el, rin * out); });
-      const gone = 1 - f(18.8, 19.2), cin = eOut(f(7.3, 7.9)) * gone;
-      const onDay = f(9.7, 10.5) * (1 - f(14.2, 15)), onPts = f(14.2, 15) * (1 - f(18.5, 18.9));   /* whichever is being shown, the other steps back */
-      op(E.day, cin * (1 - .6 * onPts)); op(E.pts, cin * (1 - .6 * onDay)); op(E.lday, f(7.8, 8.2) * gone); op(E.lpts, f(7.8, 8.2) * gone);
+      /* Balances arrives as a drop that two smaller ones fall into, and spreads into the widget */
+      const b0 = 64 * eOut(f(0, .42)), bw = lerp(b0, 338, springS(f(.36, 1.12))), bh = lerp(b0, 158, springS(f(.42, 1.18)));
+      set(E.gB, 196.5 - bw / 2, 79 - bh / 2, bw, bh, lerp(bh / 2, 22, f(.4, .8)).toFixed(2) + 'px');
+      [[E.gd1, -92, 40, 12, .04], [E.gd2, 84, -46, 9, .14], [E.gd2b, 58, 66, 7, .2]].forEach(([el, dx, dy, r, d]) => { const q = eIO(f(d, d + .46)), rr = r * f(d - .04, d + .1) * (1 - f(d + .4, d + .5)); set(el, 196.5 + dx * (1 - q) - rr, 79 + dy * (1 - q) - rr, rr * 2, rr * 2, '50%'); });
+      /* the sentence arrives a piece at a time, the amount counting up in its lime chip */
+      tks.forEach((el, n) => { const a = 1 + n * .27, o = eOut(f(a, a + .32)); op(el, o * back * out); el.style.transform = `translateY(${((1 - o) * 7).toFixed(2)}px) scale(${(.94 + .06 * o).toFixed(3)})`; });
+      txt(E.a196, '$' + Math.round(196 * eOut(f(1.54, 2.1))));
+      E.go.style.transform = `scale(${springS(f(3.6, 4.25)).toFixed(3)})`; op(E.go, f(3.6, 3.75) * back * out);
+      op(E.lbal, f(1.1, 1.5) * back * out * (1 - f(5.6, 5.72) * (1 - f(6.2, 6.4))));
+
+      /* a drop leaves the bottom of Balances, lands as the slot below, and the slot divides in two.
+         Later the two halves reach back for each other and close into one. */
+      const dr = 16 * eOut(f(5.66, 5.9)) * (1 - f(6.42, 6.5)); set(E.gdrip, 196.5 - dr, lerp(146, 277, eIO(f(5.74, 6.45))) - dr, dr * 2, dr * 2, '50%');
+      const eg = springS(f(6.4, 7.1)), g = t < 19 ? springS(f(7.1, 7.95)) : 1 - eIO(f(19.25, 19.95)), sw = lerp(15, 158, eg) + 11 * (1 - g) * eg, sh = lerp(30, 158, eg), sy = 277 - sh / 2, ro = Math.min(22, sh / 2).toFixed(2), ri = Math.min(+ro, 22 * clamp(g)).toFixed(2), on = t >= 6.4 ? 1 : 0;
+      set(E.gL, 196.5 - 11 * g - sw, sy, on * (sw + (g < .03 ? .8 : 0)), sh, `${ro}px ${ri}px ${ri}px ${ro}px`); set(E.gR, 196.5 + 11 * g, sy, on * sw, sh, `${ri}px ${ro}px ${ro}px ${ri}px`);
+      const gone = 1 - f(18.8, 19.2), cin = eOut(f(7.8, 8.4)) * gone;
+      const onDay = f(9.7, 10.5) * (1 - f(14.2, 15)), onDep = f(14.2, 15) * (1 - f(18.5, 18.9));   /* whichever is being shown, the other steps back */
+      op(E.day, cin * (1 - .6 * onDep)); op(E.dep, cin * (1 - .6 * onDay)); op(E.lday, f(8.2, 8.6) * gone); op(E.lpts, f(8.2, 8.6) * gone);
 
       /* Daily Tracker: the card, then the same day as a list, then the week */
-      txt(E.dayamt, Math.round(57 * eOut(f(7.4, 8.1))));
+      txt(E.dayamt, Math.round(57 * eOut(f(7.9, 8.6))));
       const p = eIO(f(11, 11.6)) + eIO(f(12.5, 13.1));
-      E.card.style.transform = `translateY(${((1 - eOut(f(7.5, 8.2))) * 18).toFixed(2)}px)`; 
+      E.card.style.transform = `translateY(${((1 - eOut(f(7.95, 8.65))) * 18).toFixed(2)}px)`;
       E.pgs.style.transform = `translateX(${(-p * 142).toFixed(2)}px)`;
       dots.forEach((d, n) => { const on = clamp(1 - Math.abs(p - n)); d.style.width = (4 + 6 * on).toFixed(2) + 'px'; d.style.background = DOT(on > .5, p > .5); });
       txt(E.lday, ['Daily tracker', 'Transactions', 'Weekly trend'][Math.round(p)]);
       bars.forEach((b, n) => { b.style.transform = `scaleY(${springS(f(12.9 + n * .05, 13.5 + n * .05)).toFixed(3)})`; });
 
-      /* Points: each press of the chevron is another program, the number and the bar moving to it */
-      const q1 = f(15.5, 16.1), q2 = f(16.9, 17.5), qi = q2 >= .5 ? 2 : q1 >= .5 ? 1 : 0, dip = dipf(q1) * dipf(q2);
-      const pct = clamp(lerp(lerp(PROG[0][3] * springS(f(7.8, 8.8)), PROG[1][3], springS(q1)), PROG[2][3], springS(q2)), 0, 100);
-      txt(E.pv, Math.round(lerp(lerp(PROG[0][1], PROG[1][1], eOut(q1)), PROG[2][1], eOut(q2))).toLocaleString('en-US'));
-      txt(E.pn, PROG[qi][0]); txt(E.pr, PROG[qi][2]); op(E.pn, dip); op(E.pr, dip); E.pb.style.width = pct.toFixed(2) + '%'; txt(E.pp, Math.round(pct) + '%');
+      /* Deposits: the last one steps out and a new one lands, a piece at a time: who, how much, from where, when, which board */
+      const old = 1 - f(15.6, 15.9), nw = t >= 15.95;
+      if (E.dav._n !== nw) { E.dav._n = nw; E.dav.style.backgroundImage = `url(${FACE[nw ? 'sora' : 'jay']})`; E.dtagt.textContent = nw ? 'Blue Mountain' : 'Ramen night'; E.dtagi.innerHTML = ic(I[nw ? 'mountain' : 'food'], 13); }
+      E.dav.style.transform = `scale(${(nw ? springS(f(16, 16.45)) : 1).toFixed(3)})`; E.dchip.style.transform = `scale(${(nw ? springS(f(16.15, 16.65)) : 1).toFixed(3)})`; op(E.dwho, nw ? 1 : old);
+      txt(E.damt, '$' + (nw ? lerp(0, 167.73, eOut(f(16.2, 17))) : 24.15).toFixed(2));
+      const adr = nw ? 'sor*****@gmail.com' : 'jay*****@gmail.com'; txt(E.dem, nw ? adr.slice(0, Math.round(adr.length * f(16.8, 17.5))) : adr); op(E.dem, nw ? 1 : old);
+      txt(E.dago, nw ? 'Just now' : '12m ago'); op(E.dago, nw ? f(17.5, 17.8) : old);
+      E.dtag.style.transform = `scale(${(nw ? springS(f(17.6, 18.05)) : 1).toFixed(3)})`; op(E.dtag, nw ? f(17.6, 17.75) : old);
 
       /* Boards: the week fills in day by day, then the chevron brings the next board */
-      const bin = f(19.8, 20.3) * out; op(E.brd, bin); op(E.lbrd, bin);
+      const bin = f(20, 20.45) * out; op(E.brd, bin); op(E.lbrd, bin);
       op(E.ga, 1 - f(22.3, 22.55)); E.ga.style.transform = `translateX(${(-12 * eIn(f(22.3, 22.55))).toFixed(2)}px)`;
       op(E.gb, f(22.6, 22.9)); E.gb.style.transform = `translateX(${(12 * (1 - eOut(f(22.6, 22.95)))).toFixed(2)}px)`;
       da.forEach((d, n) => { d.style.transform = `scale(${springS(f(20.4 + n * .12, 20.9 + n * .12)).toFixed(3)})`; });
@@ -1765,7 +1826,7 @@ const MB = (() => {
     new ResizeObserver(() => { measure(); draw(last); }).observe(host);
     return { draw, measure, host };
   }
-  return { Stage, DUR, CH, parts: { bal: P_BAL, day: dayStill, pts: `<div class="mf-in" style="left:0">${P_PTS(PROG[0])}</div>`, brd: `<div class="mf-brd" style="left:0;top:0">${BRD_A}<span class="mf-up" data-c="Open mark" data-kind="ui" data-fg="#fff">${UP}</span>${NAV('board')}</div>` } };
+  return { Stage, DUR, CH, parts: { bal: P_BAL, day: dayStill, dep: `<div class="mf-in" style="left:0">${P_DEP}</div>`, brd: `<div class="mf-brd" style="left:0;top:0">${BRD_A}<span class="mf-up c" data-c="Open mark" data-kind="ui" data-fg="#fff">${ic(I.up, 15, 2)}</span>${NAV('board')}</div>` } };
 })();
 
 /* ---- the hero film ---- */
@@ -2081,7 +2142,7 @@ function seg(root, onPick) {
   const hi = `<div class="mf" style="position:absolute;inset:0;cursor:inherit">
     <div class="mf-s mf-bal" style="top:42px">${MB.parts.bal}</div>
     <div class="mf-s" style="left:27.5px;top:220px;width:158px">${MB.parts.day(0)}</div>
-    <div class="mf-s" style="left:207.5px;top:220px;width:158px">${MB.parts.pts}</div></div>`;
+    <div class="mf-s" style="left:207.5px;top:220px;width:158px">${MB.parts.dep}</div></div>`;
   const ph = (w, mt = 0, h = 8, r = 4) => `<span class="ph" style="width:${w}px;height:${h}px;margin-top:${mt}px;border-radius:${r}px"></span>`;
   const row = (h, mt = 0) => `<div style="display:flex;gap:7px;align-items:center;margin-top:${mt}px">${h}</div>`, chipb = w => ph(w, 0, 26, 9);
   const big = (x, y, w, h, r) => `<span class="xbox" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px"></span>`;
@@ -2093,9 +2154,9 @@ function seg(root, onPick) {
       <div style="display:flex;justify-content:space-between;align-items:center">${ph(34)}${ph(54, 0, 20, 6)}</div>${big(8, 56, 142, 94, 14)}
     </div>
     <div class="w-shell" style="left:207.5px;top:220px;width:158px;height:158px;padding:18px 14px">
-      <div style="display:flex;justify-content:space-between;align-items:center">${ph(52)}<span class="xbox"></span></div>
-      ${ph(86, 12, 20, 6)}${ph(74, 12)}${ph(130, 16, 5, 3)}
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px">${ph(26)}<span style="display:flex;gap:16px"><span class="xbox"></span><span class="xbox"></span></span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:-8px">${ph(56)}<span class="xbox" style="width:28px;height:28px;border-radius:50%;margin-right:-6px"></span></div>
+      <div style="display:flex;gap:6px;align-items:center;margin-top:5px"><span class="xbox" style="width:26px;height:26px;border-radius:50%"></span>${ph(84, 0, 26, 13)}</div>
+      ${ph(112, 15)}${ph(46, 10)}${ph(96, 14, 20, 7)}
     </div>`;
   document.getElementById('wipeHi').innerHTML = hi;
   document.getElementById('wipeLo').innerHTML = lo;
@@ -2483,7 +2544,6 @@ function seg(root, onPick) {
   const mfw = (cls, w, name, inner) => (x, y) => `<div class="x-w mf ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:158px" data-t="Widget (${name})">${inner}</div>`;
   T.bal = mfw('mf-bal', 338, 'opens what is owed', MB.parts.bal);
   T.day = v => mfw('', 158, 'opens the app', MB.parts.day(v));
-  T.pts = mfw('', 158, 'opens the program', MB.parts.pts);
   T.brd = mfw('', 338, 'opens the board', MB.parts.brd);
 
   /* ======================= Before / After ======================= */
@@ -2512,11 +2572,11 @@ function seg(root, onPick) {
 
   /* ======================= Final ======================= */
   const fW = document.getElementById('audFw'), fK = document.getElementById('audFk'), fR = document.getElementById('audFr');
-  const VIEWS = ['Daily tracker', 'Transactions', 'Weekly trend', 'Points'];
-  const fMed = unit([T.brd(0, 0)], MED, ['Boards']), fSm = unit([T.day(0)(0, 0), T.day(1)(0, 0), T.day(2)(0, 0), T.pts(0, 0)], SM, VIEWS);
+  const VIEWS = ['Daily tracker', 'Transactions', 'Weekly trend'];
+  const fMed = unit([T.brd(0, 0)], MED, ['Boards']), fSm = unit([T.day(0)(0, 0), T.day(1)(0, 0), T.day(2)(0, 0)], SM, VIEWS);
   const fSet = document.createElement('div'); fSet.className = 'au-set'; fSet.append(fMed, fSm); fW.appendChild(fSet);
   let fSeg = null;
-  const toView = i => { show(fSm, i); fSeg && fSeg.pick(fSeg.buttons[i], true); fR.innerHTML = `<b>${VIEWS[i]}</b> view ${i < 2 ? '· tap the card for the next' : i === 2 ? '· tap the card for Points' : '· tap the widget to return to the Daily tracker'}`; };
+  const toView = i => { show(fSm, i); fSeg && fSeg.pick(fSeg.buttons[i], true); fR.innerHTML = `<b>${VIEWS[i]}</b> view ${i < 2 ? '· tap the card for the next' : '· tap the card to return to the Daily tracker'}`; };
   fSeg = seg(document.getElementById('audFseg'), b => toView(+b.dataset.i));
   layers(FN);
 
@@ -2534,7 +2594,7 @@ function seg(root, onPick) {
       toView((fSm._cur + 1) % VIEWS.length); return true;
     });
     const F = tally([fMed._a[0], ...fSm._a]);
-    fK.innerHTML = kpiH(`${F.cp}/${F.C.length}`, 'Contrast AA', F.cp === F.C.length ? 'ok' : 'no') + kpiH(`${F.th}/${F.T.length}`, 'Targets ≥ 44 pt', F.th === F.T.length ? 'ok' : 'no') + kpiH(3, 'Views in the Daily tracker card') + kpiH(4, 'Widgets, one component set');
+    fK.innerHTML = kpiH(`${F.cp}/${F.C.length}`, 'Contrast AA', F.cp === F.C.length ? 'ok' : 'no') + kpiH(`${F.th}/${F.T.length}`, 'Targets ≥ 44 pt', F.th === F.T.length ? 'ok' : 'no') + kpiH(3, 'Views in the Daily tracker card') + kpiH(2, 'Widgets measured here');
     let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => [baW, fW].forEach(fit), 60); }).observe(baW);
   });
 })();

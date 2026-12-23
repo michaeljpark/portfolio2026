@@ -167,9 +167,6 @@ h2{font-size:20px;letter-spacing:-.018em;line-height:25px}
 .seg button{height:32px;border-radius:16px;justify-content:center;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;line-height:18px;position:relative}
 .seg button::before{content:"";position:absolute;inset:-7px 0}
 .seg [aria-pressed=true]{background:light-dark(#fff,#5a5a5e);font-weight:500}
-.pt{display:grid;grid-template-columns:44px 1fr;gap:0 12px;width:100%;padding:16px 0 12px}
-.pt .hd{display:flex;justify-content:space-between;gap:12px;align-items:center;line-height:1.25}
-.pt .big{font-size:22px;letter-spacing:-.02em}
 .trail{grid-column:1/-1;position:relative;height:46px;margin:14px 14px 0 2px}
 .trail>i{position:absolute;top:12px;left:0;height:4px;border-radius:2px;background:var(--seg);width:100%}
 .trail>i{background:light-dark(#e3e3e8,#3a3a3c)}.trail>i+i{background:light-dark(#bcbcc2,#6e6e73)}
@@ -178,6 +175,18 @@ h2{font-size:20px;letter-spacing:-.018em;line-height:25px}
 .trail small{position:absolute;top:32px;font-size:12px;line-height:14px;color:var(--mute)}
 .w .all{position:absolute;inset:0;width:100%}.w[data-sw]{touch-action:pan-y;user-select:none}.w[data-sw]:active{transform:none}
 .up{position:absolute;right:9px;top:13px;color:var(--ink)}.peek .up{right:10.5px;top:16.5px}
+/* deposit 2x2: one transfer in, and where it came from */
+.acw .who{position:absolute;left:14px;right:12px;top:41px;display:flex;align-items:center;gap:6px}
+.acw .who .chip{height:26px;padding:2px 9px 0 7px;border-radius:13px;font-size:14px;gap:4px;min-width:0}
+.acw .em{position:absolute;left:14px;top:80px;font-size:12px;line-height:15px;color:var(--mute);letter-spacing:.1px;opacity:.6;text-decoration:underline;text-underline-offset:2.5px;text-decoration-thickness:1px}
+/* optical centring for amounts: at 17 and 14 px the browser rounds Inter's line so figures sit 1.25 and 1.1 px above the middle of a pill.
+   Top padding of twice that brings them back to centre (16 px is already centred). */
+.flow span{padding-top:2.5px}
+/* the open mark as a round button: its centre is the centre of the widget's corner curve, 22 pt in from the top and the right */
+.w .up.c{right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--fill);display:grid;place-items:center}
+.acw .ag{position:absolute;left:14px;top:103px;font-size:11px;line-height:14px;color:var(--mute)}
+.acw .nb{position:absolute;left:14px;bottom:14px;font-size:11.5px;line-height:1.3;height:1.75em;margin:0;padding:0 .6em 0 .35em;border-radius:.6em;background:var(--fill);max-width:130px;overflow:hidden}
+.acw .nb svg{width:1.12em;height:1.12em}.acw .nb .in-i{margin-right:.4em}
 .nv{position:absolute;right:-1px;bottom:4px;display:flex}.nv button{width:44px;height:44px;display:grid;place-items:center}.peek .nv{right:-4px;bottom:4px}
 .peek .hd{position:absolute;left:16px;right:16px;top:12px;height:28px;display:flex;align-items:center;gap:9px}
 .peek .n{font-size:20px;line-height:28px;letter-spacing:-.4px}
@@ -340,21 +349,16 @@ const Pn=(n,auto,ph='')=>({n,ph,e:(n==='You'?'john':n.toLowerCase())+'@example.c
 const P0={you:Pn('You',1),sora:Pn('Sora',1,'647-555-0118'),jay:Pn('Jay',1,'437-555-0163'),daniel:Pn('Daniel',0,'647-555-0127'),minji:Pn('Minji'),hannah:Pn('Hannah',0,'416-555-0184'),chris:Pn('Chris',1,'905-555-0139'),priya:Pn('Priya',1,'647-555-0171'),marcus:Pn('Marcus',0,'416-555-0155'),elena:Pn('Elena',0,'647-555-0192')};
 const X=(id,i,t,d,pay,split)=>({id,i,t,d,pay,split});
 const bm=['you','sora','jay','daniel'],ap=['you','hannah','chris'],st=['you','priya','marcus','elena'];
-let S={v:13,allr:0,ch:{},et:{k:'email',email:'john@example.com',phone:'416-555-0142',acct:'Chequing',q:'',a:''},msg:{},sq:{},menu:'',bs:'ready',wc:0,wp:0,page:null,skip:[],scr:'ios',tab:'home',theme:'light',board:null,settle:false,who:null,all:false,sheet:null,sort:'ready',people:P0,sent:{},bank:'RBC',
+let S={v:15,allr:0,ch:{},et:{k:'email',email:'john@example.com',phone:'416-555-0142',acct:'Chequing',q:'',a:''},msg:{},sq:{},menu:'',bs:'ready',wc:0,page:null,skip:[],scr:'ios',tab:'home',theme:'light',board:null,settle:false,who:null,all:false,sheet:null,sort:'ready',people:P0,sent:{},bank:'RBC',
  boards:[
  {id:'bm',n:'Blue Mountain',w:'Ski weekend, chalet to lift tickets',i:'mountains',from:'2026-12-11',to:'2026-12-13',fin:1,m:[...bm,'minji'],wait:['minji'],paid:[],x:[X('e5','gas-pump','Gas','Dec 13',{daniel:7120},bm),X('e4','fork-knife','Dinner','Dec 12',{sora:10000,daniel:8480},bm),X('e3','ticket','Lift tickets','Dec 12',{jay:48600},['you','sora','jay']),X('e2','shopping-cart','Groceries','Dec 11',{sora:14836},bm),X('e1','bed','Chalet, 2 nights','Dec 11',{you:61200},bm)]},
  {id:'ap',n:'Apartment',w:'Bills and groceries at home',i:'buildings',from:'2026-12-01',to:'2026-12-31',fin:0,m:ap,wait:[],paid:[],x:[X('a4','shopping-cart','Costco','Dec 18',{chris:21348},ap),X('a3','lightning','Hydro','Dec 9',{hannah:6425},ap),X('a2','broom','Cleaning','Dec 5',{you:3164},ap),X('a1','wifi-high','Internet','Dec 1',{you:7910},ap)]},
  {id:'zf',n:'Zine fair',w:'Our first booth together',i:'book-open',from:'2026-12-08',to:'2026-12-20',fin:1,m:st,wait:[],paid:[],x:[X('z3','paint-brush','Riso ink','Dec 17',{you:11850},st),X('z2','package','Paper stock','Dec 15',{priya:34200},st),X('z1','storefront','Table fee','Dec 8',{marcus:22500},st)]},
  {id:'dn',n:'Dinner with Jay',w:'Thursday night',i:'fork-knife',from:'2026-12-24',to:'2026-12-24',fin:0,m:['you','jay'],wait:[],paid:[],x:[]},
  {id:'ny',n:'New Year’s Eve',w:'Party at Hannah’s',i:'champagne',from:'2026-12-31',to:'2026-12-31',fin:0,m:['you','hannah','chris','sora'],wait:[],paid:[],x:[]},
- {id:'rn',n:'Ramen night',w:'One bill, three bowls',i:'bowl-food',from:'2026-11-28',to:'2026-11-28',fin:1,m:['you','jay','sora'],wait:[],paid:[{f:'jay',t:'you',a:2415},{f:'sora',t:'you',a:2415}],x:[X('r1','bowl-food','Ramen','Nov 28',{you:7245},['you','jay','sora'])]},
+ {id:'rn',n:'Ramen night',w:'One bill, three bowls',i:'bowl-food',from:'2026-11-28',to:'2026-11-28',fin:1,m:['you','jay','sora'],wait:[],paid:[{f:'jay',t:'you',a:2415,ago:12},{f:'sora',t:'you',a:2415,ago:190}],x:[X('r1','bowl-food','Ramen','Nov 28',{you:7245},['you','jay','sora'])]},
  {id:'tg',n:'Thanksgiving',w:'Turkey and sides',i:'fork-knife',from:'2026-10-12',to:'2026-10-12',fin:1,m:['you','hannah','chris'],wait:[],paid:[{f:'you',t:'hannah',a:3820},{f:'chris',t:'hannah',a:3820}],x:[X('t1','fork-knife','Turkey and sides','Oct 12',{hannah:11460},['you','hannah','chris'])]}],
  /* tiers: [points needed, icon, reward] */
- pts:[
- {n:'Aeroplan',i:'airplane-tilt',b:28400,up:26,ago:'yesterday',use:3,h:[2.1,3.4,1.8,5.2,4.1,6.1],r:[[6000,'suitcase-rolling','Short-hop flight'],[12500,'mountains','Fly to Vancouver'],[32500,'globe-hemisphere-west','Fly to Europe'],[60000,'armchair','Business class to Europe']]},
- {n:'Scene+',i:'film-slate',b:3200,up:2,ago:'2 hours ago',use:9,h:[.4,.6,.3,.7,.5,.7],r:[[500,'game-controller','Playdium games, $5'],[1000,'shopping-cart','Groceries, $10 off'],[10000,'suitcase-rolling','Travel, $100 off']]},
- {n:'PC Optimum',i:'basket',b:8400,up:70,ago:'3 days ago',use:14,h:[1.2,.9,1.6,1.1,1.9,1.7],r:[[10000,'basket','$10 off your shop'],[50000,'shopping-cart','$50 off your shop'],[100000,'gift','$100 off your shop']]},
- {n:'Starbucks',i:'coffee',b:215,up:9,ago:'9 hours ago',use:11,h:[30,42,25,38,44,36],r:[[25,'drop','Extra shot or syrup'],[60,'tag','$2 off any item'],[100,'cookie','Brewed coffee or a pastry'],[200,'coffee','Latte or hot breakfast'],[300,'hamburger','Sandwich or a bag of coffee'],[400,'t-shirt','Merch, up to $20']]}],
  rec:[{i:'shopping-cart',t:'Groceries',a:6240,d:'Dec 21',img:'mk',to:'ap'}],next:[{i:'coffee',t:'Coffee',a:1435,d:'Dec 22',img:'cof',to:'ap'},{i:'bowl-food',t:'Lunch',a:4633,d:'Dec 22',img:'thi',to:'dn'}],
  set:{auto:1,req:1,remind:3,wb:'bm'}};
 /* captured receipts: which photo belongs to which expense, what the scan read, and where on the photo it read it */
@@ -388,7 +392,7 @@ const sq=(()=>{const p=[];for(let i=0;i<=120;i++){const t=i/120*Math.PI*2,c=Math
 const whole=c=>Math.abs(c)<100?c:Math.round(c/100)*100,about=c=>Math.abs(c)<100&&c?$$(c):$$(whole(c)).slice(0,-3);
 const cash=c=>`<span class="sm">$</span>${about(c).slice(1)}`;
 /* points add up continuously, so they get one bar. Cells are only for days. */
-const fillbar=x=>`<span class="fb" aria-hidden="true"><i style="width:${Math.max(4,Math.min(100,x*100))}%"></i></span>`;
+
 /* names that share one role in the sentence share one chip, split by commas; past two they become +n. Each sentence starts its own line instead of ending in a full stop */
 const list=(a,f)=>`<span class="nb">${a.slice(0,2).map(f).join('<i class="cm">,</i>')}${a.length>2?`<i class="cm"></i>+${a.length-2}`:''}</span>`,ln1=x=>`<span class="ln1">${x}</span>`;
 const av=(p,z=34,w)=>`<i class="av f-${S.people[p].a||p} ${w?'wait':''}" style="width:${z}px;height:${z}px" aria-hidden="true"></i>`;
@@ -397,7 +401,7 @@ const track='<span class="trk m">Tracking<span class="dots" aria-hidden="true"><
 const state=(b,c)=>{const v=c.bal.you||0;return !b.fin?track:c.done?`<span class="trk m">${f('seal-check',20)}Settled</span>`:v?`<span class="chip ${v>0?'y':''}" aria-label="${v>0?'You’ll get':'You owe'} ${about(v)}">${l(v>0?'arrow-down-left':'arrow-up-right',15)}${about(v)}</span>`:'<span class="m">You’re even</span>'};
 /* a board that has not started yet is Upcoming; it joins Boards by itself on its first day */
 const soon=b=>!b.fin&&!b.x.length&&day(b.from)>NOW,ahead=()=>S.boards.filter(soon).sort((a,b)=>day(a.from)-day(b.from)),live=()=>S.boards.filter(b=>!soon(b)&&!calc(b).done);
-const nxt=p=>p.r.find(r=>r[0]>p.b),got=p=>p.r.filter(r=>r[0]<=p.b);
+
 
 /* the microbank widgets: read-out 4x2, card 2x2, runway 2x2 */
 const ia=p=>av(p,26).replace('class="av','class="in-i av'),ib=b=>`<span class="in-i bi">${thin(b,18,1.6)}</span>`,pi=p=>`${ia(p)}<span class="nx">${nm(p)}</span>`,bi=b=>`${ib(b)}<span class="nx">${esc(b.n)}</span>`,wp=p=>list([p],pi),wb=b=>list([b],bi);
@@ -409,8 +413,10 @@ const TX=[['Groceries','32.05'],['Lunch','18.90'],['Coffee','6.35']],WK=[62,41,8
 const cardw=()=>{const p=S.wc,name=['Daily tracker','Transactions','Weekly trend'][p];
   const pg=p===0?`<span class="mark">${mark(10.5)}</span><span class="num">3680</span>`:p===1?`<span class="mt">Today</span><span class="txl">${TX.map(([a,b])=>`<span><span>${a}</span><span>−$${b}</span></span>`).join('')}</span>`:`<span class="mt">Last 7 days</span><span class="wkb">${WK.map((h,i)=>`<span class="${i===6?'on':''}"><i style="height:${Math.round(h*.34)}px"></i>${WD[i]}</span>`).join('')}</span>`;
   return [`<div class="w" data-sw="card">${btn('land','home',`<span class="s-top"><span class="lbl">Today</span><span class="amt big"><span class="sm">−$</span>57</span></span>`,'all','aria-label="$57.30 spent today, open microbank"')}${btn('next','card',`<span class="pager">${[0,1,2].map(k=>`<i class="${k===p?'on':''}"></i>`).join('')}</span><span class="pgc">${pg}</span>`,'cardn '+(p?'alt':''),`aria-label="${name}, show next"`)}</div>`,name]};
-const ptw=()=>{const i=S.wp%S.pts.length,p=S.pts[i];return `<div class="w" data-sw="pts">${btn('land','pt:'+i,`<span class="pgc">${until(p)}</span><span class="up">${UP(18)}</span>`,'all',`aria-label="${esc(p.n)} points, open"`)}${S.pts.length>1?nav('pts','program'):''}</div>`};
-const until=p=>{const n=nxt(p)||p.r.at(-1);return `<span class="pay-hd"><span>${esc(p.n)}</span></span><span class="pay-amt amt">${nxt(p)?num(n[0]-p.b):'Ready'}<span class="per">${nxt(p)?'to go':''}</span></span><span class="pay-cap">${esc(n[2])}</span><span class="pay-run">${fillbar(p.b/n[0])}</span><span class="pay-days">${Math.min(100,Math.floor(p.b/n[0]*100))}%</span>`};
+/* 2x2, the latest deposit: who sent it, how much, how long ago, the Gmail it came from (masked after three letters) and its board */
+const ago=m=>m<1?'Just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago',gmask=p=>p.slice(0,3)+'*****@gmail.com',
+ dep=()=>S.boards.flatMap(b=>b.paid.filter(t=>t.t==='you'&&t.ago!=null).map(t=>({b,t}))).sort((a,c)=>a.t.ago-c.t.ago)[0];
+const actw=()=>{const d=dep();return `<div class="w acw">${btn('land',d?'b:'+d.b.id:'acc',`<span class="pay-hd"><span>Deposited</span></span><span class="up c">${UP(15)}</span>${d?`<span class="who">${av(d.t.f,26)}<span class="chip y">${l('arrow-down-left',13)}${$$(d.t.a)}</span></span><span class="em">${gmask(d.t.f)}</span><span class="ag">${ago(d.t.ago)}</span><span class="nb">${bi(d.b)}</span>`:`<span class="pay-cap">Nothing in yet</span>`}`,'all',`aria-label="${d?`${nm(d.t.f)} sent you ${$$(d.t.a)}, ${ago(d.t.ago)}, from a Gmail address starting ${d.t.f.slice(0,3)}, for ${esc(d.b.n)}. Open the board`:'Deposits, open Accounting'}"`)}</div>`};
 /* who owes whom, across every closed board */
 const owed=()=>{const M=mine(),k=x=>`<span class="kw k0">${x}</span>`,side=(X,who)=>({ppl:[...new Set(X.map(who))],bs:[...new Set(X.map(x=>x.b))],sum:X.reduce((a,x)=>a+x.t.a,0)}),I=side(M.filter(x=>x.t.t==='you'),x=>x.t.f),O=side(M.filter(x=>x.t.f==='you'),x=>x.t.t),K=live().filter(b=>!b.fin);
   const T=[];if(I.ppl.length)T.push(`${list(I.ppl,pi)} ${I.ppl.length>1?'owe':'owes'} you ${k(about(I.sum))} for ${list(I.bs,bi)}`);
@@ -421,7 +427,7 @@ const days=b=>{const end=b.fin||NOW>day(b.to)?day(b.to):NOW,a=day(b.from),z=day(
   return `<span class="dy">${W.map((w,i)=>`<span class="${!b.fin&&i===6?'now':w.in_?'':'off'}"><b>${'SMTWTFS'[w.d.getDay()]}</b>${w.x.length?w.x.slice(0,2).map(e=>`<i class="${e===big?'top1':''}">${thin(e,14)}</i>`).join(''):'<u></u>'}</span>`).join('')}</span>`};
 const peek=()=>{const L=live(),b=L.find(b=>b.id===S.set.wb)||L[0];if(!b)return'';const c=calc(b);
   const v=c.bal.you||0,st=!b.fin?track:v?`<span class="m">${v>0?'You’ll get':'You owe'}</span> ${about(v)}`:'<span class="m">You’re even</span>';
-  return `<div class="w peek" data-sw="board">${btn('land','b:'+b.id,`<span class="hd">${thin(b)}<span class="n">${esc(b.n)}</span></span><span class="up">${UP(18)}</span><span class="rn">${days(b)}</span><span class="ft">${stack(b,28,4)}<span>${st}</span></span>`,'all',`aria-label="${esc(b.n)}, open board"`)}${L.length>1?nav('board','board'):''}</div>`};
+  return `<div class="w peek" data-sw="board">${btn('land','b:'+b.id,`<span class="hd">${thin(b)}<span class="n">${esc(b.n)}</span></span><span class="up c">${UP(15)}</span><span class="rn">${days(b)}</span><span class="ft">${stack(b,28,4)}<span>${st}</span></span>`,'all',`aria-label="${esc(b.n)}, open board"`)}${L.length>1?nav('board','board'):''}</div>`};
 /* metaball highlight, same geometry as the original widget */
 const lobe=(x,y,b)=>{const q=Math.abs(x-b.cx)-b.hw+b.r,w=Math.abs(y-b.cy)-b.hh+b.r,a=Math.max(q,0),c=Math.max(w,0);return Math.cbrt(a*a*a+c*c*c)+Math.min(Math.max(q,w),0)-b.r},smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*h*k/6};
 function glow(){const z=+$('#dev').style.zoom||1,sc=Math.min(4,Math.ceil(z*(devicePixelRatio||1)*1.5));
@@ -434,7 +440,7 @@ function glow(){const z=+$('#dev').style.zoom||1,sc=Math.min(4,Math.ceil(z*(devi
 function ios(){
   const L=live(),o=owed(),[cw,cn]=cardw(),lab=(cls,h,n)=>`<figure class="${cls}">${h}${n}</figure>`,w=(v,h,a)=>btn('land',v,h,'w',`aria-label="${a}"`);
   return `<div class="ios"><div class="wg">${lab('l',w('mine',said(o).replace('fb-wrap','fb-wrap story')+`<span class="go2">${UP(20)}</span>`,'Who owes you, open'),'Balances')}
-  ${lab('',cw,cn)}${lab('',ptw(),'Points')}
+  ${lab('',cw,cn)}${lab('',actw(),'Deposits')}
   ${lab('l',peek(),'Boards')}</div>
   <div class="tiles">${btn('land','home',`<i class="lm">${mark(33)}</i>microbank`,'tl')}</div></div>`;
 }
@@ -530,7 +536,7 @@ function settings(){
   return `<h1 class="tt">Settings</h1><div class="grp" style="margin-top:12px"><div class="ex" style="min-height:84px">${av('you',56)}<span class="g"><span style="font-size:20px">John Doe</span><span class="m s">john@example.com</span></span></div></div>
   <div class="look">${look('light','Light')}${look('dark','Dark')}</div>
   <div class="grp" style="margin-top:24px">${btn('etp','',r('bank','Get paid at',`<span class="m">${esc(payTo('you'))}</span>${go}`),'set')}${v('remind','bell','Remind after',S.set.remind+' days')}${t('req','hand-coins','Payment requests')}</div>
-  <div class="grp" style="margin-top:12px">${v('wb','device-mobile','Widget',(live().find(b=>b.id===S.set.wb)||live()[0])?.n||'None')}${btn('pts','',r('tag','Points',`<span class="m">${S.pts.length}</span>${go}`),'set')}${btn('past','',r('seal-check','Settled boards',`<span class="m">${S.boards.filter(b=>calc(b).done).length}</span>${go}`),'set')}</div>
+  <div class="grp" style="margin-top:12px">${v('wb','device-mobile','Widget',(live().find(b=>b.id===S.set.wb)||live()[0])?.n||'None')}${btn('past','',r('seal-check','Settled boards',`<span class="m">${S.boards.filter(b=>calc(b).done).length}</span>${go}`),'set')}</div>
   <p class="t m" style="margin:16px 16px 0">microbank isn’t a bank and never holds your money.</p>`;
 }
 const sheet=(title,body,act='')=>`<div class="scrim" data-a="shut"><div class="sheet" role="dialog" aria-modal="true" aria-label="${title}" tabindex="-1"><header>${btn('close','',l('x',20),'rb','aria-label="Close"')}<h2>${title}</h2></header><div class="body">${body}</div>${act?`<div class="act">${act}</div>`:''}</div></div>`;
@@ -580,12 +586,6 @@ const SH={
   <div class="grp" style="margin-top:24px">${btn('tog','auto',`${f('lightning',22)}<span class="g"><span>Autodeposit</span><span class="s m">${S.set.auto?`Lands in ${esc(acct())}`:'You accept each transfer'}</span></span><span class="tg"></span>`,'set ex dt',`role="switch" aria-checked="${!!S.set.auto}"`)}</div>
   ${S.set.auto?`<p class="hint">Register this ${e.k==='email'?'email':'number'} for Autodeposit in the ${S.bank} app too.</p>`:`<span class="lab">Security question</span><input class="fld" id="etq" data-i="et:q" autocomplete="off" aria-label="Security question" placeholder="Question your friends can answer" value="${esc(e.q)}"><input class="fld" id="eta" data-i="et:a" autocomplete="off" aria-label="Answer" placeholder="Answer, letters and numbers" style="margin-top:8px" value="${esc(e.a)}"><p class="hint">Friends see the question, never the answer. Tell them yourself.</p>`}`,btn('close','','Done','btn'))},
  past(){const D=S.boards.filter(b=>calc(b).done);return sheet('Settled boards',D.length?`<div class="grp">${D.map(b=>btn('open',b.id,`<span class="ic" style="width:40px;height:40px">${thin(b,20)}</span><span class="g"><span>${esc(b.n)}</span>${when(b)}</span>${stack(b,28)}`,'ex')).join('')}</div>`:`<div class="done"><h2>Nothing settled yet</h2></div>`)},
- pt(){const p=S.pts[S.sheet.i],n=nxt(p),g=got(p).length,mx=Math.max(1,...p.h),mo=['Jul','Aug','Sep','Oct','Nov','Dec'];return sheet(esc(p.n),`<div class="grp n" style="padding:16px"><span class="big" style="display:block;font-size:40px;letter-spacing:-.03em;line-height:1">${num(p.b)}</span><span class="m s" style="display:block;margin:8px 0 16px">${n?`${num(n[0]-p.b)} to go`:'Everything unlocked'}</span>${fillbar(n?p.b/n[0]:1)}</div>
-  <div class="grp" style="margin-top:12px;padding:4px 16px">${p.r.map((r,i)=>{const y=i<g;return `<div class="lad ${y?'y':''}"><span class="nd ${y?i===g-1?'now':'y':''}">${f(r[1],22)}</span><span><span style="display:block;line-height:1.25">${esc(r[2])}</span><span class="s m">${num(r[0])}</span></span>${y?btn('use',r[2],'Use','tag '+(i===g-1?'':'f')):`<span class="m">${f('lock-simple',18)}</span>`}</div>`}).join('')}</div>
-  ${p.h.length?`<div class="grp" style="margin-top:12px;padding:16px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:136px;text-align:center" role="img" aria-label="Points earned each month">${p.h.map((x,i)=>`<span class="t m" style="display:grid;gap:6px;background:none"><i style="width:20px;justify-self:center;height:${Math.max(x?20:4,x/mx*78)}px;border-radius:10px;background:${i===5?'var(--mk)':'light-dark(#e3e3e8,#3a3a3c)'}"></i>${mo[i]}</span>`).join('')}</div>`:''}
-  <label class="lab" for="mb">Balance</label><div style="display:flex;gap:8px"><input class="fld" id="mb" data-i="mb" inputmode="numeric" autocomplete="off" value="${esc(S.mb)}">${btn('msave','',l('check',20),'rb k','aria-label="Save balance" style="width:50px;height:50px"')}</div>`)},
- addp(){const d=S.np;return sheet('Add a program',`<div class="pick">${['airplane-tilt','bed','gas-pump','shopping-cart','coffee','ticket'].map(i=>btn('npi',i,f(i,25),'',`aria-pressed="${d.i===i}" aria-label="${i.replace(/-/g,' ')}"`)).join('')}</div>
-  <input class="fld" id="pn" data-i="pn" autocomplete="off" aria-label="Program" placeholder="Program name" style="margin-top:24px" value="${esc(d.n)}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><input class="fld" id="pb" data-i="pb" inputmode="numeric" autocomplete="off" aria-label="Balance" placeholder="Balance" value="${esc(d.b)}"><input class="fld" id="pg" data-i="pg" inputmode="numeric" autocomplete="off" aria-label="Goal" placeholder="Goal" value="${esc(d.g)}"></div>`,btn('npsave','','Add','btn'))},
  rc(){const q=S.sheet,nw=q.b==='new',x=nw?S.rec[+q.x]:B(q.b)?.x.find(x=>x.id===q.x);if(!x)return sheet('Receipt','<div class="done"><h2>Already sorted</h2></div>');
   const im=shot(x),O=S.boards.filter(b=>!b.fin&&!calc(b).done),to=nw?B(q.to||x.to)||O[0]:B(q.b),a=nw?x.a:tot(x),sp=nw?to?to.m:['you']:x.split,each=even(a,sp),first=nw?B(x.to)||O[0]:to,L=nw?[...(first?[first]:[]),...O.filter(b=>b!==first),null]:[to],[rot,bs]=BOX[im]||[0,[]];
   return sheet(q.read?'Reading':'Receipt',`${im?`<div class="cap r-${im} ${q.read?'rd':''}" role="img" aria-label="Photo of the receipt">${q.read?'<i class="ln"></i>':`<span style="transform:rotate(${rot}deg)">${bs.map(b=>`<i style="left:${b[0]-1}%;top:${b[1]-.4}%;width:${b[2]+2}%;height:${b[3]+.8}%"></i>`).join('')}</span>`}</div>`:''}
@@ -593,7 +593,6 @@ const SH={
   <span class="lab" style="margin-top:20px">${nw?'Where does it belong?':'It belongs to'}</span>
   <div class="grp">${L.map(b=>!b?btn('rcnew',q.x,`<span style="width:40px;height:40px;display:grid;place-items:center">${l('plus',24)}</span><span class="g"><span>New board</span><span class="s m">Start one with this receipt</span></span><span class="m">${l('caret-right',14)}</span>`,'ex'):btn(nw?'rcto':'open',b.id,`<span class="ic" style="width:40px;height:40px">${thin(b,20)}</span><span class="g"><span>${esc(b.n)}</span><span class="s m">${b.id===to.id?`${sp.length} people, ${$$(each[sp[0]])} each`:esc(b.w)}</span></span>${nw?`<span class="rd1" aria-hidden="true">${b.id===to.id?l('check',14):''}</span>`:`<span class="m">${l('caret-right',14)}</span>`}`,'ex',nw?`aria-pressed="${b.id===to.id}"`:'')).join('')}</div>`}`,
    q.read?'':nw?to?btn('addrec',q.x,'Add to '+esc(to.n),'btn go1'):btn('rcnew',q.x,'Start a new board','btn go1'):btn('open',to.id,'Open '+esc(to.n),'btn'))},
- pts(){return sheet('Points',`<div class="grp">${S.pts.map((p,i)=>btn('pt',i,`<span class="ic" style="width:40px;height:40px">${f(p.i,20)}</span><span class="g"><span>${esc(p.n)}</span><span class="s m">${nxt(p)?num(nxt(p)[0]-p.b)+' to go':'Everything unlocked'}</span></span><span>${num(p.b)}</span>`,'ex')).join('')}</div>`,btn('addp','','Add a program','btn'))}
 };
 let lastV='',lastS='',lastD=0,timer;const pos={},drag={};
 function render(){
@@ -622,9 +621,9 @@ const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);say(m||'Copie
 const spread=()=>{const d=S.draft,e=even(cents(d.amt),d.by);d.pa=Object.fromEntries(d.by.map(p=>[p,(e[p]/100).toFixed(2)]))};
 const flip=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
 const A={
- ios(){S.scr='ios';S.sheet=null},next(v,d=1){const go=(i,n)=>(i+d+n)%n;if(v==='card')S.wc=go(S.wc,3);else if(v==='pts')S.wp=go(S.wp%S.pts.length,S.pts.length);else{const L=live();S.set.wb=L[go(Math.max(0,L.findIndex(b=>b.id===S.set.wb)),L.length)].id}drag.sl=[v,d]},prev(v){A.next(v,-1)},skip(v){S.skip.push(v)},
- act(v){const[k,b,i]=v.split(':');if(k==='tr')A.trx(b+':'+i);else if(k==='rec')A.rec();else A.pt(b)},
- land(v){S.scr='app';S.tab='home';S.sheet=null;S.page=null;S.settle=false;S.board=null;S.who=null;const[k,i]=v.split(':');if(k==='b')S.board=i;else if(k==='mine')S.page='mine';else if(k==='pt')A.pt(i)},
+ ios(){S.scr='ios';S.sheet=null},next(v,d=1){const go=(i,n)=>(i+d+n)%n;if(v==='card')S.wc=go(S.wc,3);else{const L=live();S.set.wb=L[go(Math.max(0,L.findIndex(b=>b.id===S.set.wb)),L.length)].id}drag.sl=[v,d]},prev(v){A.next(v,-1)},skip(v){S.skip.push(v)},
+ act(v){const[k,b,i]=v.split(':');if(k==='tr')A.trx(b+':'+i);else if(k==='rec')A.rec()},
+ land(v){S.scr='app';S.tab='home';S.sheet=null;S.page=null;S.settle=false;S.board=null;S.who=null;const[k,i]=v.split(':');if(k==='b')S.board=i;else if(k==='mine')S.page='mine';else if(k==='acc')S.tab='acc'},
  tab(v){if(S.tab===v)pos[v]=0;S.tab=v;S.board=null;S.page=null},open(v){S.sheet=null;S.board=v;S.settle=false;S.who=null;S.all=false},/* one step up: transfers, board, then the tab you came from */
  back(){if(S.settle)S.settle=false;else if(S.board)S.board=null;else S.page=null},settle(){S.settle=true},mine(){S.page='mine'},
  who(v){S.who=S.who===v?null:v},all(){S.all=!S.all},sort(v){S.sort=v},bsort(v){S.bs=v},menu(v){S.menu=S.menu===v?'':v},theme(v){S.theme=v},
@@ -648,12 +647,10 @@ const A={
  tr(v){S.sheet={k:'tr',i:+v,b:bid()}},trx(v){const[b,i]=v.split(':');S.sheet={k:'tr',i:+i,b}},guest(){S.sheet={k:'guest',i:S.sheet.i,b:S.sheet.b}},pick(v){S.bank=v},
  bank(){S.sent[trKey(cur())]=1;say(`Prototype: opens the ${S.bank} app`)},fake(){say(`Prototype: opens the ${S.bank} app`)},
  send(){const t=cur(),id=bid(),k=trKey(t,id);S.sent[k]=1;if(t.f!=='you'&&t.t!=='you'){S.sheet=null;theirs(id,k)}say(`Prototype: opens ${via(t.f)==='t'?'Messages':'Mail'} to ${nm(t.f)} with the link`)},via(v){S.ch[v]=via(v)==='t'?'e':'t'},plink(){const t=cur();copy(`https://microbank.app/pay/${bid()}-${t.f}`,'Link copied')},
- ok(v){S.ask={b:S.board,i:+v}},paid(){S.ask={b:bid(),i:S.sheet.i}},no(){S.ask=null},yes(){const b=B(S.ask.b);b.paid.push(calc(b).tr[S.ask.i]);S.ask=null;S.sheet=null},undo(v){B(S.board).paid.splice(+v,1)},copy(v){copy(v)},
- pt(v){S.sheet={k:'pt',i:+v};S.mb=S.pts[v].b},use(v){say('Prototype: opens the program to redeem “'+v+'”')},
- msave(){const p=S.pts[S.sheet.i];p.b=parseInt(String(S.mb).replace(/\D/g,''))||0;p.up=0;p.ago='just now'},
- addp(){S.np={i:'airplane-tilt',n:'',b:'',g:''};S.sheet={k:'addp'}},npi(v){S.np.i=v},
- npsave(){const d=S.np,n=x=>parseInt(String(x).replace(/\D/g,''))||0,b=n(d.b);S.pts.push({n:d.n.trim()||'My points',i:d.i,b,up:0,ago:'just now',use:0,h:[],r:[[n(d.g)||Math.max(1000,b*2),'flag','My goal']]});S.sheet=null},
- rec(){S.sheet={k:'rc',b:'new',x:0}},rc(v){const[b,x]=v.split(':');S.sheet={k:'rc',b,x}},rcto(v){S.sheet.to=v},rcnew(v){const x=S.rec[+v],d=iso(new Date(x.d+', 2026'));S.nb={n:'',w:'',i:BI.includes(x.i)?x.i:x.i==='shopping-cart'?'storefront':'fork-knife',from:d,to:d,m:[],rec:+v};S.sheet={k:'board',ret:S.sheet}},allr(){S.allr=!S.allr},pts(){S.sheet={k:'pts'}},
+ ok(v){S.ask={b:S.board,i:+v}},paid(){S.ask={b:bid(),i:S.sheet.i}},no(){S.ask=null},yes(){const b=B(S.ask.b);b.paid.push({...calc(b).tr[S.ask.i],ago:0});S.ask=null;S.sheet=null},undo(v){B(S.board).paid.splice(+v,1)},copy(v){copy(v)},
+ 
+ 
+ rec(){S.sheet={k:'rc',b:'new',x:0}},rc(v){const[b,x]=v.split(':');S.sheet={k:'rc',b,x}},rcto(v){S.sheet.to=v},rcnew(v){const x=S.rec[+v],d=iso(new Date(x.d+', 2026'));S.nb={n:'',w:'',i:BI.includes(x.i)?x.i:x.i==='shopping-cart'?'storefront':'fork-knife',from:d,to:d,m:[],rec:+v};S.sheet={k:'board',ret:S.sheet}},allr(){S.allr=!S.allr},
  scan(){const n=S.next.shift();if(!n)return say('Prototype: no more sample receipts');S.rec.unshift(n);S.sheet={k:'rc',b:'new',x:0,read:1};setTimeout(()=>{if(S.sheet?.read){S.sheet.read=0;render()}},1700)},
  addrec(v){const r=S.rec[+v],b=B(S.sheet.to||r.to)||live().find(b=>!b.fin);S.rec.splice(+v,1);b.x.unshift({id:'n'+Date.now(),i:r.i,t:r.t,d:r.d,img:r.img,pay:{you:r.a},split:[...b.m]});S.sheet=null;say('Added to '+b.n)},
  tog(v){S.set[v]=S.set[v]?0:1},cyc(v){const nx=(a,x)=>a[(a.indexOf(x)+1)%a.length];if(v==='bank')S.bank=nx(banks,S.bank);else if(v==='remind')S.set.remind=nx([1,3,7],S.set.remind);else S.set.wb=nx(live().map(b=>b.id),S.set.wb)||S.set.wb}
@@ -668,7 +665,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.i,v=e.target.valu
   const tidy=()=>{const n=v.replace(/[^\p{L}\p{N} ]/gu,'');if(n!==v)e.target.value=n;return n};
   if(k.startsWith('et:')){S.et[k.slice(3)]=k==='et:a'?tidy():v;return}if(k==='msg'){S.msg[trKey(cur())]=v;return}if(k.startsWith('sq:')){const q=S.sq[trKey(cur())]??={q:'',a:''};q[k.slice(3)]=k==='sq:a'?tidy():v;return}
   if(k==='amt'){S.draft.amt=v;spread();render()}else if(k.startsWith('pa:')){S.draft.pa[k.slice(3)]=v;render()}
-  else if(k==='t')S.draft.t=v;else if(k==='who')S.wn=v;else if(k==='mb')S.mb=v;else if(k[0]==='p')S.np[k[1]]=v;else S.nb[{bn:'n',bw:'w',bf:'from',bt:'to'}[k]]=v});
+  else if(k==='t')S.draft.t=v;else if(k==='who')S.wn=v;else S.nb[{bn:'n',bw:'w',bf:'from',bt:'to'}[k]]=v});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ask){S.ask=null;render()}else if(e.key==='Escape'&&(S.sheet||S.menu)){if(S.menu)S.menu='';else if(S.sheet?.out)S.sheet.out=0;else S.sheet=null;render()}if(e.key==='Enter'&&e.target.id==='who'&&!e.isComposing){A.invite();render()}});
 /* embed mode (case study): no desk behind the phone, and named scenes on request */
 const EMB=new URLSearchParams(location.search).has('embed'),S0=JSON.stringify(S);
@@ -678,14 +675,13 @@ const SCN={home(){},
  confirm(){S.tab='acc';A.open('bm');S.settle=true;S.ask={b:'bm',i:Math.max(0,calc(B('bm')).tr.findIndex(t=>t.t==='you'))}},
  receipt(){A.scan()},
  leave(){S.tab='acc';A.open('zf');A.editb();S.sheet.out=1},
- points(){A.pt(0)},
  ios(){S.scr='ios'}};
 if(EMB){document.documentElement.classList.add('embed');
  addEventListener('message',e=>{const m=e.data;if(!m||typeof m!=='object')return;
   if(m.mb==='theme'&&(m.v==='light'||m.v==='dark')){S.theme=m.v;render()}
   if(m.mb==='scene'&&Object.hasOwn(SCN,m.name)){const t=S.theme;S=JSON.parse(S0);S.theme=t;S.scr='app';S.tab='home';SCN[m.name]();render()}});
  const th=new URLSearchParams(location.search).get('theme');if(th==='dark'||th==='light')S.theme=th;S.scr='app'}
-const hot=window.claude?.hot,start=d=>{if(d?.v===13)S={...d,toast:'',menu:''};fit();render()};
+const hot=window.claude?.hot,start=d=>{if(d?.v===15)S={...d,toast:'',menu:''};fit();render()};
 hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
