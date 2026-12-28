@@ -1,0 +1,331 @@
+/* ==========================================================================
+   Strategy view (shared by the case studies)
+
+   Each case study can be read two ways. The product view is the page as it
+   was written. The strategy view re-reads the same project as a pitch:
+   signal, weak signal, design trend, stakeholders, solution.
+
+   - The pill at the foot of the page switches between the two.
+   - The strategy view always shows in the opposite theme to the product
+     view. It flips the page's own theme switch to get there, so the header
+     and every token follow, and puts the remembered product theme back.
+   - Content comes from window.SX_DATA (js/strategy/<case>.js).
+   - page.html#strategy opens the strategy view directly.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var CASE = root.getAttribute('data-case');
+  var D = window.SX_DATA;
+  if (!CASE || !D) return;
+
+  var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEYS = { clink: 'clink-theme', ongen: 'ongen-theme', microbank: 'microbank-theme', tokentrust: 'tokentrust-theme' };
+  var KEY = KEYS[CASE];
+
+  /* The view borrows each page's own layout classes, so it sits on the same grid and type scale. */
+  var CS = CASE === 'ongen'
+    ? { wrap: 'cs-wrap', sec: 'cs-sec', head: 'cs-head', h1: 'cs-h1', h2: 'cs-h2', lede: 'cs-lede', block: 'cs-block', sub: 'cs-sub', meta: 'cs-meta', hero: '', now: 'cs-now' }
+    : { wrap: 'wrap', sec: 'sec', head: 'sec-head', h1: 'h1', h2: 'h2', lede: 'lede', block: 'block', sub: 'subhead', meta: 'meta', hero: 'hero', now: 'chapter-now' };
+
+  var CHAPTERS = [
+    { id: 'sx-signal', key: 'signal', n: '01', name: 'Signal' },
+    { id: 'sx-weak', key: 'weak', n: '02', name: 'Weak signal' },
+    { id: 'sx-trend', key: 'trend', n: '03', name: 'Design trend' },
+    { id: 'sx-stake', key: 'stake', n: '04', name: 'Stakeholders' },
+    { id: 'sx-solution', key: 'solution', n: '05', name: 'Solution' }
+  ];
+
+  /* ---------- small helpers ---------- */
+  function refs(s) {            /* "text[[2]]" becomes a superscript link to source 2 */
+    return String(s == null ? '' : s).replace(/\[\[(\d+)\]\]/g, function (_, n) {
+      return '<sup class="sx-r"><a href="#sx-ref-' + n + '" aria-label="Source ' + n + '">' + n + '</a></sup>';
+    });
+  }
+  function srcLine(list) {
+    if (!list || !list.length) return '';
+    return '<p class="sx-src">' + list.map(function (n) {
+      var r = D.refs[n - 1];
+      return '<a href="#sx-ref-' + n + '">' + (r ? r.short : 'Source') + '<sup>' + n + '</sup></a>';
+    }).join(' · ') + '</p>';
+  }
+  function num(v, unit) {
+    var m = /^([^\d]*)([\d.,]+)(.*)$/.exec(v);
+    var attr = m ? ' data-n="' + m[2].replace(/,/g, '') + '" data-pre="' + m[1] + '" data-post="' + m[3] + '" data-sep="' + (m[2].indexOf(',') > -1 ? 1 : 0) + '"' : '';
+    return '<div class="sx-num"' + attr + '><span>' + v + '</span>' + (unit ? '<small>' + unit + '</small>' : '') + '</div>';
+  }
+  function viz(v) {
+    if (!v || !v.rows) return '';
+    var max = v.max || Math.max.apply(null, v.rows.map(function (r) { return r.v; }));
+    return '<div class="sx-viz" role="img" aria-label="' + v.rows.map(function (r) { return r.l + ' ' + r.v + (v.unit || ''); }).join(', ') + '">' +
+      v.rows.map(function (r) {
+        return '<div class="sx-bar' + (r.hot ? ' hot' : '') + '" style="--p:' + Math.max(.02, r.v / max).toFixed(3) + '"><span>' + r.l + '</span><i></i><b>' + r.v + (v.unit || '') + '</b></div>';
+      }).join('') + '</div>';
+  }
+  function head(c, s) {
+    return '<div class="' + CS.head + ' sx-rv">' +
+      '<h2 class="' + CS.h2 + '" id="' + c.id + '-t"><span class="sx-k"><i></i>' + c.n + ' · ' + c.name + '</span>' + s.title + '</h2>' +
+      '<p class="' + CS.lede + '">' + refs(s.lede) + '</p></div>';
+  }
+  function block(title, note, inner) {
+    return '<div class="' + CS.block + ' sx-rv"><div class="' + CS.sub + '"><h3>' + title + '</h3><p>' + note + '</p></div>' + inner + '</div>';
+  }
+  function section(c, inner) {
+    return '<section class="' + CS.sec + ' sx-sec" id="' + c.id + '" data-sx="' + c.name + '" aria-labelledby="' + c.id + '-t"><div class="' + CS.wrap + '">' + inner + '</div></section>';
+  }
+  var ARROW = '<svg class="sx-arrow" viewBox="0 0 40 12" aria-hidden="true"><path d="M1 6h36"/><path d="M32 1.5 37.5 6 32 10.5"/></svg>';
+
+  /* ---------- the five chapters ---------- */
+  function hero() {
+    var h = D.hero;
+    return '<section class="sx-hero ' + CS.hero + '" id="sx-top"><div class="' + CS.wrap + '">' +
+      '<p class="' + CS.meta + '">' + h.meta.map(function (m) { return '<span>' + m + '</span>'; }).join('<i>/</i>') + '</p>' +
+      '<h1 class="' + CS.h1 + ' sx-h1">' + h.title + '</h1>' +
+      '<p class="' + CS.lede + ' sx-hero-lede">' + h.lede + '</p>' +
+      '<ol class="sx-chain sx-rv">' + CHAPTERS.map(function (c, i) {
+        return '<li style="--i:' + i + '"><button type="button" data-sx-go="' + c.id + '"><span class="n">' + c.n + '</span><span class="t">' + c.name + '</span><span class="d">' + h.chain[i] + '</span></button></li>';
+      }).join('') + '</ol>' +
+      '</div></section>';
+  }
+
+  function signal(c) {
+    var s = D.signal;
+    return section(c, head(c, s) + block('Signals', s.note || 'What is already measured',
+      '<div class="sx-cards">' + s.cards.map(function (k) {
+        return '<article class="sx-card">' + num(k.v, k.unit) +
+          '<p class="l">' + refs(k.label) + '</p>' + viz(k.viz) +
+          '<p class="so">' + refs(k.so) + '</p>' + srcLine(k.src) + '</article>';
+      }).join('') + '</div>'));
+  }
+
+  function weak(c) {
+    var s = D.weak, o = s.opportunity;
+    return section(c, head(c, s) +
+      block('Weak signals', s.note || 'Early, uneven, pointing one way',
+        '<ul class="sx-weak">' + s.items.map(function (k) {
+          return '<li><span class="sx-tag' + (k.own ? ' own' : '') + '"><i></i>' + k.tag + '</span><div><h4>' + k.title + '</h4><p>' + refs(k.body) + '</p>' + viz(k.viz) +
+            (k.own ? '<p class="sx-src">' + k.own + '</p>' : srcLine(k.src)) + '</div></li>';
+        }).join('') + '</ul>') +
+      block('Opportunity', 'Where the signals meet',
+        '<div class="sx-opp"><p class="brief">' + o.statement + '</p>' +
+        '<div class="sx-must">' + o.must.map(function (m) { return '<div><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('') + '</div></div>'));
+  }
+
+  function trend(c) {
+    var s = D.trend;
+    function mark(m) { return '<i class="sx-m m' + m + '" role="img" aria-label="' + ['No', 'Partly', 'Yes'][m] + '"></i>'; }
+    return section(c, head(c, s) +
+      block('Comparable cases', 'What each proves, and where it stops',
+        '<div class="sx-cases">' + s.cases.map(function (k) {
+          return '<article class="sx-case"><h4>' + k.name + '</h4><p class="ex">' + k.examples + '</p>' +
+            '<dl><div><dt>Proves</dt><dd>' + refs(k.proves) + '</dd></div><div><dt>Leaves open</dt><dd>' + refs(k.gap) + '</dd></div></dl></article>';
+        }).join('') + '</div>') +
+      block('The gap', s.matrixNote || 'My reading of each category',
+        '<div class="sx-mx" role="table" aria-label="What each category covers" style="--cols:' + s.criteria.length + '">' +
+        '<div class="sx-mx-r hd" role="row"><span role="columnheader"></span>' + s.criteria.map(function (x) { return '<span role="columnheader">' + x + '</span>'; }).join('') + '</div>' +
+        s.cases.map(function (k) {
+          return '<div class="sx-mx-r" role="row"><b role="rowheader">' + k.name + '</b>' + k.marks.map(function (m) { return '<span role="cell">' + mark(m) + '</span>'; }).join('') + '</div>';
+        }).join('') +
+        '<div class="sx-mx-r ours" role="row"><b role="rowheader">' + s.ours.name + '</b>' + s.ours.marks.map(function (m) { return '<span role="cell">' + mark(m) + '</span>'; }).join('') + '</div>' +
+        '</div><p class="sx-legend"><span><i class="sx-m m2"></i>Yes</span><span><i class="sx-m m1"></i>Partly</span><span><i class="sx-m m0"></i>No</span><span class="note">A reading of each category as a whole, not a feature audit of any one product.</span></p>'));
+  }
+
+  function stake(c) {
+    var s = D.stake;
+    return section(c, head(c, s) +
+      block('Who it is for', s.groupNote || 'Target group, in numbers',
+        '<div class="sx-stats">' + s.group.map(function (k) {
+          return '<div>' + num(k.v, k.unit) + '<p class="l">' + refs(k.label) + '</p>' + (k.own ? '<p class="sx-src">' + k.own + '</p>' : srcLine(k.src)) + '</div>';
+        }).join('') + '</div>') +
+      block('Stakeholder map', 'Four layers. Tap one to isolate it',
+        '<div class="sx-map" id="sxMap"></div>'));
+  }
+
+  function solution(c) {
+    var s = D.solution;
+    return section(c, head(c, s) +
+      block('Signal to response', 'Each move answers something above',
+        '<ol class="sx-moves">' + s.moves.map(function (m) {
+          return '<li><div class="s"><small>' + m.from + '</small>' + m.signal + '</div>' + ARROW + '<div class="r"><b>' + m.title + '</b><span>' + m.body + '</span></div></li>';
+        }).join('') + '</ol>') +
+      block('Evidence so far', s.proofNote || 'First-party, from the case study',
+        '<div class="sx-stats four">' + s.proof.map(function (k) {
+          return '<div>' + num(k.v, k.unit) + '<p class="l">' + k.label + '</p></div>';
+        }).join('') + '</div>') +
+      block('Horizons', 'Now, next, later',
+        '<ol class="sx-hz">' + s.horizons.map(function (h, i) {
+          return '<li class="hz' + i + '"><span class="when"><i></i>' + h[0] + '</span><b>' + h[1] + '</b><p>' + h[2] + '</p></li>';
+        }).join('') + '</ol>') +
+      block('Open questions', 'What would change the plan',
+        '<ul class="sx-open">' + s.open.map(function (q) { return '<li><b>' + q[0] + '</b><span>' + q[1] + '</span></li>'; }).join('') + '</ul>' +
+        '<p class="sx-cta"><button type="button" class="sx-btn" data-sx-view="product">' + (s.cta || 'Read the product case study') + '<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1.5 9.5l8-8M3 1.5h6.5V8"/></svg></button></p>'));
+  }
+
+  function sources() {
+    return '<section class="' + CS.sec + ' sx-sec sx-sources" id="sx-sources" aria-label="Sources"><div class="' + CS.wrap + '">' +
+      block('Sources', 'Figures as published. Read December 2026',
+        '<ol class="sx-refs">' + D.refs.map(function (r, i) {
+          return '<li id="sx-ref-' + (i + 1) + '"><span class="pub">' + r.pub + '</span><a href="' + r.url + '" target="_blank" rel="noopener">' + r.title + '</a><span class="when">' + r.date + '</span></li>';
+        }).join('') + '</ol>' +
+        '<p class="sx-method">External figures are desk research from the publishers named above. Anything marked first-party comes from this project’s own research, in the product view.</p>') +
+      '</div></section>';
+  }
+
+  /* ---------- build ---------- */
+  var main = document.querySelector('main');
+  var sx = document.createElement('div');
+  sx.className = 'sx'; sx.id = 'sx'; sx.setAttribute('aria-label', 'Strategy view');
+  sx.innerHTML = hero() + signal(CHAPTERS[0]) + weak(CHAPTERS[1]) + trend(CHAPTERS[2]) + stake(CHAPTERS[3]) + solution(CHAPTERS[4]) + sources();
+  main.insertAdjacentElement('afterend', sx);
+
+  var pill = document.createElement('div');
+  pill.className = 'sx-switch'; pill.setAttribute('role', 'group'); pill.setAttribute('aria-label', 'How to read this case study');
+  pill.innerHTML = '<i class="th" aria-hidden="true"></i>' +
+    '<button type="button" data-sx-view="product"><span class="lg">Product design</span><span class="sm">Product</span></button>' +
+    '<button type="button" data-sx-view="strategy"><span class="lg">Strategic foresight</span><span class="sm">Strategy</span></button>';
+  document.body.appendChild(pill);
+
+  /* chapter links in the header, beside the page's own (only one set shows at a time) */
+  var nav = document.getElementById('chapterNav'), nowOld = document.getElementById('chapterNow'), nowEl = null, goBtns = [];
+  if (nav) {
+    var anchor = nav.querySelector('.ind, .cs-ind');
+    CHAPTERS.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'sx-go'; b.textContent = c.name; b.setAttribute('data-sx-go', c.id);
+      nav.insertBefore(b, anchor); goBtns.push(b);
+    });
+  }
+  if (nowOld) {
+    nowEl = document.createElement('span');
+    nowEl.className = CS.now + ' sx-now'; nowEl.setAttribute('aria-hidden', 'true');
+    nowOld.insertAdjacentElement('afterend', nowEl);
+  }
+
+  /* the stakeholder map (js/stakeholder-map.js) */
+  var mapEl = document.getElementById('sxMap'), map = null;
+  if (mapEl && window.StakeholderMap && D.stake.map) {
+    try { map = window.StakeholderMap.mount(mapEl, D.stake.map); } catch (e) { mapEl.hidden = true; }
+  }
+
+  /* ---------- theme: the strategy view is the product view's opposite ---------- */
+  var themeBtn = document.getElementById('themeBtn'), programmatic = false;
+  function flipTheme() {
+    if (!themeBtn) { root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); return; }
+    var had = null;
+    try { had = localStorage.getItem(KEY); } catch (e) {}
+    programmatic = true; themeBtn.click(); programmatic = false;
+    try { if (had === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, had); } catch (e) {}
+  }
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    /* a theme chosen while reading the strategy view is remembered as its opposite, the product theme */
+    if (programmatic || root.getAttribute('data-view') !== 'strategy') return;
+    try { localStorage.setItem(KEY, root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); } catch (e) {}
+  });
+
+  /* ---------- switching ---------- */
+  var scrollAt = { product: 0, strategy: 0 };
+  function view() { return root.getAttribute('data-view') === 'strategy' ? 'strategy' : 'product'; }
+  function sync() {
+    var v = view();
+    [].forEach.call(document.querySelectorAll('.sx-switch [data-sx-view]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sx-view') === v)); });
+    main.setAttribute('aria-hidden', String(v === 'strategy'));
+    sx.setAttribute('aria-hidden', String(v !== 'strategy'));
+    if (v === 'strategy') main.setAttribute('inert', ''); else main.removeAttribute('inert');
+    if (v === 'strategy') sx.removeAttribute('inert'); else sx.setAttribute('inert', '');
+    track();
+  }
+  function jump(y) {
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    scrollTo(0, y);
+    root.style.scrollBehavior = prev;
+  }
+  function apply(to, keepScroll) {
+    var from = view();
+    scrollAt[from] = scrollY;
+    if (to === 'strategy') root.setAttribute('data-view', 'strategy'); else root.removeAttribute('data-view');
+    flipTheme();
+    try { history.replaceState(null, '', location.pathname + location.search + (to === 'strategy' ? '#strategy' : '')); } catch (e) {}
+    jump(keepScroll ? scrollAt[to] : 0);
+    media(to);
+    sync();
+    if (to === 'strategy') seen();
+  }
+  /* clips in the product view stop while it is out of sight, and pick up again on the way back */
+  function media(to) {
+    [].forEach.call(main.querySelectorAll('video,audio'), function (m) {
+      if (to === 'strategy') { if (!m.paused) { m.pause(); m.setAttribute('data-sx-held', ''); } }
+      else if (m.hasAttribute('data-sx-held')) { m.removeAttribute('data-sx-held'); var pr = m.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    });
+  }
+  function go(to, keepScroll) {
+    if (to === view()) return;
+    if (!REDUCED && document.startViewTransition) {
+      root.classList.add('sx-vt');
+      var t = document.startViewTransition(function () { apply(to, keepScroll); });
+      t.finished.then(function () { root.classList.remove('sx-vt'); }, function () { root.classList.remove('sx-vt'); });
+    } else apply(to, keepScroll);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-sx-view],[data-sx-go],a[href^="#sx-ref-"]') : null;
+    if (t) {
+      if (t.hasAttribute('data-sx-view')) { go(t.getAttribute('data-sx-view'), !!t.closest('.sx-switch')); return; }
+      var id = t.getAttribute('data-sx-go') || t.getAttribute('href').slice(1), el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: t.hasAttribute('data-sx-go') ? 'start' : 'center' });
+      if (!t.hasAttribute('data-sx-go')) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }
+      return;
+    }
+    /* the page's own "back to top" links point inside the product view */
+    if (view() === 'strategy') {
+      var a = e.target.closest ? e.target.closest('header a[href^="#"]') : null;
+      if (a && a.getAttribute('href').length > 1) { e.preventDefault(); scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }); }
+    }
+  });
+
+  /* ---------- which chapter is on screen ---------- */
+  var secs = CHAPTERS.map(function (c) { return document.getElementById(c.id); });
+  function track() {
+    if (view() !== 'strategy') return;
+    var cur = -1, y = innerHeight * .35;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top < y) cur = i; });
+    goBtns.forEach(function (b, i) { b.setAttribute('aria-current', String(i === cur)); });
+    var label = cur > -1 ? CHAPTERS[cur].name : 'Strategy';
+    if (nowEl && nowEl.textContent !== label) nowEl.textContent = label;
+  }
+  addEventListener('scroll', track, { passive: true }); addEventListener('resize', track);
+
+  /* ---------- reveal on scroll, and numbers that count up once ---------- */
+  function count(el) {
+    var end = parseFloat(el.getAttribute('data-n')), span = el.firstChild;
+    if (REDUCED || isNaN(end)) return;
+    var dec = (el.getAttribute('data-n').split('.')[1] || '').length, pre = el.getAttribute('data-pre'), post = el.getAttribute('data-post'), sep = el.getAttribute('data-sep') === '1';
+    var t0 = performance.now(), dur = 900;
+    function fmt(v) { var s = v.toFixed(dec); if (sep) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return pre + s + post; }
+    (function step(now) {
+      var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      span.textContent = fmt(end * e);
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      [].forEach.call(e.target.querySelectorAll('.sx-num[data-n]'), count);
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' }) : null;
+  var watched = false;
+  function seen() {
+    if (watched) return; watched = true;
+    [].forEach.call(sx.querySelectorAll('.sx-rv'), function (el) { if (io) io.observe(el); else el.classList.add('in'); });
+  }
+
+  addEventListener('hashchange', function () { if (location.hash === '#strategy') go('strategy'); });
+
+  /* ---------- start ---------- */
+  if (view() === 'strategy') { media('strategy'); sync(); seen(); } else sync();
+})();

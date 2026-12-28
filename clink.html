@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-case="clink">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,10 @@
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1E1E1C');
   })();
+</script>
+<script>
+  /* page.html#strategy opens the strategy view, which always shows in the product view's opposite theme */
+  if (location.hash === '#strategy') (function (r) { r.setAttribute('data-view', 'strategy'); r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); })(document.documentElement);
 </script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -710,6 +714,8 @@ html[data-theme="dark"] .post .pk.bug{background:rgba(232,80,60,.2);color:#F4ABA
 .home:focus-visible .hm-name{opacity:0;transition-delay:0s}
 .home:focus-visible .hm-back{opacity:1;transition-delay:.12s}
 </style>
+<link rel="stylesheet" href="css/strategy.css?v=1e38a495">
+<link rel="stylesheet" href="css/stakeholder-map.css?v=1659cb68">
 </head>
 <body>
 
@@ -1826,5 +1832,8 @@ const clamp01 = x => Math.min(1, Math.max(0, x));
 <script src="js/clip.js?v=c9661b7e" defer></script>
 <script src="js/tidy.js?v=4a8098da" defer></script>
 <script src="js/insight.js?v=54e2e185" defer></script>
+<script src="js/strategy/clink.js?v=0f445cd6" defer></script>
+<script src="js/stakeholder-map.js?v=48ec9444" defer></script>
+<script src="js/strategy.js?v=6418f216" defer></script>
 </body>
 </html>

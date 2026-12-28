@@ -1,0 +1,163 @@
+/* Stakeholder map (strategy view). Tokens come from css/strategy.css; no colours of its own.
+   The accent only ever fills: the centre, and the chosen node. Everything else is ink and hairlines. */
+.sm-root{position:relative;padding:20px;border-radius:var(--sx-r);background:var(--sx-panel);color:var(--sx-ink);font-family:var(--sx-font);font-size:14px;line-height:1.45;letter-spacing:0;text-align:left}
+.sm-root.sm-bare{padding:0;border-radius:0;background:none}
+.sm-root *,.sm-root *::before,.sm-root *::after{box-sizing:border-box}
+.sm-root p{margin:0;max-width:none;text-wrap:pretty}
+.sm-root button{margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sm-root button:focus-visible,.sm-root a:focus-visible{outline:2px solid var(--sx-ink);outline-offset:2px}
+
+/* ---------- layer chips ---------- */
+.sm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.sm-chips{display:flex;flex-wrap:wrap;gap:8px 6px}
+.sm-root .sm-chip{position:relative;height:36px;padding:0 14px;border-radius:999px;background:var(--sx-card);color:var(--sx-ink2);font-size:13.5px;line-height:1;white-space:nowrap;transition:background .25s var(--sx-ease),color .25s var(--sx-ease)}
+.sm-chip::after{content:"";position:absolute;inset:-4px -3px}
+.sm-root .sm-chip[aria-pressed="true"]{background:var(--sx-ink);color:var(--sx-bg)}
+.sm-hint{font-size:13.5px;color:var(--sx-ink2);min-height:20px}
+
+/* ---------- layout ---------- */
+.sm-body{display:grid;gap:20px;margin-top:16px}
+.sm-side .sm-body{grid-template-columns:minmax(0,1fr) clamp(272px,32%,312px);gap:24px}
+.sm-stage{position:relative;width:100%;max-width:620px;margin:0 auto;aspect-ratio:1;align-self:center}
+.sm-compact .sm-stage{max-width:420px}
+.sm-svg{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- rings, links ---------- */
+.sm-ring{fill:none;stroke:var(--sx-ink3);stroke-width:1;stroke-opacity:.42;transition:stroke-opacity .3s,stroke .3s}
+.sm-ring.sm-on{stroke:var(--sx-ink);stroke-opacity:.8}
+.sm-ring.sm-dim{stroke-opacity:.2}
+.sm-link{fill:none;stroke:var(--sx-ink2);stroke-width:1.1;opacity:.62;transition:opacity .3s,stroke .3s}
+.sm-link.sm-lit{stroke:var(--sx-ink);stroke-width:1.5;opacity:1}
+.sm-link.sm-dim{opacity:.12}
+.sm-k-data{stroke-dasharray:.1 4.5}
+.sm-k-money{stroke-dasharray:9 4}
+.sm-k-rule{stroke-dasharray:3.5 3.5}
+.sm-link .sm-k-data{stroke-width:2}
+.sm-reveal{fill:none;stroke:white;stroke-width:16}
+
+/* ---------- centre ---------- */
+.sm-centre{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transform:translate(-50%,-50%);border-radius:50%;background:var(--sx-accent);color:var(--sx-on-accent);text-align:center;pointer-events:none}
+html[data-case="ongen"] .sm-centre{background:var(--sx-ink);color:var(--sx-bg)} /* red there means on air: kept for the chosen node */
+.sm-centre-l{max-width:74px;font-size:14px;line-height:1.1;font-weight:var(--sx-w-strong);letter-spacing:-.015em}
+.sm-centre-s{max-width:70px;font-size:11.5px;line-height:1.15}
+.sm-compact .sm-centre-l{max-width:56px;font-size:11px}
+.sm-compact .sm-centre-s{display:none}
+.sm-ring-name{position:absolute;transform:translate(-50%,-50%);padding:0 7px;background:var(--sx-panel);color:var(--sx-ink2);font-size:12px;line-height:16px;white-space:nowrap;pointer-events:none;transition:opacity .3s,color .3s}
+.sm-ring-name.sm-on{color:var(--sx-ink)}
+.sm-ring-name>span{transition:opacity .3s}
+.sm-ring-name.sm-dim>span{opacity:.4}
+.sm-compact .sm-ring-name{display:none}
+
+/* ---------- nodes ---------- */
+.sm-root .sm-node{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px}
+.sm-dot::before,.sm-num,.sm-line{transition:opacity .3s}
+.sm-dim .sm-dot::before,.sm-dim .sm-num,.sm-dim .sm-line{opacity:.28}   /* the ground stays, so rings never run through a dimmed name */
+.sm-node.sm-sel{z-index:2}
+.sm-pop{position:absolute;inset:0;display:block}
+.sm-dot{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;background:var(--sx-panel);box-shadow:0 0 0 4px var(--sx-panel);transition:color .25s}
+.sm-dot::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sx-ink)}
+.sm-inf1{--d:8px}.sm-inf2{--d:12px}.sm-inf3{--d:16px}
+.sm-num{display:none;position:relative}
+.sm-label{position:absolute;left:50%;top:calc(50% + 11px);transform:translateX(-50%);padding:1px 7px 2px;border-radius:9px;background:var(--sx-panel);font-size:13px;line-height:16px;text-align:center;white-space:nowrap;transition:background .25s,color .25s}
+.sm-line{display:block}
+.sm-node.sm-sel .sm-dot{box-shadow:0 0 0 1.5px var(--sx-ink),0 0 0 5px var(--sx-panel)}
+.sm-node.sm-sel .sm-dot::before{background:var(--sx-accent)}
+.sm-node.sm-sel .sm-label{background:var(--sx-accent);color:var(--sx-on-accent)}
+.sm-side .sm-node.sm-sel .sm-label,.sm-stack .sm-node.sm-sel .sm-label{top:calc(50% + 13px)}
+.sm-compact .sm-node{--d:27px}
+.sm-compact .sm-label{display:none}
+.sm-compact .sm-dot{box-shadow:0 0 0 2px var(--sx-panel)}
+.sm-compact .sm-dot::before{background:var(--sx-card);box-shadow:inset 0 0 0 1px var(--sx-ink3)}
+.sm-compact .sm-num,.sm-badge{font-size:12px;line-height:1;font-weight:var(--sx-w-strong);font-variant-numeric:tabular-nums}
+.sm-compact .sm-num{display:block}
+.sm-compact .sm-node.sm-sel .sm-dot::before{background:var(--sx-accent);box-shadow:none}
+.sm-compact .sm-node.sm-sel .sm-dot{color:var(--sx-on-accent);box-shadow:0 0 0 1.5px var(--sx-ink),0 0 0 4px var(--sx-panel)}
+.sm-tag{position:absolute;z-index:1;transform:translate(-50%,-50%);padding:2px 8px 3px;border-radius:999px;background:var(--sx-card);color:var(--sx-ink);font-size:12px;line-height:16px;white-space:nowrap;pointer-events:none}
+.sm-tags{position:absolute;inset:0;pointer-events:none}
+
+/* ---------- card ---------- */
+.sm-card{position:relative;min-width:0;padding:18px;border-radius:var(--sx-r2);background:var(--sx-card)}
+.sm-inner{display:flex;flex-direction:column}
+.sm-side .sm-inner{min-height:100%;height:100%}
+.sm-ghost{position:absolute;visibility:hidden;pointer-events:none;height:auto!important;min-height:0!important}
+.sm-inner>*{flex:1 0 auto;animation:sm-fade .28s var(--sx-ease)}
+.sm-ghost>*{animation:none}
+.sm-idle{display:flex;flex-direction:column}
+.sm-group{padding:14px 0;transition:opacity .3s}
+.sm-group:first-child{padding-top:2px}
+.sm-group,.sm-key,.sm-stat,.sm-conns{position:relative}
+.sm-group+.sm-group::before,.sm-key::before,.sm-stat::before,.sm-conns::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--sx-ink3);opacity:.28}   /* a hairline that holds on every card tone */
+.sm-group.sm-dim{opacity:.4}
+.sm-row{display:flex;align-items:center;gap:14px}
+.sm-row-t{display:flex;flex-direction:column;min-width:0}
+.sm-row-n{font-size:15px;font-weight:var(--sx-w-strong);letter-spacing:-.01em}
+.sm-row-h{font-size:13.5px;color:var(--sx-ink2)}
+.sm-glyph{flex:none;width:32px;height:32px;fill:none;stroke:var(--sx-ink3);stroke-width:1;stroke-opacity:.55}
+.sm-glyph .sm-on{stroke:var(--sx-ink);stroke-width:2;stroke-opacity:1}
+.sm-names{margin-top:7px!important;padding-left:46px;font-size:13px;line-height:1.45;color:var(--sx-ink)}
+.sm-word{white-space:nowrap}
+.sm-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto;padding-top:16px;color:var(--sx-ink2);font-size:13px}
+.sm-key-i{display:inline-flex;align-items:center;gap:8px}
+.sm-side .sm-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sm-side .sm-key-i:first-child{grid-column:1/-1}
+.sm-sizes{display:inline-flex;align-items:center;gap:4px}
+.sm-sizes i{width:5px;height:5px;border-radius:50%;background:var(--sx-ink)}
+.sm-sizes i:nth-child(2){width:8px;height:8px}.sm-sizes i:nth-child(3){width:11px;height:11px}
+.sm-sample{flex:none;width:26px;height:10px;overflow:visible;fill:none;stroke:var(--sx-ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.sm-sample .sm-k-data{stroke-width:2}
+.sm-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:0 10px;margin-top:6px}
+.sm-root .sm-item{display:flex;align-items:center;gap:9px;min-height:44px;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere}
+.sm-badge{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--sx-ink3)}
+.sm-badge.sm-sel{background:var(--sx-accent);color:var(--sx-on-accent);box-shadow:none}
+
+.sm-detail{position:relative}
+.sm-over{display:flex;align-items:center;gap:8px;min-height:24px;padding-right:36px;font-size:13px;color:var(--sx-ink2)}
+.sm-root .sm-x{position:absolute;right:-10px;top:-10px;display:grid;place-items:center;width:44px;height:44px;color:var(--sx-ink2)}
+.sm-x svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.sm-title{margin-top:2px;font-size:19px;line-height:1.25;font-weight:var(--sx-w-strong);letter-spacing:-.02em}
+.sm-role{margin-top:6px!important;font-size:14.5px;line-height:1.5;color:var(--sx-ink2)}
+.sm-k{display:block;font-size:13px;line-height:1.4;color:var(--sx-ink2)}
+.sm-v{font-size:14px;line-height:1.45;color:var(--sx-ink)}
+.sm-meters{display:flex;gap:24px;margin-top:14px}
+.sm-steps{display:flex;gap:3px;margin-top:6px}
+.sm-steps i{width:20px;height:4px;border-radius:2px;background:var(--sx-ink3);opacity:.3}
+.sm-steps i.sm-on{background:var(--sx-ink);opacity:1}
+.sm-pair{margin-top:12px}
+.sm-stat{margin-top:14px;padding-top:12px}
+.sm-stat-v{display:block;font-size:30px;line-height:1.1;font-weight:var(--sx-w-num);letter-spacing:var(--sx-num-track);font-variant-numeric:tabular-nums}
+.sm-stat-l{margin-top:4px!important;font-size:13.5px;line-height:1.45;color:var(--sx-ink2)}
+.sm-sup{font-size:11px;line-height:0;vertical-align:super}
+.sm-root .sm-ref{position:relative;margin-left:2px;color:var(--sx-ink);text-decoration:underline;text-underline-offset:2px}
+.sm-ref::after{content:"";position:absolute;inset:-14px -16px}
+.sm-conns{margin-top:14px;padding-top:12px}
+.sm-root .sm-conn{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:4px 0}
+.sm-conn-t{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.sm-conn-n{font-size:14px}
+.sm-conn-l{font-size:13px;color:var(--sx-ink2)}
+@media (hover:hover){.sm-conn:hover .sm-conn-n,.sm-item:hover{text-decoration:underline;text-underline-offset:3px}.sm-root .sm-chip:hover{color:var(--sx-ink)}.sm-root .sm-chip[aria-pressed="true"]:hover{color:var(--sx-bg)}}
+
+/* card under the map, tablet widths: two columns */
+.sm-stack .sm-idle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-content:start}
+.sm-stack .sm-group:nth-child(2){padding-top:2px}
+.sm-stack .sm-group:nth-child(2)::before{display:none}
+.sm-stack .sm-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-content:start}
+.sm-stack .sm-b{padding-top:28px}
+.sm-stack .sm-b>:first-child{margin-top:0;padding-top:0}
+.sm-stack .sm-b>:first-child::before{display:none}
+.sm-stack .sm-key{grid-column:1/-1}
+.sm-compact.sm-root{padding:14px 10px 10px}
+.sm-compact.sm-bare{padding:0}
+.sm-compact .sm-bar{padding:0 4px}
+.sm-compact .sm-chips{gap:8px 4px}
+.sm-compact .sm-chip{min-width:44px;padding:0 10px;font-size:13px;text-align:center}
+.sm-compact .sm-body{margin-top:12px;gap:14px}
+.sm-compact .sm-card{padding:16px}
+
+/* ---------- intro: rings from the centre out, then nodes, then links ---------- */
+.sm-wait .sm-ring,.sm-wait .sm-link,.sm-wait .sm-pop,.sm-wait .sm-ring-name,.sm-wait .sm-centre{opacity:0}
+.sm-play .sm-ring{stroke-dasharray:1;animation:sm-draw .9s var(--sx-ease) both}
+.sm-play .sm-reveal{stroke-dasharray:1;animation:sm-draw .6s var(--sx-ease) both}
+.sm-play .sm-pop,.sm-play .sm-centre,.sm-play .sm-ring-name{animation:sm-fade .45s var(--sx-ease) both}
+@keyframes sm-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sm-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sm-root *,.sm-root *::before,.sm-root *::after{animation:none!important;transition:none!important}}

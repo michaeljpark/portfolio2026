@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-case="tokentrust">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,10 @@
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0E121A');
   })();
+</script>
+<script>
+  /* page.html#strategy opens the strategy view, which always shows in the product view's opposite theme */
+  if (location.hash === '#strategy') (function (r) { r.setAttribute('data-view', 'strategy'); r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); })(document.documentElement);
 </script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1035,6 +1039,8 @@ html[data-theme="dark"] figure.diagram svg{filter:invert(1) hue-rotate(180deg)}
 .home:focus-visible .hm-name{opacity:0;transition-delay:0s}
 .home:focus-visible .hm-back{opacity:1;transition-delay:.12s}
 </style>
+<link rel="stylesheet" href="css/strategy.css?v=1e38a495">
+<link rel="stylesheet" href="css/stakeholder-map.css?v=1659cb68">
 </head>
 <body>
 
@@ -2337,5 +2343,8 @@ document.querySelectorAll('.pg-tour').forEach(function (root) {
 });
 </script>
 <script src="js/clip.js?v=c9661b7e" defer></script>
+<script src="js/strategy/tokentrust.js?v=46bcb379" defer></script>
+<script src="js/stakeholder-map.js?v=48ec9444" defer></script>
+<script src="js/strategy.js?v=6418f216" defer></script>
 </body>
 </html>
