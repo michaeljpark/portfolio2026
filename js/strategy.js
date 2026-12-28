@@ -25,8 +25,8 @@
 
   /* The view borrows each page's own layout classes, so it sits on the same grid and type scale. */
   var CS = CASE === 'ongen'
-    ? { wrap: 'cs-wrap', sec: 'cs-sec', head: 'cs-head', h1: 'cs-h1', h2: 'cs-h2', lede: 'cs-lede', block: 'cs-block', sub: 'cs-sub', meta: 'cs-meta', hero: '', now: 'cs-now' }
-    : { wrap: 'wrap', sec: 'sec', head: 'sec-head', h1: 'h1', h2: 'h2', lede: 'lede', block: 'block', sub: 'subhead', meta: 'meta', hero: 'hero', now: 'chapter-now' };
+    ? { photo: 'cs-photo', wrap: 'cs-wrap', sec: 'cs-sec', head: 'cs-head', h1: 'cs-h1', h2: 'cs-h2', lede: 'cs-lede', block: 'cs-block', sub: 'cs-sub', meta: 'cs-meta', hero: '', now: 'cs-now' }
+    : { photo: 'glance-shot', wrap: 'wrap', sec: 'sec', head: 'sec-head', h1: 'h1', h2: 'h2', lede: 'lede', block: 'block', sub: 'subhead', meta: 'meta', hero: 'hero', now: 'chapter-now' };
 
   var CHAPTERS = [
     { id: 'sx-signal', key: 'signal', n: '01', name: 'Signal' },
@@ -50,28 +50,40 @@
     }).join(' · ') + '</p>';
   }
   function num(v, unit) {
-    var m = /^([^\d]*)([\d.,]+)(.*)$/.exec(v);
-    var attr = m ? ' data-n="' + m[2].replace(/,/g, '') + '" data-pre="' + m[1] + '" data-post="' + m[3] + '" data-sep="' + (m[2].indexOf(',') > -1 ? 1 : 0) + '"' : '';
-    return '<div class="sx-num"' + attr + '><span>' + v + '</span>' + (unit ? '<small>' + unit + '</small>' : '') + '</div>';
+    return '<div class="sx-num">' + v + (unit ? '<small>' + unit + '</small>' : '') + '</div>';
   }
   function viz(v) {
     if (!v || !v.rows) return '';
     var max = v.max || Math.max.apply(null, v.rows.map(function (r) { return r.v; }));
     return '<div class="sx-viz" role="img" aria-label="' + v.rows.map(function (r) { return r.l + ' ' + r.v + (v.unit || ''); }).join(', ') + '">' +
       v.rows.map(function (r) {
-        return '<div class="sx-bar' + (r.hot ? ' hot' : '') + '" style="--p:' + Math.max(.02, r.v / max).toFixed(3) + '"><span>' + r.l + '</span><i></i><b>' + r.v + (v.unit || '') + '</b></div>';
+        return '<div class="sx-bar' + (r.hot ? ' sx-hot' : '') + '" style="--p:' + Math.max(.02, r.v / max).toFixed(3) + '"><span>' + r.l + '</span><i></i><b>' + r.v + (v.unit || '') + '</b></div>';
       }).join('') + '</div>';
   }
   function head(c, s) {
     return '<div class="' + CS.head + ' sx-rv">' +
-      '<h2 class="' + CS.h2 + '" id="' + c.id + '-t"><span class="sx-k"><i></i>' + c.n + ' · ' + c.name + '</span>' + s.title + '</h2>' +
-      '<p class="' + CS.lede + '">' + refs(s.lede) + '</p></div>';
+      '<h2 class="' + CS.h2 + '" id="' + c.id + '-t"><span class="sx-k">' + c.n + ' · ' + c.name + '</span>' + s.title + '</h2>' +
+      '<p class="' + CS.lede + '">' + refs(s.lede) + '</p>' + photo(s.photo) + '</div>';
+  }
+  /* a chapter can open on one of the project's own photographs, set the way the page sets them */
+  function photo(p) {
+    if (!p) return '';
+    return '<figure class="' + CS.photo + ' sx-photo" style="--sx-ar:' + p.w + '/' + p.h + (p.pos ? ';--sx-pos:' + p.pos : '') + '">' +
+      '<img src="' + p.src + '" width="' + p.w + '" height="' + p.h + '" loading="lazy" decoding="async" alt="' + p.alt + '">' +
+      (p.caption ? '<figcaption>' + p.caption + '</figcaption>' : '') + '</figure>';
   }
   function block(title, note, inner) {
     return '<div class="' + CS.block + ' sx-rv"><div class="' + CS.sub + '"><h3>' + title + '</h3><p>' + note + '</p></div>' + inner + '</div>';
   }
   function section(c, inner) {
     return '<section class="' + CS.sec + ' sx-sec" id="' + c.id + '" data-sx="' + c.name + '" aria-labelledby="' + c.id + '-t"><div class="' + CS.wrap + '">' + inner + '</div></section>';
+  }
+  /* Each chapter ends on an insight: the information it rests on, then what I take from it, set as a quotation. */
+  function insight(k) {
+    if (!k) return '';
+    return block('Insight', 'What the information means',
+      '<figure class="sx-insight"><p class="sx-from"><span class="sx-lab">Information</span><span>' + refs(k.from) + '</span></p>' +
+      '<blockquote><p>\u201C' + k.text + '\u201D</p></blockquote></figure>');
   }
   var ARROW = '<svg class="sx-arrow" viewBox="0 0 40 12" aria-hidden="true"><path d="M1 6h36"/><path d="M32 1.5 37.5 6 32 10.5"/></svg>';
 
@@ -83,7 +95,7 @@
       '<h1 class="' + CS.h1 + ' sx-h1">' + h.title + '</h1>' +
       '<p class="' + CS.lede + ' sx-hero-lede">' + h.lede + '</p>' +
       '<ol class="sx-chain sx-rv">' + CHAPTERS.map(function (c, i) {
-        return '<li style="--i:' + i + '"><button type="button" data-sx-go="' + c.id + '"><span class="n">' + c.n + '</span><span class="t">' + c.name + '</span><span class="d">' + h.chain[i] + '</span></button></li>';
+        return '<li style="--i:' + i + '"><button type="button" data-sx-go="' + c.id + '"><span class="sx-cn">' + c.n + '</span><span class="sx-ct">' + c.name + '</span><span class="sx-cd">' + h.chain[i] + '</span></button></li>';
       }).join('') + '</ol>' +
       '</div></section>';
   }
@@ -93,41 +105,41 @@
     return section(c, head(c, s) + block('Signals', s.note || 'What is already measured',
       '<div class="sx-cards">' + s.cards.map(function (k) {
         return '<article class="sx-card">' + num(k.v, k.unit) +
-          '<p class="l">' + refs(k.label) + '</p>' + viz(k.viz) +
-          '<p class="so">' + refs(k.so) + '</p>' + srcLine(k.src) + '</article>';
-      }).join('') + '</div>'));
+          '<p class="sx-lbl">' + refs(k.label) + '</p>' + viz(k.viz) +
+          '<p class="sx-so">' + refs(k.so) + '</p>' + srcLine(k.src) + '</article>';
+      }).join('') + '</div>') + insight(s.insight));
   }
 
   function weak(c) {
     var s = D.weak, o = s.opportunity;
     return section(c, head(c, s) +
-      block('Weak signals', s.note || 'Early, uneven, pointing one way',
+      block('Weak signals', s.note || 'Early evidence',
         '<ul class="sx-weak">' + s.items.map(function (k) {
-          return '<li><span class="sx-tag' + (k.own ? ' own' : '') + '"><i></i>' + k.tag + '</span><div><h4>' + k.title + '</h4><p>' + refs(k.body) + '</p>' + viz(k.viz) +
+          return '<li><span class="sx-tag' + (k.own ? ' sx-own' : '') + '"><i></i>' + k.tag + '</span><div><h4>' + k.title + '</h4><p>' + refs(k.body) + '</p>' + viz(k.viz) +
             (k.own ? '<p class="sx-src">' + k.own + '</p>' : srcLine(k.src)) + '</div></li>';
         }).join('') + '</ul>') +
-      block('Opportunity', 'Where the signals meet',
-        '<div class="sx-opp"><p class="brief">' + o.statement + '</p>' +
-        '<div class="sx-must">' + o.must.map(function (m) { return '<div><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('') + '</div></div>'));
+      block('Opportunity', 'What the signals add up to',
+        '<div class="sx-opp"><p class="sx-brief">' + o.statement + '</p>' +
+        '<div class="sx-must">' + o.must.map(function (m) { return '<div><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('') + '</div></div>') + insight(s.insight));
   }
 
   function trend(c) {
     var s = D.trend;
-    function mark(m) { return '<i class="sx-m m' + m + '" role="img" aria-label="' + ['No', 'Partly', 'Yes'][m] + '"></i>'; }
+    function mark(m) { return '<i class="sx-m sx-m' + m + '" role="img" aria-label="' + ['No', 'Partly', 'Yes'][m] + '"></i>'; }
     return section(c, head(c, s) +
       block('Comparable cases', 'What each proves, and where it stops',
         '<div class="sx-cases">' + s.cases.map(function (k) {
-          return '<article class="sx-case"><h4>' + k.name + '</h4><p class="ex">' + k.examples + '</p>' +
+          return '<article class="sx-case"><h4>' + k.name + '</h4><p class="sx-ex">' + k.examples + '</p>' +
             '<dl><div><dt>Proves</dt><dd>' + refs(k.proves) + '</dd></div><div><dt>Leaves open</dt><dd>' + refs(k.gap) + '</dd></div></dl></article>';
         }).join('') + '</div>') +
       block('The gap', s.matrixNote || 'My reading of each category',
         '<div class="sx-mx" role="table" aria-label="What each category covers" style="--cols:' + s.criteria.length + '">' +
-        '<div class="sx-mx-r hd" role="row"><span role="columnheader"></span>' + s.criteria.map(function (x) { return '<span role="columnheader">' + x + '</span>'; }).join('') + '</div>' +
+        '<div class="sx-mx-r sx-hd" role="row"><span role="columnheader"></span>' + s.criteria.map(function (x) { return '<span role="columnheader">' + x + '</span>'; }).join('') + '</div>' +
         s.cases.map(function (k) {
           return '<div class="sx-mx-r" role="row"><b role="rowheader">' + k.name + '</b>' + k.marks.map(function (m) { return '<span role="cell">' + mark(m) + '</span>'; }).join('') + '</div>';
         }).join('') +
-        '<div class="sx-mx-r ours" role="row"><b role="rowheader">' + s.ours.name + '</b>' + s.ours.marks.map(function (m) { return '<span role="cell">' + mark(m) + '</span>'; }).join('') + '</div>' +
-        '</div><p class="sx-legend"><span><i class="sx-m m2"></i>Yes</span><span><i class="sx-m m1"></i>Partly</span><span><i class="sx-m m0"></i>No</span><span class="note">A reading of each category as a whole, not a feature audit of any one product.</span></p>'));
+        '<div class="sx-mx-r sx-ours" role="row"><b role="rowheader">' + s.ours.name + '</b>' + s.ours.marks.map(function (m) { return '<span role="cell">' + mark(m) + '</span>'; }).join('') + '</div>' +
+        '</div><p class="sx-legend"><span><i class="sx-m sx-m2"></i>Yes</span><span><i class="sx-m sx-m1"></i>Partly</span><span><i class="sx-m sx-m0"></i>No</span><span class="sx-note">A reading of each category as a whole, not a feature audit of any one product.</span></p>') + insight(s.insight));
   }
 
   function stake(c) {
@@ -135,27 +147,28 @@
     return section(c, head(c, s) +
       block('Who it is for', s.groupNote || 'Target group, in numbers',
         '<div class="sx-stats">' + s.group.map(function (k) {
-          return '<div>' + num(k.v, k.unit) + '<p class="l">' + refs(k.label) + '</p>' + (k.own ? '<p class="sx-src">' + k.own + '</p>' : srcLine(k.src)) + '</div>';
+          return '<div>' + num(k.v, k.unit) + '<p class="sx-lbl">' + refs(k.label) + '</p>' + (k.own ? '<p class="sx-src">' + k.own + '</p>' : srcLine(k.src)) + '</div>';
         }).join('') + '</div>') +
       block('Stakeholder map', 'Four layers. Tap one to isolate it',
-        '<div class="sx-map" id="sxMap"></div>'));
+        '<div class="sx-map" id="sxMap"></div>') + insight(s.insight));
   }
 
   function solution(c) {
     var s = D.solution;
     return section(c, head(c, s) +
-      block('Signal to response', 'Each move answers something above',
+      block('Signal to response', 'One decision per signal',
         '<ol class="sx-moves">' + s.moves.map(function (m) {
-          return '<li><div class="s"><small>' + m.from + '</small>' + m.signal + '</div>' + ARROW + '<div class="r"><b>' + m.title + '</b><span>' + m.body + '</span></div></li>';
+          return '<li><div class="sx-ms"><small>' + m.from + '</small>' + m.signal + '</div>' + ARROW + '<div class="sx-mr"><b>' + m.title + '</b><span>' + m.body + '</span></div></li>';
         }).join('') + '</ol>') +
       block('Evidence so far', s.proofNote || 'First-party, from the case study',
         '<div class="sx-stats four">' + s.proof.map(function (k) {
-          return '<div>' + num(k.v, k.unit) + '<p class="l">' + k.label + '</p></div>';
+          return '<div>' + num(k.v, k.unit) + '<p class="sx-lbl">' + k.label + '</p></div>';
         }).join('') + '</div>') +
       block('Horizons', 'Now, next, later',
         '<ol class="sx-hz">' + s.horizons.map(function (h, i) {
-          return '<li class="hz' + i + '"><span class="when"><i></i>' + h[0] + '</span><b>' + h[1] + '</b><p>' + h[2] + '</p></li>';
+          return '<li class="sx-hz' + i + '"><span class="sx-when"><i></i>' + h[0] + '</span><b>' + h[1] + '</b><p>' + h[2] + '</p></li>';
         }).join('') + '</ol>') +
+      insight(s.insight) +
       block('Open questions', 'What would change the plan',
         '<ul class="sx-open">' + s.open.map(function (q) { return '<li><b>' + q[0] + '</b><span>' + q[1] + '</span></li>'; }).join('') + '</ul>' +
         '<p class="sx-cta"><button type="button" class="sx-btn" data-sx-view="product">' + (s.cta || 'Read the product case study') + '<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1.5 9.5l8-8M3 1.5h6.5V8"/></svg></button></p>'));
@@ -165,7 +178,7 @@
     return '<section class="' + CS.sec + ' sx-sec sx-sources" id="sx-sources" aria-label="Sources"><div class="' + CS.wrap + '">' +
       block('Sources', 'Figures as published. Read December 2026',
         '<ol class="sx-refs">' + D.refs.map(function (r, i) {
-          return '<li id="sx-ref-' + (i + 1) + '"><span class="pub">' + r.pub + '</span><a href="' + r.url + '" target="_blank" rel="noopener">' + r.title + '</a><span class="when">' + r.date + '</span></li>';
+          return '<li id="sx-ref-' + (i + 1) + '"><span class="sx-pub">' + r.pub + '</span><a href="' + r.url + '" target="_blank" rel="noopener">' + r.title + '</a><span class="sx-when">' + r.date + '</span></li>';
         }).join('') + '</ol>' +
         '<p class="sx-method">External figures are desk research from the publishers named above. Anything marked first-party comes from this project’s own research, in the product view.</p>') +
       '</div></section>';
@@ -180,9 +193,9 @@
 
   var pill = document.createElement('div');
   pill.className = 'sx-switch'; pill.setAttribute('role', 'group'); pill.setAttribute('aria-label', 'How to read this case study');
-  pill.innerHTML = '<i class="th" aria-hidden="true"></i>' +
-    '<button type="button" data-sx-view="product"><span class="lg">Product design</span><span class="sm">Product</span></button>' +
-    '<button type="button" data-sx-view="strategy"><span class="lg">Strategic foresight</span><span class="sm">Strategy</span></button>';
+  pill.innerHTML = '<i class="sx-th" aria-hidden="true"></i>' +
+    '<button type="button" data-sx-view="product"><span class="sx-lg">Product design</span><span class="sx-sm">Product</span></button>' +
+    '<button type="button" data-sx-view="strategy"><span class="sx-lg">Strategic foresight</span><span class="sx-sm">Strategy</span></button>';
   document.body.appendChild(pill);
 
   /* chapter links in the header, beside the page's own (only one set shows at a time) */
@@ -202,9 +215,9 @@
   }
 
   /* the stakeholder map (js/stakeholder-map.js) */
-  var mapEl = document.getElementById('sxMap'), map = null;
+  var mapEl = document.getElementById('sxMap');
   if (mapEl && window.StakeholderMap && D.stake.map) {
-    try { map = window.StakeholderMap.mount(mapEl, D.stake.map); } catch (e) { mapEl.hidden = true; }
+    try { window.StakeholderMap.mount(mapEl, D.stake.map); } catch (e) { mapEl.hidden = true; }
   }
 
   /* ---------- theme: the strategy view is the product view's opposite ---------- */
@@ -275,7 +288,7 @@
       if (!el) return;
       e.preventDefault();
       el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: t.hasAttribute('data-sx-go') ? 'start' : 'center' });
-      if (!t.hasAttribute('data-sx-go')) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }
+      if (!t.hasAttribute('data-sx-go')) { el.classList.remove('sx-hit'); void el.offsetWidth; el.classList.add('sx-hit'); }
       return;
     }
     /* the page's own "back to top" links point inside the product view */
@@ -284,6 +297,17 @@
       if (a && a.getAttribute('href').length > 1) { e.preventDefault(); scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }); }
     }
   });
+
+  /* A header button that opens something inside the product view (OnGen's Book a demo) cannot reach it
+     from here, so the page turns back to the product view first and the button is then pressed again. */
+  document.addEventListener('click', function (e) {
+    if (view() !== 'strategy' || !e.target.closest) return;
+    var b = e.target.closest('header [aria-controls]'), target = b && document.getElementById(b.getAttribute('aria-controls'));
+    if (!target || !main.contains(target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    apply('product');
+    requestAnimationFrame(function () { b.click(); });
+  }, true);
 
   /* ---------- which chapter is on screen ---------- */
   var secs = CHAPTERS.map(function (c) { return document.getElementById(c.id); });
@@ -297,31 +321,18 @@
   }
   addEventListener('scroll', track, { passive: true }); addEventListener('resize', track);
 
-  /* ---------- reveal on scroll, and numbers that count up once ---------- */
-  function count(el) {
-    var end = parseFloat(el.getAttribute('data-n')), span = el.firstChild;
-    if (REDUCED || isNaN(end)) return;
-    var dec = (el.getAttribute('data-n').split('.')[1] || '').length, pre = el.getAttribute('data-pre'), post = el.getAttribute('data-post'), sep = el.getAttribute('data-sep') === '1';
-    var t0 = performance.now(), dur = 900;
-    function fmt(v) { var s = v.toFixed(dec); if (sep) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return pre + s + post; }
-    (function step(now) {
-      var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      span.textContent = fmt(end * e);
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
-  }
+  /* ---------- reveal on scroll ---------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      [].forEach.call(e.target.querySelectorAll('.sx-num[data-n]'), count);
+      e.target.classList.add('sx-in');
       io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -8% 0px' }) : null;
   var watched = false;
   function seen() {
     if (watched) return; watched = true;
-    [].forEach.call(sx.querySelectorAll('.sx-rv'), function (el) { if (io) io.observe(el); else el.classList.add('in'); });
+    [].forEach.call(sx.querySelectorAll('.sx-rv'), function (el) { if (io) io.observe(el); else el.classList.add('sx-in'); });
   }
 
   addEventListener('hashchange', function () { if (location.hash === '#strategy') go('strategy'); });

@@ -3,18 +3,19 @@
 window.SX_DATA = {
   hero: {
     meta: ['Strategic foresight', 'Ambient AI audio', '2026'],
-    title: 'AI knows your day. Radio knows how to reach you. <span class="soft">Nobody has put the two on a schedule.</span>',
-    lede: 'The same thesis project, read as a pitch: what is already moving in audio and AI, where the early signals point, who has to say yes, and why OnGen sounds the way it does.',
+    title: 'AI knows your day. Radio knows how to reach you. <span class="soft">OnGen puts the two on a schedule.</span>',
+    lede: 'My thesis project, read as a pitch. It starts from how people already listen, follows what AI assistants have begun to do, and ends at a radio written from one person’s day.',
     chain: [
       'Listening is a daily habit. AI is becoming a source.',
       'Assistants have started to speak first.',
-      'Every piece exists. None of them keeps time.',
+      'The pieces exist. The schedule that joins them is missing.',
       'The listener gives the data, so the listener holds the switch.',
       'A show shaped by the listener’s own day.'
     ]
   },
 
   signal: {
+    photo: { src: 'assets/images/ongen-context.webp', w: 2172, h: 724, alt: 'An iPhone between two floating white earbuds, playing a corner of an OnGen show as its script scrolls' },
     title: 'Listening is a habit. AI is becoming a source. <span class="soft">Trust is the price of entry.</span>',
     lede: 'Three things are already true before OnGen exists: people listen while their hands are busy, the young are turning to AI for information, and almost everyone is uneasy about what AI does with their data.',
     cards: [
@@ -31,7 +32,7 @@ window.SX_DATA = {
   },
 
   weak: {
-    title: 'Assistants have started to speak first. <span class="soft">Nobody has given them a schedule.</span>',
+    title: 'Assistants have started to speak first.',
     lede: 'These signals are small and recent. Together they describe an assistant that comes to you, in a voice, on a device already in the room, which is what the thesis proposed in 2025.',
     items: [
       { tag: 'Proactive AI', title: 'The assistant now starts the conversation.',
@@ -56,7 +57,7 @@ window.SX_DATA = {
   },
 
   trend: {
-    title: 'Every piece exists. <span class="soft">None of them keeps time.</span>',
+    title: 'The pieces exist. <span class="soft">The schedule that joins them is missing.</span>',
     lede: 'Four kinds of product already prove parts of OnGen. Each stops one step short of a radio: something that comes to you, about your own day, hands-free, at the moment it fits.',
     criteria: ['Comes to you', 'About your day', 'Hands-free', 'Fits your schedule'],
     cases: [
@@ -77,6 +78,7 @@ window.SX_DATA = {
   },
 
   stake: {
+    photo: { src: 'assets/images/ongen-gradex-show.webp', w: 1800, h: 600, alt: 'Visitors at the OnGen booth at GradEX 111 watch the app on a monitor while it is presented at a microphone', caption: 'The OnGen booth at GradEX 111, OCAD University, May 2026.' },
     title: 'The listener gives the data, <span class="soft">so the listener holds the switch.</span>',
     lede: 'OnGen only works if people let it read their calendar and mail. That puts the listener, the services that hold their data and the regulator on the same map as the product.',
     group: [
@@ -142,6 +144,7 @@ window.SX_DATA = {
   },
 
   solution: {
+    photo: { src: 'assets/images/ongen-phone-hand.webp', w: 2172, h: 724, alt: 'A hand holds up an iPhone playing OnGen: the red Commute Briefing card at the top, the Now Playing corners in the middle and the App Connector below' },
     title: 'A Context Adaptive Model. <span class="soft">Every show is shaped by the listener’s day.</span>',
     lede: 'OnGen reads a person’s context and adapts each show to it: when it airs, how long it runs and what it covers. Each decision below answers one of the signals.',
     moves: [
@@ -169,7 +172,7 @@ window.SX_DATA = {
       ['Listening depth is below target.', 'The median session was 35.6 seconds against an 8-minute baseline. Most visitors sampled a show and moved on.'],
       ['Habit has not been measured.', 'A seven-day return rate cannot be read from a five-day exhibition. It needs a longer pilot.']
     ],
-    cta: 'Read the research and the field test'
+    cta: 'Read the field research'
   },
 
   refs: [

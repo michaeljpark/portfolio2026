@@ -4,7 +4,7 @@ window.SX_DATA = {
   hero: {
     meta: ['Strategic foresight', 'Workspace for small teams', '2026'],
     title: 'Small teams run on scattered context. <span class="soft">The next workspace has to be readable, by people and by their AI.</span>',
-    lede: 'The same project, read as a pitch: what is already moving, where the early signals point, who has to say yes, and why Clink is built the way it is.',
+    lede: 'Clink, read as a pitch. It starts from what is already measured about scattered work, follows where AI agents are heading, and ends at the board I designed and built.',
     chain: [
       'The tools doubled. Finding things got harder.',
       'AI agents are joining teams. Small ones are not set up for them.',
@@ -15,7 +15,7 @@ window.SX_DATA = {
   },
 
   signal: {
-    title: 'More tools, less found. <span class="soft">The problem is already measured.</span>',
+    title: 'More tools, and less of the work can be found.',
     lede: 'Three numbers describe the ground Clink stands on. None of them is about storing work. All of them are about finding what you need at the moment you need it.',
     cards: [
       { v: '47%', label: 'of digital workers struggle to find the information they need to do their jobs.',
@@ -75,6 +75,7 @@ window.SX_DATA = {
   },
 
   stake: {
+    photo: { src: 'assets/images/clink-impact.webp', w: 1800, h: 600, alt: 'On a yellow backdrop, three people carry oversized cards onto a giant phone showing a Clink board' },
     title: 'On a small team, the user, the buyer and the coordinator are the same person.',
     lede: 'Clink is designed for teams too small to have a project manager. That changes who has to be convinced: the person who adopts the tool is also the one who has to keep it tidy.',
     group: [
@@ -136,6 +137,7 @@ window.SX_DATA = {
   },
 
   solution: {
+    photo: { src: 'assets/images/clink-mockup.webp', w: 2400, h: 1200, alt: 'Two people in silhouette stand inside a phone’s screen, gesturing at a Clink board of notes, tables and docks, against a yellow backdrop' },
     title: 'One board, built around finding the way.',
     lede: 'Clink answers each signal with a product decision. Three are in the closed beta now. The fourth is next.',
     moves: [
@@ -163,7 +165,7 @@ window.SX_DATA = {
       ['Retention is still low.', 'A dashboard has to become part of a team’s routine before it is kept. Two hypotheses are being tested: it is cut off from other apps, and there is little to take away from a board.'],
       ['The two bets take learning.', 'Praise landed on the edgeless canvas and the docks. So did the friction. That is a design problem to solve, not a reason to drop them.']
     ],
-    cta: 'Read how Clink was designed and built'
+    cta: 'See how Clink was built'
   },
 
   refs: [

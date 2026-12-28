@@ -4,7 +4,7 @@ window.SX_DATA = {
   hero: {
     meta: ['Strategic foresight', 'AI data governance', '2026'],
     title: 'People use AI more than they trust it. <span class="soft">Their data already has a price, and none of it comes back.</span>',
-    lede: 'The same twelve-week project, read as a pitch: what is already measured about AI and trust, where a market for data is forming, who has to say yes, and what TokenTrust adds that law does not.',
+    lede: 'Twelve weeks of team research, read as a pitch. It starts from the distance between using AI and trusting it, follows the market forming around data, and ends at the one right the law leaves out.',
     chain: [
       'Use is ahead of trust, and chats are training data.',
       'Data has a price. It is paid to platforms, not to people.',
@@ -15,6 +15,7 @@ window.SX_DATA = {
   },
 
   signal: {
+    photo: { src: 'assets/images/tokentrust-poster.webp', w: 2400, h: 800, alt: 'A TokenTrust poster on a stone wall above a blue bench: the wordmark beside the line “AI usage, made visible.”' },
     title: 'Use is ahead of trust. <span class="soft">The chats are the training data.</span>',
     lede: 'Three findings set the ground. People have adopted AI faster than they have come to trust it, what they type is used to train the next model by default, and in Canada that is the thing they worry about most.',
     cards: [
@@ -133,6 +134,7 @@ window.SX_DATA = {
   },
 
   solution: {
+    photo: { src: 'assets/images/tokentrust-ipad.webp', w: 1800, h: 900, alt: 'An iPad on an aeroplane tray table shows the TokenTrust dashboard: 2.47M tokens, a Data Quality Index of 82 and 1.60M returned in 30 days' },
     title: 'Three components, one loop.',
     lede: 'Paying people for data was never a technical problem. Nobody had agreed how to measure the thing being paid for. TokenTrust builds the measurement, then the refund, then a counterweight for the company side.',
     moves: [
@@ -160,7 +162,7 @@ window.SX_DATA = {
       ['The survey is small.', '28 answers through a Google Form show direction, not proof. The next test needs a real refund in front of real users.'],
       ['A refund can confuse.', 'One respondent said it might make usage harder to follow. Trust is earned in the receipt, not in the promise.']
     ],
-    cta: 'Read the research and the service design'
+    cta: 'Read the service design'
   },
 
   refs: [

@@ -3,13 +3,13 @@
 window.SX_DATA = {
   hero: {
     meta: ['Strategic foresight', 'Shared money, Canada', '2026'],
-    title: 'Canadians already pay each other bank to bank. <span class="soft">Nothing remembers who paid for what.</span>',
-    lede: 'The same project, read as a pitch: what is already moving in Canadian payments, what the new banking law opens up, who has to say yes, and why microbank never holds the money.',
+    title: 'Canadians already pay each other bank to bank. <span class="soft">What is missing is a record of who paid for what.</span>',
+    lede: 'microbank, read as a pitch. It follows how Canadians already move money between friends, what the new banking law changes, and why the product never holds a dollar.',
     chain: [
       'Bank-to-bank transfers are mainstream. Shared living is growing.',
       'Open banking became law. The reading layer is still missing.',
       'Trackers do not pay. Wallets do not cross the border.',
-      'The bank’s security team is a stakeholder, not an obstacle.',
+      'The people who guard the rails have to say yes.',
       'Track it, settle it, keep it in view.'
     ]
   },
@@ -55,6 +55,7 @@ window.SX_DATA = {
   },
 
   trend: {
+    photo: { src: 'assets/images/finboard-before.webp', w: 2016, h: 672, alt: 'An iPhone on black shows a bank app’s widget: a single balance and the day’s chart' },
     title: 'Trackers do not pay. <span class="soft">Wallets do not cross the border.</span>',
     lede: 'Account-to-account payments are gaining ground worldwide.[[8]] The products built around shared money each solve half of it: some remember, some pay, and none of them puts the answer where a person glances.',
     criteria: ['Tracks who paid', 'Settles bank to bank', 'Reads at a glance', 'Works across banks'],
@@ -76,7 +77,8 @@ window.SX_DATA = {
   },
 
   stake: {
-    title: 'The bank’s security team is a stakeholder, <span class="soft">not an obstacle.</span>',
+    photo: { src: 'assets/images/finboard-glance.webp', w: 1461, h: 487, alt: 'A young man in a black beanie and hoodie, a backpack on one shoulder, reads his phone against a lime backdrop' },
+    title: 'The people who guard the rails have to say yes.',
     lede: 'microbank is for early-career adults who share costs. It only works if the people who guard the rails can say yes, so they sit on the map with the friends who owe each other money.',
     group: [
       { v: '+54%', label: 'growth in roommate households, 2001 to 2021.', src: [3] },
@@ -139,6 +141,7 @@ window.SX_DATA = {
   },
 
   solution: {
+    photo: { src: 'assets/images/finboard-hall.webp', w: 1800, h: 600, alt: 'A microbank title slide, “Co-accounting, at a glance”, fills a large screen above a stage in a dark auditorium' },
     title: 'Track it, settle it, <span class="soft">keep it in view.</span>',
     lede: 'microbank is three parts, and each one answers a signal. It grew out of finboard, a banking widget concept, after an interview showed that waiting for banks to open their data was the weakest part of the plan.',
     moves: [
@@ -166,7 +169,7 @@ window.SX_DATA = {
       ['The app screens are not audited yet.', 'The first pass covered the finboard screens and the rebuilt widgets. The three tabs have not been measured.'],
       ['Others set the limits.', 'Security, iOS rules for widgets and Live Activities, and each bank’s own policy decide which spending data can leave a bank app.']
     ],
-    cta: 'Read the design and the accessibility audit'
+    cta: 'Read the design and audit'
   },
 
   refs: [
