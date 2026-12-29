@@ -69,6 +69,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero h1 .ln{display:block;white-space:nowrap}
 .hero .side{grid-column:10 / span 3;align-self:end;display:grid;gap:14px}
 .hero .side p{margin:0;max-width:32ch}
+.hero .strengths{list-style:none;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(2,max-content);gap:8px 20px;color:var(--ink)}
+.hero .strengths li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.hero .strengths .e{font-size:1.3em;line-height:1}
 /* profiles: line icons (Lucide) over the intro; each target is larger than its icon, and the
    negative margin keeps the first icon on the text's left edge and the gap below at the side's 14px */
 .hero .social{display:flex;gap:4px;margin:-8px -8px -8px}
