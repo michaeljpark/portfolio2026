@@ -3,7 +3,8 @@
 window.SX_DATA = {
   hero: {
     meta: ['Strategic foresight', 'AI data governance', '2026'],
-    title: 'People use AI more than they trust it. <span class="soft">Their data already has a price, and none of it comes back.</span>',
+    x: 'AI companies’ data use is opaque.',
+    o: 'Knowledge has a price. <span class="soft">AI companies should buy it fairly.</span>',
     lede: 'Twelve weeks of team research, read as a pitch. It starts from the distance between using AI and trusting it, follows the market forming around data, and ends at the one right the law leaves out.',
     chain: [
       'Use is ahead of trust, and chats are training data.',
@@ -15,6 +16,7 @@ window.SX_DATA = {
   },
 
   signal: {
+    insight: 'People keep using AI, and are the last to see the bill.',
     photo: { src: 'assets/images/tokentrust-poster.webp', w: 2400, h: 800, alt: 'A TokenTrust poster on a stone wall above a blue bench: the wordmark beside the line “AI usage, made visible.”' },
     title: 'Use is ahead of trust. <span class="soft">The chats are the training data.</span>',
     lede: 'Three findings set the ground. People have adopted AI faster than they have come to trust it, what they type is used to train the next model by default, and in Canada that is the thing they worry about most.',
@@ -31,6 +33,7 @@ window.SX_DATA = {
   },
 
   weak: {
+    insight: 'The price is already in a contract. The author did not sign it.',
     title: 'Data already has a price. <span class="soft">It is paid to platforms, not to people.</span>',
     lede: 'A market for the data that trains and feeds AI is forming in plain sight. It has prices, meters and budgets. What it does not have is a line for the person who typed.',
     items: [
@@ -55,6 +58,7 @@ window.SX_DATA = {
   },
 
   trend: {
+    insight: 'Every answer protects or informs the person. None pays them.',
     title: 'Four partial answers. <span class="soft">None of them pays the person.</span>',
     lede: 'Law, labels, licences and meters each solve one part of the problem. Set side by side they show what is missing: a way to show where data goes, put a price on it, pay the person and carry that value somewhere else.',
     criteria: ['Shows where data goes', 'Puts a price on it', 'Pays the person', 'Moves across platforms'],
@@ -76,6 +80,7 @@ window.SX_DATA = {
   },
 
   stake: {
+    insight: 'It has to be worth more to AI companies than free data.',
     title: 'The provider has to want it. <span class="soft">The regulator sets the floor.</span>',
     lede: 'A refund only happens if an AI company issues it. So the map runs from the person typing, through the companies that use the data, to the partners who make the numbers provable and the regulators who decide what is allowed.',
     group: [
@@ -134,6 +139,7 @@ window.SX_DATA = {
   },
 
   solution: {
+    insight: 'The receipt matters more than the amount.',
     photo: { src: 'assets/images/tokentrust-ipad.webp', w: 1800, h: 900, alt: 'An iPad on an aeroplane tray table shows the TokenTrust dashboard: 2.47M tokens, a Data Quality Index of 82 and 1.60M returned in 30 days' },
     title: 'Three components, one loop.',
     lede: 'Paying people for data was never a technical problem. Nobody had agreed how to measure the thing being paid for. TokenTrust builds the measurement, then the refund, then a counterweight for the company side.',

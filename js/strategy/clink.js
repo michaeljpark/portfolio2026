@@ -3,34 +3,37 @@
 window.SX_DATA = {
   hero: {
     meta: ['Strategic foresight', 'Workspace for small teams', '2026'],
-    title: 'Small teams run on scattered context. <span class="soft">The next workspace has to be readable, by people and by their AI.</span>',
-    lede: 'Clink, read as a pitch. It starts from what is already measured about scattered work, follows where AI agents are heading, and ends at the board I designed and built.',
+    x: 'Workplace apps are weak at communication and management.',
+    o: 'People work with AI alone. <span class="soft">Clink brings the process and the result back.</span>',
+    lede: 'Clink, read as a pitch. It starts from how much work now happens in a private chat with an AI, follows the protocol that lets a workspace receive it, and ends at the board I designed and built.',
     chain: [
-      'The tools doubled. Finding things got harder.',
+      'Most people use AI at work, alone and on their own tools.',
       'AI agents are joining teams. Small ones are not set up for them.',
       'The canvas won. Wayfinding was left to the team.',
       'On a small team, the user, the buyer and the coordinator are one person.',
-      'One board, built around finding the way.'
+      'One board that people and their AI can both read.'
     ]
   },
 
   signal: {
-    title: 'More tools, and less of the work can be found.',
-    lede: 'Three numbers describe the ground Clink stands on. None of them is about storing work. All of them are about finding what you need at the moment you need it.',
+    insight: 'The thinking happens in a private chat. The team only sees the answer.',
+    title: 'People work with AI alone, <span class="soft">on tools the team never chose.</span>',
+    lede: 'Three numbers describe the ground Clink stands on. Most knowledge workers now use AI, most of them on tools of their own, and the places a team shares were built before any of that.',
     cards: [
+      { v: '78%', label: 'of people who use AI at work bring their own tools. In small and mid-sized companies it is 80%.',
+        viz: { unit: '%', max: 100, rows: [{ l: 'Bring their own AI', v: 78, hot: true }, { l: 'Reluctant to say so', v: 52 }] },
+        so: 'Three in four knowledge workers use AI at work, and half of those users are reluctant to admit using it for their most important tasks.', src: [7] },
       { v: '47%', label: 'of digital workers struggle to find the information they need to do their jobs.',
         viz: { unit: ' apps', rows: [{ l: '2019', v: 6 }, { l: '2022', v: 11, hot: true }] },
         so: 'The average desk worker went from 6 applications to 11 in three years.', src: [1] },
       { v: '275', unit: 'a day', label: 'interruptions from meetings, mail and chat for the average Microsoft 365 user: one every two minutes of the working day.',
         viz: { unit: '%', max: 100, rows: [{ l: 'Employees', v: 48, hot: true }, { l: 'Leaders', v: 52 }] },
-        so: 'Nearly half of employees, and more than half of leaders, say their work feels chaotic and fragmented.', src: [2] },
-      { v: '98.2%', label: 'of Canada’s employer businesses are small, with 1 to 99 people. More than half have fewer than five.',
-        viz: { unit: '%', max: 100, rows: [{ l: '1 to 4 people', v: 59.1, hot: true }, { l: '1 to 99', v: 98.2 }] },
-        so: 'Most teams have nobody whose job is to coordinate, so the coordinating has to live in the workspace itself.', src: [3] }
+        so: 'Nearly half of employees, and more than half of leaders, say their work feels chaotic and fragmented.', src: [2] }
     ]
   },
 
   weak: {
+    insight: 'An agent is only as useful as the workspace it can read.',
     title: 'Agents are joining the team. <span class="soft">Small teams are not set up for them yet.</span>',
     lede: 'Weak signals are early and easy to dismiss. These point the same way: the next teammate reads the workspace through a protocol, and small teams are where that is least solved.',
     items: [
@@ -44,7 +47,7 @@ window.SX_DATA = {
         body: 'An engineer in the closed beta called figuring out where everything is the first problem, without being asked. Most of the 30+ pieces of feedback were requests for the next thing, not praise.' }
     ],
     opportunity: {
-      statement: 'A workspace a small team can find its way through, and that an AI the team already trusts can read.',
+      statement: 'A shared board that can receive what people work out with AI: the result, and the process that led to it.',
       must: [
         ['The board explains itself', 'Structure is stated by the interface, not carried in the heads of the people who made it.'],
         ['Talk stays on the work', 'What was said and decided can be followed back from the card it was about.'],
@@ -54,6 +57,7 @@ window.SX_DATA = {
   },
 
   trend: {
+    insight: 'Every category stores work. None was built to receive work done with AI.',
     title: 'The canvas won. <span class="soft">Wayfinding was left to the team.</span>',
     lede: 'The tools small teams reach for today prove that people want one shared place for a project. Each category leaves the same gap: once the project grows, nobody is shown where to go.',
     criteria: ['Holds the work', 'Holds the tasks', 'Holds the talk', 'Shows the way'],
@@ -75,6 +79,7 @@ window.SX_DATA = {
   },
 
   stake: {
+    insight: 'On a small team, whoever picks the tool also has to keep it tidy.',
     photo: { src: 'assets/images/clink-impact.webp', w: 1800, h: 600, alt: 'On a yellow backdrop, three people carry oversized cards onto a giant phone showing a Clink board' },
     title: 'On a small team, the user, the buyer and the coordinator are the same person.',
     lede: 'Clink is designed for teams too small to have a project manager. That changes who has to be convinced: the person who adopts the tool is also the one who has to keep it tidy.',
@@ -105,7 +110,7 @@ window.SX_DATA = {
             needs: 'A product that works for teams who were not in the room.', offers: 'Daily use, funding and the feedback loop.', influence: 3, interest: 3 }
         ] },
         { id: 'enable', name: 'Enabling', hint: 'Where work already lives', nodes: [
-          { id: 'apps', label: 'Connected apps', role: 'Google Drive, Notion, Figma and the other tools a team already uses. Connectors are next on the roadmap.',
+          { id: 'apps', label: 'Connected apps', role: 'Google Drive, Notion, Figma and the other tools a team already uses. Connectors are on the roadmap.',
             needs: 'Import and export that adds to them instead of replacing them.', offers: 'The team’s existing files and habits.', influence: 2, interest: 1 },
           { id: 'ai', label: 'The team’s AI', role: 'An assistant the team already trusts, reading the board through Clink MCP.',
             needs: 'A structured, permissioned view of the board.', offers: 'Answers about the project for someone who was not there.', influence: 2, interest: 2,
@@ -137,9 +142,10 @@ window.SX_DATA = {
   },
 
   solution: {
+    insight: 'People ask for the next thing. It is useful, and not yet a habit.',
     photo: { src: 'assets/images/clink-mockup.webp', w: 2400, h: 1200, alt: 'Two people in silhouette stand inside a phone’s screen, gesturing at a Clink board of notes, tables and docks, against a yellow backdrop' },
     title: 'One board, built around finding the way.',
-    lede: 'Clink answers each signal with a product decision. Three are in the closed beta now. The fourth is next.',
+    lede: 'Clink answers each signal with a product decision. Three are in the closed beta now. The fourth is in development.',
     moves: [
       { from: 'Signal', signal: '11 apps, and 47% cannot find what they need', title: 'Blocks',
         body: 'Notes, files, tasks, votes and calendars are all blocks on one surface, so a project has one address.' },
@@ -148,7 +154,7 @@ window.SX_DATA = {
       { from: 'Signal', signal: 'No coordinator on a small team', title: 'Organizing',
         body: 'Sections, sorting, to-do lists and shared availability sit on the board, so coordinating is part of the workspace.' },
       { from: 'Weak signal', signal: 'Agents need a workspace they can read', title: 'Clink MCP',
-        body: 'Next: the team connects an AI it already uses and asks it about the board, through an open protocol.' }
+        body: 'In development: the team connects an AI it already uses and asks it about the board, through an open protocol.' }
     ],
     proof: [
       { v: '20+', label: 'active users in the closed beta' },
@@ -158,8 +164,8 @@ window.SX_DATA = {
     ],
     horizons: [
       ['Now', 'Closed beta, used daily', 'Clink runs as CNPT’s own workflow tool, with tester sign-in and a feedback board inside the product.'],
-      ['Next', 'Work in, work out', 'One-click import from the apps teams already use, and export formats chosen from a survey of what people need to take away.'],
-      ['Later', 'A project anyone can read', 'Clink MCP: a project understood by someone, or something, that was not in the room.']
+      ['Next', 'Your AI, on the board', 'Clink MCP, in development: a project that can be read by someone, or something, that was not in the room.'],
+      ['Later', 'Work in, work out', 'On the roadmap: import from the apps teams already use, and export formats chosen from a survey of what people need to take away.']
     ],
     open: [
       ['Retention is still low.', 'A dashboard has to become part of a team’s routine before it is kept. Two hypotheses are being tested: it is cut off from other apps, and there is little to take away from a board.'],
@@ -180,6 +186,8 @@ window.SX_DATA = {
     { short: 'McKinsey, 2026', pub: 'McKinsey & Company', title: 'The state of AI in 2026: On the road to ROI', date: '2026',
       url: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai' },
     { short: 'Linux Foundation, 2025', pub: 'The Linux Foundation', title: 'Linux Foundation Announces the Formation of the Agentic AI Foundation', date: '9 December 2025',
-      url: 'https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation' }
+      url: 'https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation' },
+    { short: 'Microsoft and LinkedIn, 2024', pub: 'Microsoft and LinkedIn', title: '2024 Work Trend Index Annual Report: AI at Work Is Here. Now Comes the Hard Part', date: '8 May 2024',
+      url: 'https://www.microsoft.com/en-us/worklab/work-trend-index/ai-at-work-is-here-now-comes-the-hard-part' }
   ]
 };

@@ -3,7 +3,8 @@
 window.SX_DATA = {
   hero: {
     meta: ['Strategic foresight', 'Shared money, Canada', '2026'],
-    title: 'Canadians already pay each other bank to bank. <span class="soft">What is missing is a record of who paid for what.</span>',
+    x: 'Shared spending lacks access to financial data.',
+    o: 'Spending grows and tangles. Co‑accounting and co‑payment have not moved. <span class="soft">microbank is the answer.</span>',
     lede: 'microbank, read as a pitch. It follows how Canadians already move money between friends, what the new banking law changes, and why the product never holds a dollar.',
     chain: [
       'Bank-to-bank transfers are mainstream. Shared living is growing.',
@@ -15,6 +16,7 @@ window.SX_DATA = {
   },
 
   signal: {
+    insight: 'Paying back is solved. Working out who owes what is not.',
     title: 'People already settle by transfer. <span class="soft">More of what they spend is shared.</span>',
     lede: 'Three shifts make shared money an everyday problem in Canada: the rail people use with each other is mainstream, more households share costs with people who are not family, and budgets are tight enough that small amounts matter.',
     cards: [
@@ -31,6 +33,7 @@ window.SX_DATA = {
   },
 
   weak: {
+    insight: 'The demand arrived before the law did.',
     title: 'The rails are opening. <span class="soft">The reading layer is still missing.</span>',
     lede: 'In two years Canada wrote open banking into law and opened its main transfer service to non-banks. Neither change has reached the Home Screen yet, which is where this group looks.',
     items: [
@@ -55,6 +58,7 @@ window.SX_DATA = {
   },
 
   trend: {
+    insight: 'One side remembers, the other pays. Nothing joins them.',
     photo: { src: 'assets/images/finboard-before.webp', w: 2016, h: 672, alt: 'An iPhone on black shows a bank app’s widget: a single balance and the day’s chart' },
     title: 'Trackers do not pay. <span class="soft">Wallets do not cross the border.</span>',
     lede: 'Account-to-account payments are gaining ground worldwide.[[8]] The products built around shared money each solve half of it: some remember, some pay, and none of them puts the answer where a person glances.',
@@ -77,6 +81,7 @@ window.SX_DATA = {
   },
 
   stake: {
+    insight: 'The objection is about where data goes, so it can be designed for.',
     photo: { src: 'assets/images/finboard-glance.webp', w: 1461, h: 487, alt: 'A young man in a black beanie and hoodie, a backpack on one shoulder, reads his phone against a lime backdrop' },
     title: 'The people who guard the rails have to say yes.',
     lede: 'microbank is for early-career adults who share costs. It only works if the people who guard the rails can say yes, so they sit on the map with the friends who owe each other money.',
@@ -141,6 +146,7 @@ window.SX_DATA = {
   },
 
   solution: {
+    insight: 'A widget is read in one second, at arm’s length.',
     photo: { src: 'assets/images/finboard-hall.webp', w: 1800, h: 600, alt: 'A microbank title slide, “Co-accounting, at a glance”, fills a large screen above a stage in a dark auditorium' },
     title: 'Track it, settle it, <span class="soft">keep it in view.</span>',
     lede: 'microbank is three parts, and each one answers a signal. It grew out of finboard, a banking widget concept, after an interview showed that waiting for banks to open their data was the weakest part of the plan.',

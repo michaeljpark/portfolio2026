@@ -63,7 +63,12 @@
   function head(c, s) {
     return '<div class="' + CS.head + ' sx-rv">' +
       '<h2 class="' + CS.h2 + '" id="' + c.id + '-t"><span class="sx-k">' + c.n + ' · ' + c.name + '</span>' + s.title + '</h2>' +
-      '<p class="' + CS.lede + '">' + refs(s.lede) + '</p>' + photo(s.photo) + '</div>';
+      lede(s) + photo(s.photo) + '</div>';
+  }
+  /* A chapter's insight is one quoted line above its lede: what the information that follows means. */
+  function lede(s) {
+    if (!s.insight) return '<p class="' + CS.lede + '">' + refs(s.lede) + '</p>';
+    return '<div class="' + CS.lede + ' sx-lede"><p class="sx-ins">\u201C' + s.insight + '\u201D</p><p>' + refs(s.lede) + '</p></div>';
   }
   /* a chapter can open on one of the project's own photographs, set the way the page sets them */
   function photo(p) {
@@ -78,21 +83,23 @@
   function section(c, inner) {
     return '<section class="' + CS.sec + ' sx-sec" id="' + c.id + '" data-sx="' + c.name + '" aria-labelledby="' + c.id + '-t"><div class="' + CS.wrap + '">' + inner + '</div></section>';
   }
-  /* Each chapter ends on an insight: the information it rests on, then what I take from it, set as a quotation. */
-  function insight(k) {
-    if (!k) return '';
-    return block('Insight', 'What the information means',
-      '<figure class="sx-insight"><p class="sx-from"><span class="sx-lab">Information</span><span>' + refs(k.from) + '</span></p>' +
-      '<blockquote><p>\u201C' + k.text + '\u201D</p></blockquote></figure>');
-  }
   var ARROW = '<svg class="sx-arrow" viewBox="0 0 40 12" aria-hidden="true"><path d="M1 6h36"/><path d="M32 1.5 37.5 6 32 10.5"/></svg>';
 
   /* ---------- the five chapters ---------- */
+  /* The first screen states the pitch as a correction: the reading it sets aside (x), then the one it stands on (o). */
+  function slogan(h) {
+    if (!h.o) return '<h1 class="' + CS.h1 + ' sx-h1">' + h.title + '</h1>';
+    return '<div class="sx-xo">' +
+      '<p class="sx-x"><span class="sx-mk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg></span><span><span class="sx-vh">Not this: </span>' + h.x + '</span></p>' +
+      '<h1 class="' + CS.h1 + ' sx-h1 sx-o"><span class="sx-mk" aria-hidden="true"><i></i></span><span><span class="sx-vh">This: </span>' + h.o + '</span></h1>' +
+      '</div>';
+  }
+
   function hero() {
     var h = D.hero;
     return '<section class="sx-hero ' + CS.hero + '" id="sx-top"><div class="' + CS.wrap + '">' +
       '<p class="' + CS.meta + '">' + h.meta.map(function (m) { return '<span>' + m + '</span>'; }).join('<i>/</i>') + '</p>' +
-      '<h1 class="' + CS.h1 + ' sx-h1">' + h.title + '</h1>' +
+      slogan(h) +
       '<p class="' + CS.lede + ' sx-hero-lede">' + h.lede + '</p>' +
       '<ol class="sx-chain sx-rv">' + CHAPTERS.map(function (c, i) {
         return '<li style="--i:' + i + '"><button type="button" data-sx-go="' + c.id + '"><span class="sx-cn">' + c.n + '</span><span class="sx-ct">' + c.name + '</span><span class="sx-cd">' + h.chain[i] + '</span></button></li>';
@@ -107,7 +114,7 @@
         return '<article class="sx-card">' + num(k.v, k.unit) +
           '<p class="sx-lbl">' + refs(k.label) + '</p>' + viz(k.viz) +
           '<p class="sx-so">' + refs(k.so) + '</p>' + srcLine(k.src) + '</article>';
-      }).join('') + '</div>') + insight(s.insight));
+      }).join('') + '</div>'));
   }
 
   function weak(c) {
@@ -120,7 +127,7 @@
         }).join('') + '</ul>') +
       block('Opportunity', 'What the signals add up to',
         '<div class="sx-opp"><p class="sx-brief">' + o.statement + '</p>' +
-        '<div class="sx-must">' + o.must.map(function (m) { return '<div><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('') + '</div></div>') + insight(s.insight));
+        '<div class="sx-must">' + o.must.map(function (m) { return '<div><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('') + '</div></div>'));
   }
 
   function trend(c) {
@@ -139,7 +146,7 @@
           return '<div class="sx-mx-r" role="row"><b role="rowheader">' + k.name + '</b>' + k.marks.map(function (m) { return '<span role="cell">' + mark(m) + '</span>'; }).join('') + '</div>';
         }).join('') +
         '<div class="sx-mx-r sx-ours" role="row"><b role="rowheader">' + s.ours.name + '</b>' + s.ours.marks.map(function (m) { return '<span role="cell">' + mark(m) + '</span>'; }).join('') + '</div>' +
-        '</div><p class="sx-legend"><span><i class="sx-m sx-m2"></i>Yes</span><span><i class="sx-m sx-m1"></i>Partly</span><span><i class="sx-m sx-m0"></i>No</span><span class="sx-note">A reading of each category as a whole, not a feature audit of any one product.</span></p>') + insight(s.insight));
+        '</div><p class="sx-legend"><span><i class="sx-m sx-m2"></i>Yes</span><span><i class="sx-m sx-m1"></i>Partly</span><span><i class="sx-m sx-m0"></i>No</span><span class="sx-note">A reading of each category as a whole, not a feature audit of any one product.</span></p>'));
   }
 
   function stake(c) {
@@ -150,7 +157,7 @@
           return '<div>' + num(k.v, k.unit) + '<p class="sx-lbl">' + refs(k.label) + '</p>' + (k.own ? '<p class="sx-src">' + k.own + '</p>' : srcLine(k.src)) + '</div>';
         }).join('') + '</div>') +
       block('Stakeholder map', 'Four layers. Tap one to isolate it',
-        '<div class="sx-map" id="sxMap"></div>') + insight(s.insight));
+        '<div class="sx-map" id="sxMap"></div>'));
   }
 
   function solution(c) {
@@ -168,7 +175,6 @@
         '<ol class="sx-hz">' + s.horizons.map(function (h, i) {
           return '<li class="sx-hz' + i + '"><span class="sx-when"><i></i>' + h[0] + '</span><b>' + h[1] + '</b><p>' + h[2] + '</p></li>';
         }).join('') + '</ol>') +
-      insight(s.insight) +
       block('Open questions', 'What would change the plan',
         '<ul class="sx-open">' + s.open.map(function (q) { return '<li><b>' + q[0] + '</b><span>' + q[1] + '</span></li>'; }).join('') + '</ul>' +
         '<p class="sx-cta"><button type="button" class="sx-btn" data-sx-view="product">' + (s.cta || 'Read the product case study') + '<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1.5 9.5l8-8M3 1.5h6.5V8"/></svg></button></p>'));

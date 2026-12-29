@@ -3,7 +3,8 @@
 window.SX_DATA = {
   hero: {
     meta: ['Strategic foresight', 'Ambient AI audio', '2026'],
-    title: 'AI knows your day. Radio knows how to reach you. <span class="soft">OnGen puts the two on a schedule.</span>',
+    x: 'AI summarises your day and assists you.',
+    o: 'Background, native audio AI speaks to you, “in your own language.”',
     lede: 'My thesis project, read as a pitch. It starts from how people already listen, follows what AI assistants have begun to do, and ends at a radio written from one person’s day.',
     chain: [
       'Listening is a daily habit. AI is becoming a source.',
@@ -15,6 +16,7 @@ window.SX_DATA = {
   },
 
   signal: {
+    insight: 'The time is already there, and a screen is no use in it.',
     photo: { src: 'assets/images/ongen-context.webp', w: 2172, h: 724, alt: 'An iPhone between two floating white earbuds, playing a corner of an OnGen show as its script scrolls' },
     title: 'Listening is a habit. AI is becoming a source. <span class="soft">Trust is the price of entry.</span>',
     lede: 'Three things are already true before OnGen exists: people listen while their hands are busy, the young are turning to AI for information, and almost everyone is uneasy about what AI does with their data.',
@@ -32,6 +34,7 @@ window.SX_DATA = {
   },
 
   weak: {
+    insight: 'Assistants now come to you, but as something to read.',
     title: 'Assistants have started to speak first.',
     lede: 'These signals are small and recent. Together they describe an assistant that comes to you, in a voice, on a device already in the room, which is what the thesis proposed in 2025.',
     items: [
@@ -57,6 +60,7 @@ window.SX_DATA = {
   },
 
   trend: {
+    insight: 'The missing piece is a schedule, not a model.',
     title: 'The pieces exist. <span class="soft">The schedule that joins them is missing.</span>',
     lede: 'Four kinds of product already prove parts of OnGen. Each stops one step short of a radio: something that comes to you, about your own day, hands-free, at the moment it fits.',
     criteria: ['Comes to you', 'About your day', 'Hands-free', 'Fits your schedule'],
@@ -78,6 +82,7 @@ window.SX_DATA = {
   },
 
   stake: {
+    insight: 'People share their calendar when they can see the switch.',
     photo: { src: 'assets/images/ongen-gradex-show.webp', w: 1800, h: 600, alt: 'Visitors at the OnGen booth at GradEX 111 watch the app on a monitor while it is presented at a microphone', caption: 'The OnGen booth at GradEX 111, OCAD University, May 2026.' },
     title: 'The listener gives the data, <span class="soft">so the listener holds the switch.</span>',
     lede: 'OnGen only works if people let it read their calendar and mail. That puts the listener, the services that hold their data and the regulator on the same map as the product.',
@@ -144,6 +149,7 @@ window.SX_DATA = {
   },
 
   solution: {
+    insight: 'The first show has to start before any setup.',
     photo: { src: 'assets/images/ongen-phone-hand.webp', w: 2172, h: 724, alt: 'A hand holds up an iPhone playing OnGen: the red Commute Briefing card at the top, the Now Playing corners in the middle and the App Connector below' },
     title: 'A Context Adaptive Model. <span class="soft">Every show is shaped by the listener’s day.</span>',
     lede: 'OnGen reads a person’s context and adapts each show to it: when it airs, how long it runs and what it covers. Each decision below answers one of the signals.',
