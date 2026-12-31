@@ -909,7 +909,7 @@ p,li,dd,figcaption{text-wrap:pretty}
   .r-charts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media (max-width:860px){
-  /* on phones the dial sits in the top bar, between the logo and Book a demo: only the page you are on shows,
+  /* on phones the dial sits in the top bar, between the logo and the demo link: only the page you are on shows,
      under a fixed needle, and a swipe brings the next page in */
   .p-top .p-wrap{gap:12px}
   .p-tabs{position:relative;display:block;flex:1 1 auto;min-width:0;height:100%;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
@@ -1203,7 +1203,7 @@ html,body{overflow-x:clip}
   .r-table th:last-child,.r-table td:last-child{padding-right:var(--cp)}
 }
 
-/* --- the closing cards (Up next, Book a demo) stack as one group with the card gap between them --- */
+/* --- the closing cards (Up next, the demo) stack as one group with the card gap between them --- */
 .wx-next{padding:var(--sy) 0 0}
 .p-cta{padding:14px 0 0}
 .p-foot{padding:var(--sy) 0 72px}
@@ -1563,7 +1563,7 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
     </nav>
     <div class="p-acts">
     <button type="button" class="p-theme" id="themeBtn" aria-label="Switch to light theme" title="Light theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
-    <button type="button" class="p-btn2" id="bookJump" aria-controls="book" aria-label="Book a demo"><span class="b-long">Book a demo</span><span class="b-short">Demo</span></button>
+    <a class="p-btn2" id="demoOpen" href="https://ongen-2027.web.app/about" target="_blank" rel="noopener"><span class="b-long">Open the demo</span><span class="b-short">Demo</span></a>
     </div>
   </div>
 </header>
@@ -2232,14 +2232,14 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
         </div>
       </div>
       <div class="cs-block" id="book">
-        <div class="cs-sub"><h3>A walkthrough</h3><p>The prototype, live, with questions</p></div>
+        <div class="cs-sub"><h3>The demo</h3><p>Live, in the browser</p></div>
         <div class="cs-body">
           <div class="p-cta-card">
       <div class="p-cta-txt">
-        <h2>See the working prototype</h2>
-        <p>A short walkthrough of the prototype, with time for questions about the research and the build.</p>
+        <h2>Try the working prototype</h2>
+        <p>OnGen Radio runs in the browser. Open it and move through a day of shows.</p>
       </div>
-      <a class="p-cta-btn" href="index.html#contact">Book a demo</a>
+      <a class="p-cta-btn" href="https://ongen-2027.web.app/about" target="_blank" rel="noopener">Open the demo</a>
     </div>
         </div>
       </div>
@@ -4299,13 +4299,6 @@ html[data-theme="light"] .cs-rail button::after{background:rgba(0,0,0,.08)}
   function openAsk(){ askEl.classList.add('open'); scrim.classList.add('open'); askEl.setAttribute('aria-hidden', 'false'); setTimeout(function(){ ta.focus({ preventScroll: true }); }, 350); }
   function closeAsk(){ askEl.classList.remove('open'); scrim.classList.remove('open'); askEl.setAttribute('aria-hidden', 'true'); }
   var askBtn = $('#askOpen'); if (askBtn) askBtn.addEventListener('click', openAsk);
-  // the nav's Book a demo goes to the demo card at the end of the page
-  $('#bookJump').addEventListener('click', function(){
-    var card = document.getElementById('book');
-    card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    var btn = card.querySelector('.p-cta-btn');
-    setTimeout(function(){ btn.focus({ preventScroll: true }); }, reduce ? 0 : 700);
-  });
   $('#askClose').addEventListener('click', closeAsk);
   scrim.addEventListener('click', closeAsk);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && askEl.classList.contains('open')) closeAsk(); });
