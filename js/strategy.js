@@ -1,16 +1,19 @@
 /* ==========================================================================
    Strategy view (shared by the case studies)
 
-   Each case study can be read two ways. The product view is the page as it
-   was written. The strategy view re-reads the same project as a pitch:
-   signal, weak signal, design trend, stakeholders, solution.
+   Each case study can be read three ways. The product view is the page as
+   it was written. The strategy view re-reads the same project as a pitch:
+   signal, weak signal, design trend, stakeholders, solution. The management
+   view (js/management.js) re-reads it as a delivery record.
 
-   - The pill at the foot of the page switches between the two.
-   - The strategy view always shows in the opposite theme to the product
-     view. It flips the page's own theme switch to get there, so the header
-     and every token follow, and puts the remembered product theme back.
-   - Content comes from window.SX_DATA (js/strategy/<case>.js).
-   - page.html#strategy opens the strategy view directly.
+   - The pill at the foot of the page switches between them.
+   - The strategy and management views always show in the opposite theme to
+     the product view. Entering them flips the page's own theme switch, so
+     the header and every token follow, and the remembered product theme is
+     put back.
+   - Content comes from window.SX_DATA (js/strategy/<case>.js) and
+     window.MX_DATA (js/management/<case>.js).
+   - page.html#strategy and page.html#management open a view directly.
    ========================================================================== */
 (function () {
   'use strict';
@@ -101,7 +104,7 @@
       '<p class="' + CS.meta + '">' + h.meta.map(function (m) { return '<span>' + m + '</span>'; }).join('<i>/</i>') + '</p>' +
       slogan(h) +
       '<p class="' + CS.lede + ' sx-hero-lede">' + h.lede + '</p>' +
-      '<ol class="sx-chain sx-rv">' + CHAPTERS.map(function (c, i) {
+      '<ol class="sx-chain sx-rv" style="--sx-chain-n:' + CHAPTERS.length + '">' + CHAPTERS.map(function (c, i) {
         return '<li style="--i:' + i + '"><button type="button" data-sx-go="' + c.id + '"><span class="sx-cn">' + c.n + '</span><span class="sx-ct">' + c.name + '</span><span class="sx-cd">' + h.chain[i] + '</span></button></li>';
       }).join('') + '</ol>' +
       '</div></section>';
@@ -197,21 +200,46 @@
   sx.innerHTML = hero() + signal(CHAPTERS[0]) + weak(CHAPTERS[1]) + trend(CHAPTERS[2]) + stake(CHAPTERS[3]) + solution(CHAPTERS[4]) + sources();
   main.insertAdjacentElement('afterend', sx);
 
+  /* every reading other than the product view is a pane: its element, its chapters, its name in the header */
+  var PANES = { strategy: { el: sx, chapters: CHAPTERS, label: 'Strategy', go: [], seen: false } };
+  var M = window.MX_DATA, MG = window.SXManagement;
+  if (M && MG) {
+    var mx = document.createElement('div');
+    mx.className = 'sx'; mx.id = 'mx'; mx.setAttribute('aria-label', 'Management view');
+    mx.innerHTML = MG.render(M, { CS: CS, strategy: D, block: block, section: section, num: num, ARROW: ARROW });
+    sx.insertAdjacentElement('afterend', mx);
+    MG.mount(mx);
+    PANES.management = { el: mx, chapters: MG.chapters, label: 'Management', go: [], seen: false };
+  }
+  var NAMES = Object.keys(PANES);
+
   var pill = document.createElement('div');
   pill.className = 'sx-switch'; pill.setAttribute('role', 'group'); pill.setAttribute('aria-label', 'How to read this case study');
+  pill.setAttribute('data-n', NAMES.length + 1);
   pill.innerHTML = '<i class="sx-th" aria-hidden="true"></i>' +
     '<button type="button" data-sx-view="product"><span class="sx-lg">Product design</span><span class="sx-sm">Product</span></button>' +
-    '<button type="button" data-sx-view="strategy"><span class="sx-lg">Strategic foresight</span><span class="sx-sm">Strategy</span></button>';
+    '<button type="button" data-sx-view="strategy"><span class="sx-lg">Strategic foresight</span><span class="sx-sm">Strategy</span></button>' +
+    (PANES.management ? '<button type="button" data-sx-view="management"><span class="sx-lg">Project management</span><span class="sx-sm">Management</span></button>' : '');
   document.body.appendChild(pill);
+  /* the thumb sits under whichever label is pressed, at that label's own width */
+  function thumb() {
+    var b = pill.querySelector('[aria-pressed="true"]');
+    if (!b || !b.offsetWidth) return;
+    pill.style.setProperty('--sx-x', b.offsetLeft + 'px');
+    pill.style.setProperty('--sx-w', b.offsetWidth + 'px');
+    requestAnimationFrame(function () { pill.classList.add('sx-set'); });
+  }
 
   /* chapter links in the header, beside the page's own (only one set shows at a time) */
-  var nav = document.getElementById('chapterNav'), nowOld = document.getElementById('chapterNow'), nowEl = null, goBtns = [];
+  var nav = document.getElementById('chapterNav'), nowOld = document.getElementById('chapterNow'), nowEl = null;
   if (nav) {
     var anchor = nav.querySelector('.ind, .cs-ind');
-    CHAPTERS.forEach(function (c) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'sx-go'; b.textContent = c.name; b.setAttribute('data-sx-go', c.id);
-      nav.insertBefore(b, anchor); goBtns.push(b);
+    NAMES.forEach(function (name) {
+      PANES[name].chapters.forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'sx-go'; b.textContent = c.name; b.setAttribute('data-sx-go', c.id); b.setAttribute('data-sx-pane', name);
+        nav.insertBefore(b, anchor); PANES[name].go.push(b);
+      });
     });
   }
   if (nowOld) {
@@ -226,7 +254,7 @@
     try { window.StakeholderMap.mount(mapEl, D.stake.map); } catch (e) { mapEl.hidden = true; }
   }
 
-  /* ---------- theme: the strategy view is the product view's opposite ---------- */
+  /* ---------- theme: every pane is the product view's opposite ---------- */
   var themeBtn = document.getElementById('themeBtn'), programmatic = false;
   function flipTheme() {
     if (!themeBtn) { root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); return; }
@@ -236,21 +264,25 @@
     try { if (had === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, had); } catch (e) {}
   }
   if (themeBtn) themeBtn.addEventListener('click', function () {
-    /* a theme chosen while reading the strategy view is remembered as its opposite, the product theme */
-    if (programmatic || root.getAttribute('data-view') !== 'strategy') return;
+    /* a theme chosen while reading a pane is remembered as its opposite, the product theme */
+    if (programmatic || view() === 'product') return;
     try { localStorage.setItem(KEY, root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); } catch (e) {}
   });
 
   /* ---------- switching ---------- */
-  var scrollAt = { product: 0, strategy: 0 };
-  function view() { return root.getAttribute('data-view') === 'strategy' ? 'strategy' : 'product'; }
+  var scrollAt = { product: 0 };
+  function view() { var v = root.getAttribute('data-view'); return PANES[v] ? v : 'product'; }
   function sync() {
     var v = view();
-    [].forEach.call(document.querySelectorAll('.sx-switch [data-sx-view]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sx-view') === v)); });
-    main.setAttribute('aria-hidden', String(v === 'strategy'));
-    sx.setAttribute('aria-hidden', String(v !== 'strategy'));
-    if (v === 'strategy') main.setAttribute('inert', ''); else main.removeAttribute('inert');
-    if (v === 'strategy') sx.removeAttribute('inert'); else sx.setAttribute('inert', '');
+    [].forEach.call(pill.querySelectorAll('[data-sx-view]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sx-view') === v)); });
+    thumb();
+    main.setAttribute('aria-hidden', String(v !== 'product'));
+    if (v !== 'product') main.setAttribute('inert', ''); else main.removeAttribute('inert');
+    NAMES.forEach(function (name) {
+      var el = PANES[name].el;
+      el.setAttribute('aria-hidden', String(name !== v));
+      if (name === v) el.removeAttribute('inert'); else el.setAttribute('inert', '');
+    });
     track();
   }
   function jump(y) {
@@ -259,37 +291,39 @@
     scrollTo(0, y);
     root.style.scrollBehavior = prev;
   }
-  function apply(to, keepScroll) {
+  /* `at` is the id of a chapter to land on, for links that cross from one pane into another */
+  function apply(to, keepScroll, at) {
     var from = view();
     scrollAt[from] = scrollY;
-    if (to === 'strategy') root.setAttribute('data-view', 'strategy'); else root.removeAttribute('data-view');
-    flipTheme();
-    try { history.replaceState(null, '', location.pathname + location.search + (to === 'strategy' ? '#strategy' : '')); } catch (e) {}
-    jump(keepScroll ? scrollAt[to] : 0);
+    if (to === 'product') root.removeAttribute('data-view'); else root.setAttribute('data-view', to);
+    if ((from === 'product') !== (to === 'product')) flipTheme();
+    try { history.replaceState(null, '', location.pathname + location.search + (to === 'product' ? '' : '#' + to)); } catch (e) {}
+    var target = at && document.getElementById(at);
+    jump(target ? Math.max(0, target.getBoundingClientRect().top + scrollY - 72) : keepScroll ? (scrollAt[to] || 0) : 0);
     media(to);
     sync();
-    if (to === 'strategy') seen();
+    if (to !== 'product') seen(to);
   }
   /* clips in the product view stop while it is out of sight, and pick up again on the way back */
   function media(to) {
     [].forEach.call(main.querySelectorAll('video,audio'), function (m) {
-      if (to === 'strategy') { if (!m.paused) { m.pause(); m.setAttribute('data-sx-held', ''); } }
+      if (to !== 'product') { if (!m.paused) { m.pause(); m.setAttribute('data-sx-held', ''); } }
       else if (m.hasAttribute('data-sx-held')) { m.removeAttribute('data-sx-held'); var pr = m.play(); if (pr && pr.catch) pr.catch(function () {}); }
     });
   }
-  function go(to, keepScroll) {
-    if (to === view()) return;
+  function go(to, keepScroll, at) {
+    if (to === view() || (to !== 'product' && !PANES[to])) return;
     if (!REDUCED && document.startViewTransition) {
       root.classList.add('sx-vt');
-      var t = document.startViewTransition(function () { apply(to, keepScroll); });
+      var t = document.startViewTransition(function () { apply(to, keepScroll, at); });
       t.finished.then(function () { root.classList.remove('sx-vt'); }, function () { root.classList.remove('sx-vt'); });
-    } else apply(to, keepScroll);
+    } else apply(to, keepScroll, at);
   }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('[data-sx-view],[data-sx-go],a[href^="#sx-ref-"]') : null;
+    var t = e.target.closest ? e.target.closest('[data-sx-view],[data-sx-go],a[href^="#sx-ref-"],a[href^="#mx-ref-"]') : null;
     if (t) {
-      if (t.hasAttribute('data-sx-view')) { go(t.getAttribute('data-sx-view'), !!t.closest('.sx-switch')); return; }
+      if (t.hasAttribute('data-sx-view')) { go(t.getAttribute('data-sx-view'), !!t.closest('.sx-switch'), t.getAttribute('data-sx-at')); return; }
       var id = t.getAttribute('data-sx-go') || t.getAttribute('href').slice(1), el = document.getElementById(id);
       if (!el) return;
       e.preventDefault();
@@ -298,16 +332,16 @@
       return;
     }
     /* the page's own "back to top" links point inside the product view */
-    if (view() === 'strategy') {
+    if (view() !== 'product') {
       var a = e.target.closest ? e.target.closest('header a[href^="#"]') : null;
       if (a && a.getAttribute('href').length > 1) { e.preventDefault(); scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }); }
     }
   });
 
-  /* A header button that opens something inside the product view (OnGen's Book a demo) cannot reach it
-     from here, so the page turns back to the product view first and the button is then pressed again. */
+  /* A header button that opens something inside the product view cannot reach it from a pane,
+     so the page turns back to the product view first and the button is then pressed again. */
   document.addEventListener('click', function (e) {
-    if (view() !== 'strategy' || !e.target.closest) return;
+    if (view() === 'product' || !e.target.closest) return;
     var b = e.target.closest('header [aria-controls]'), target = b && document.getElementById(b.getAttribute('aria-controls'));
     if (!target || !main.contains(target)) return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -316,16 +350,19 @@
   }, true);
 
   /* ---------- which chapter is on screen ---------- */
-  var secs = CHAPTERS.map(function (c) { return document.getElementById(c.id); });
+  NAMES.forEach(function (name) { PANES[name].secs = PANES[name].chapters.map(function (c) { return document.getElementById(c.id); }); });
   function track() {
-    if (view() !== 'strategy') return;
+    var p = PANES[view()];
+    if (!p) return;
     var cur = -1, y = innerHeight * .35;
-    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top < y) cur = i; });
-    goBtns.forEach(function (b, i) { b.setAttribute('aria-current', String(i === cur)); });
-    var label = cur > -1 ? CHAPTERS[cur].name : 'Strategy';
+    p.secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < y) cur = i; });
+    p.go.forEach(function (b, i) { b.setAttribute('aria-current', String(i === cur)); });
+    var label = cur > -1 ? p.chapters[cur].name : p.label;
     if (nowEl && nowEl.textContent !== label) nowEl.textContent = label;
   }
-  addEventListener('scroll', track, { passive: true }); addEventListener('resize', track);
+  addEventListener('scroll', track, { passive: true });
+  addEventListener('resize', function () { track(); thumb(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(thumb);
 
   /* ---------- reveal on scroll ---------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
@@ -335,14 +372,16 @@
       io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -8% 0px' }) : null;
-  var watched = false;
-  function seen() {
-    if (watched) return; watched = true;
-    [].forEach.call(sx.querySelectorAll('.sx-rv'), function (el) { if (io) io.observe(el); else el.classList.add('sx-in'); });
+  function seen(name) {
+    var p = PANES[name];
+    if (!p || p.seen) return; p.seen = true;
+    [].forEach.call(p.el.querySelectorAll('.sx-rv'), function (el) { if (io) io.observe(el); else el.classList.add('sx-in'); });
   }
 
-  addEventListener('hashchange', function () { if (location.hash === '#strategy') go('strategy'); });
+  addEventListener('hashchange', function () { var to = location.hash.slice(1); if (PANES[to]) go(to); });
 
   /* ---------- start ---------- */
-  if (view() === 'strategy') { media('strategy'); sync(); seen(); } else sync();
+  /* a link to a pane this page does not have falls back to the product view, in the product theme */
+  if (root.hasAttribute('data-view') && view() === 'product') { root.removeAttribute('data-view'); flipTheme(); }
+  if (view() !== 'product') { media(view()); sync(); seen(view()); } else sync();
 })();

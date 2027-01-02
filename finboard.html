@@ -16,8 +16,8 @@
   })();
 </script>
 <script>
-  /* page.html#strategy opens the strategy view, which always shows in the product view's opposite theme */
-  if (location.hash === '#strategy') (function (r) { r.setAttribute('data-view', 'strategy'); r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); })(document.documentElement);
+  /* page.html#strategy and page.html#management open that view, which always shows in the product view's opposite theme */
+  (function (r, h) { if (h !== '#strategy' && h !== '#management') return; r.setAttribute('data-view', h.slice(1)); r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); })(document.documentElement, location.hash);
 </script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -929,8 +929,9 @@ html[data-theme="light"] .hero .br{color:var(--ink);background:var(--brand);bord
 .mf-tag>span{display:grid}
 .mf-up.c{right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#2C2C2E;place-items:center}
 </style>
-<link rel="stylesheet" href="css/strategy.css?v=27bc50c3">
+<link rel="stylesheet" href="css/strategy.css?v=303a1b1f">
 <link rel="stylesheet" href="css/stakeholder-map.css?v=7ec2f48a">
+<link rel="stylesheet" href="css/management.css?v=12b63873">
 </head>
 <body>
 
@@ -2845,7 +2846,9 @@ document.querySelectorAll('.pg-tour').forEach(root => {
 </script>
 <script src="js/clip.js?v=c9661b7e" defer></script>
 <script src="js/strategy/microbank.js?v=25404f31" defer></script>
+<script src="js/management/microbank.js?v=0369cc7b" defer></script>
 <script src="js/stakeholder-map.js?v=48ec9444" defer></script>
-<script src="js/strategy.js?v=a05e87bc" defer></script>
+<script src="js/management.js?v=aefdbf13" defer></script>
+<script src="js/strategy.js?v=643f1554" defer></script>
 </body>
 </html>

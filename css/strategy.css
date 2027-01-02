@@ -3,6 +3,8 @@
    A second reading of each case study: signal, weak signal, design trend,
    stakeholders, solution. It is switched on with the pill at the foot of the
    page and always shows in the opposite theme to the product view.
+   The management view (css/management.css) is a third reading and shares
+   everything here: the tokens, the switch, the header and the type.
 
    Each page keeps its own design system. This file only maps that system
    onto a small set of --sx-* tokens, so the strategy view is drawn in the
@@ -58,34 +60,37 @@ html[data-case="tokentrust"] .sx .block+.block{margin-top:clamp(72px,8vw,112px)}
   html[data-case="tokentrust"] .sx .block>.subhead{flex-direction:column;gap:0}
 }
 
-/* ---------- the two views ---------- */
+/* ---------- the views: the page itself, and one pane for each other reading ---------- */
 .sx{display:none;font-family:var(--sx-font);color:var(--sx-ink)}
 .sx .soft{color:var(--sx-ink3)}
 .sx h4,.sx dd,.sx dl{margin:0}
-html[data-view="strategy"] main{display:none}
-html[data-view="strategy"] .sx{display:block}
+html[data-view] main{display:none}
+html[data-view="strategy"] #sx,html[data-view="management"] #mx{display:block}
 
-/* header: the strategy chapters take the place of the page's own */
+/* header: the pane's chapters take the place of the page's own */
 #chapterNav .sx-go{display:none}
-html[data-view="strategy"] #chapterNav>button:not(.sx-go),
-html[data-view="strategy"] #chapterNav>:is(.ind,.cs-ind){display:none}
-html[data-view="strategy"] #chapterNav .sx-go{display:inline-block}
-html[data-view="strategy"] #chapterNow{display:none!important}
-html:not([data-view="strategy"]) .sx-now{display:none!important}
+html[data-view] #chapterNav>button:not(.sx-go),
+html[data-view] #chapterNav>:is(.ind,.cs-ind){display:none}
+html[data-view="strategy"] #chapterNav .sx-go[data-sx-pane="strategy"],
+html[data-view="management"] #chapterNav .sx-go[data-sx-pane="management"]{display:inline-block}
+html[data-view] #chapterNow{display:none!important}
+html:not([data-view]) .sx-now{display:none!important}
 
 /* ---------- the switch ---------- */
-.sx-switch{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:38;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:var(--sx-pill-r);background:var(--sx-ink);box-shadow:0 8px 28px -10px rgba(0,0,0,.45);font-family:var(--sx-font);-webkit-tap-highlight-color:transparent;transition:background .3s}
+.sx-switch{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:38;display:flex;max-width:calc(100vw - 24px);padding:4px;border-radius:var(--sx-pill-r);background:var(--sx-ink);box-shadow:0 8px 28px -10px rgba(0,0,0,.45);font-family:var(--sx-font);-webkit-tap-highlight-color:transparent;transition:background .3s}
 .sx-switch button{position:relative;z-index:1;height:40px;padding:0 18px;border:0;background:none;font:inherit;font-size:13.5px;font-weight:500;line-height:1;letter-spacing:0;color:color-mix(in srgb,var(--sx-bg) 64%,transparent);white-space:nowrap;cursor:pointer;border-radius:calc(var(--sx-pill-r) - 4px);transition:color .3s}
 .sx-switch button:hover{color:var(--sx-bg)}
 .sx-switch button[aria-pressed="true"]{color:var(--sx-ink)}
-.sx-switch .sx-th{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:calc(var(--sx-pill-r) - 4px);background:var(--sx-bg);transition:transform .5s var(--sx-ease),background .3s}
-html[data-view="strategy"] .sx-switch .sx-th{transform:translateX(100%)}
+.sx-switch .sx-th{position:absolute;top:4px;bottom:4px;left:0;width:var(--sx-w,0);transform:translateX(var(--sx-x,4px));border-radius:calc(var(--sx-pill-r) - 4px);background:var(--sx-bg)}
+.sx-switch.sx-set .sx-th{transition:transform .5s var(--sx-ease),width .5s var(--sx-ease),background .3s}
 .sx-switch .sx-sm{display:none}
-@media (max-width:560px){
+@media (max-width:700px){
   .sx-switch .sx-lg{display:none}
   .sx-switch .sx-sm{display:inline}
   .sx-switch button{min-width:104px;height:42px;font-size:14px}
+  .sx-switch[data-n="3"] button{min-width:0;padding:0 15px;font-size:13.5px}
 }
+@media (max-width:340px){.sx-switch[data-n="3"] button{padding:0 12px;font-size:13px}}
 /* room under the last line of the page, so the switch never sits on it */
 html[data-case] :is(.close,.cs-close){padding-bottom:104px}
 html[data-case="tokentrust"] .toastmsg{bottom:88px}
@@ -117,7 +122,7 @@ html[data-case="ongen"] .sx-hero{padding-top:var(--hero-top,clamp(40px,6vw,96px)
 html[data-case="ongen"] .sx-o .sx-mk i{box-shadow:none}
 .sx-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sx-hero .sx-hero-lede{max-width:56ch;margin-top:24px}
-.sx-chain{list-style:none;margin:clamp(56px,6.5vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.sx-chain{list-style:none;margin:clamp(56px,6.5vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--sx-chain-n,5),minmax(0,1fr));position:relative}
 .sx-chain::before{content:"";position:absolute;left:0;right:0;top:3px;height:1px;background:var(--sx-line2);transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--sx-ease) .1s}
 .sx-chain.sx-in::before{transform:scaleX(1)}
 .sx-chain li{position:relative;padding:22px 20px 0 0;opacity:0;transform:translateY(8px);transition:opacity .6s var(--sx-ease),transform .7s var(--sx-ease);transition-delay:calc(var(--i)*140ms + 200ms)}
@@ -314,5 +319,5 @@ html[data-case="tokentrust"] .sx .sx-ins{margin-top:.55em}
   .sx-bar i::after{transition:none}
   .sx-mx .sx-m{transform:none;transition:none}
   .sx-arrow{stroke-dashoffset:0;transition:none}
-  .sx-switch .sx-th{transition:none}
+  .sx-switch.sx-set .sx-th{transition:none}
 }
